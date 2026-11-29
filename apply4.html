@@ -72,7 +72,7 @@
   @media(max-width:760px){ .cases3{grid-template-columns:1fr; gap:10px; padding:0 16px;} .c3{flex-basis:330px;} .c3-t{padding:12px 14px 14px;} .c3row{height:266px;} .sf-v{font-size:12px; left:10px; bottom:9px;} .sf-v svg{width:14px; height:11px;} .sf-v{right:10px; display:grid; grid-template-columns:auto 1fr; row-gap:4px;} .sf-k{grid-column:1 / -1; margin-left:0; font-size:11.5px;} .sf-k::before{content:none;} }
   .row-name{text-align:center; margin:8px 0 -4px; font-size:14px; font-weight:700;}
   .row-name.j{color:#7FD8C9;} .row-name.h{color:var(--bright);} .row-name.hj{color:var(--gold-soft);}
-  .marquee:hover .row{animation-play-state:paused;}
+  .row:hover{animation-play-state:paused;}   /* 마우스를 올린 줄만 멈춤 */
   @keyframes slide{to{transform:translateX(-50%);}}
   .pf{position:relative; flex:0 0 auto; height:220px; border-radius:16px; overflow:hidden; border:1px solid var(--border); background:var(--surface);}
   .pf.long{width:390px;} .pf.short{width:124px;}
@@ -106,7 +106,10 @@
   .co-set{flex:0 0 auto; display:grid; grid-auto-flow:column dense; grid-template-rows:repeat(2,180px); grid-auto-columns:180px; gap:8px;}
   .collage .co{width:100%; height:100%; min-height:0; object-fit:cover; border-radius:12px; display:block; background:var(--surface);}
   .collage .co.b{grid-column:span 2; grid-row:span 2;}
-  .swipe-hint{margin-top:10px; text-align:center; color:var(--faint); font-size:13.5px;}
+  .swipe-hint{margin-top:14px; display:flex; align-items:center; justify-content:center; gap:14px; color:var(--faint); font-size:14.5px;}
+  .co-btn{width:44px; height:44px; border-radius:50%; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:18px; line-height:1; font-family:inherit; cursor:pointer;}
+  .co-btn:hover{border-color:var(--bright);}
+  .collage{cursor:grab;} .collage.drag{cursor:grabbing; user-select:none;} .collage .co{-webkit-user-drag:none; user-select:none;}
   @media (max-width:700px){ .collage{gap:6px; padding:0 0 12px;} .co-set{grid-template-rows:repeat(2,124px); grid-auto-columns:124px; gap:6px;} .collage .co{border-radius:9px;} }
   img.ph-photo{display:block; width:100%; object-fit:cover; border:0; background:var(--surface);}
   .proof-grid figure:nth-child(2n) .ph-photo{transform:translateY(22px);}
@@ -353,7 +356,7 @@
       <img class="co" src="sv/co59.jpg" alt="현장 사진">
       <img class="co" src="sv/co60.jpg" alt="현장 사진">
     </div></div>
-    <p class="swipe-hint">← 옆으로 넘겨 보세요 →</p>
+    <p class="swipe-hint"><button type="button" class="co-btn" id="coPrev" aria-label="이전 사진">←</button><span>옆으로 넘겨 보세요</span><button type="button" class="co-btn" id="coNext" aria-label="다음 사진">→</button></p>
   </div>
 </section>
 
@@ -681,6 +684,28 @@ document.getElementById('form').addEventListener('submit', async function(e){
   col.scrollLeft = W();
   col.addEventListener('scroll', fix, {passive:true});
   window.addEventListener('resize', function(){ col.scrollLeft = W(); });
+  // 화살표 버튼: 눌러서 좌우로 넘기기 (조금씩 더해서 움직여, 이어 붙인 자리 바뀜과 부딪히지 않게)
+  var anim = 0;
+  function glide(dist){
+    cancelAnimationFrame(anim);
+    var done = 0, t0 = 0, dur = 420;
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3), to = dist * e;
+      col.scrollLeft += to - done; done = to;
+      if(p < 1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
+  }
+  function page(){ return Math.max(240, col.clientWidth * 0.7); }
+  document.getElementById('coPrev').addEventListener('click', function(){ glide(-page()); });
+  document.getElementById('coNext').addEventListener('click', function(){ glide(page()); });
+  // 마우스로 잡고 끌어서 넘기기 (휴대폰은 원래대로 손가락으로)
+  var down = false, lastX = 0;
+  col.addEventListener('pointerdown', function(e){ if(e.pointerType !== 'mouse' || e.button !== 0) return; down = true; lastX = e.clientX; cancelAnimationFrame(anim); col.classList.add('drag'); col.setPointerCapture(e.pointerId); e.preventDefault(); });
+  col.addEventListener('pointermove', function(e){ if(!down) return; col.scrollLeft -= e.clientX - lastX; lastX = e.clientX; });
+  function up(){ down = false; col.classList.remove('drag'); }
+  col.addEventListener('pointerup', up); col.addEventListener('pointercancel', up);
 })();
 
 // 횬스랩 줄: 사례 카드가 화면에 보이는 동안만 30% 느리게 (부드럽게 바뀌도록 조금씩 맞춤)
