@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>콘텐츠 서비스 상담 신청 — 퍼플 유니버스</title>
+<meta name="description" content="콘텐츠 기획 전문가와 영상 촬영 · 제작 전문가의 만남. 셀프 체크 후 상담을 신청하세요.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퍼플 유니버스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="콘텐츠 서비스 상담 신청 — 퍼플 유니버스">
+<meta property="og:description" content="콘텐츠 기획 전문가와 영상 촬영 · 제작 전문가의 만남.">
+<meta property="og:url" content="https://purpleuniverse.net/apply4">
+<meta property="og:image" content="https://purpleuniverse.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="콘텐츠 서비스 상담 신청 — 퍼플 유니버스">
+<meta name="twitter:image" content="https://purpleuniverse.net/og-image.png">
+<link rel="canonical" href="https://purpleuniverse.net/apply4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08050F; --bg-alt:#0E0918; --surface:#15101F; --surface-2:#1C1529;
+    --text:#F4F1FC; --dim:#CFC8E0; --faint:#9A92B0;
+    --purple:#7C4DFF; --bright:#A98BFF; --gold:#E8B85E; --gold-soft:#F2CF8C;
+    --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'IBM Plex Sans KR',sans-serif; word-break:keep-all; line-height:1.6; overflow-x:hidden;}
+  img{display:block; max-width:100%;}
+  button{font:inherit; cursor:pointer;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+  section{padding:88px 0;}
+  h2{font-size:clamp(26px,4.4vw,38px); line-height:1.3; font-weight:700;}
+  .sub{color:var(--dim); font-size:16.5px; margin-top:10px;}
+  .center{text-align:center;}
+
+  /* 시안 표시 */
+  .mock-bar{position:sticky; top:0; z-index:20; background:#2A1A55; color:var(--dim); font-size:13px; text-align:center; padding:7px 12px; border-bottom:1px solid var(--border-strong);}
+  .mock-bar b{color:var(--gold-soft);}
+
+  /* ① 결과 먼저 */
+  .hero{padding:72px 0 40px; background:radial-gradient(ellipse 80% 60% at 50% 0, rgba(124,77,255,.28), transparent 70%);}
+  .hero h1{font-size:clamp(32px,6vw,56px); line-height:1.22; font-weight:700;}
+  .hero h1 em{font-style:normal; color:var(--bright);}
+  .duo{display:inline-flex; gap:8px; margin-bottom:18px;}
+  .tag{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; padding:5px 12px; border-radius:100px; border:1px solid var(--border-strong); background:var(--surface);}
+  .tag.h{color:var(--bright);} .tag.j{color:#7FD8C9;} .tag.hj{color:var(--gold-soft);}
+  .marquee{margin-top:209px; display:flex; flex-direction:column; gap:14px; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .row{display:flex; gap:14px; width:max-content; animation:slide 60s linear infinite;}
+  .row.rev{animation-direction:reverse; animation-duration:70s;}
+  .cases3{max-width:1100px; margin:14px auto 6px; padding:0 20px; display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .c3row{animation-duration:452s; height:332px;}
+  .sf{position:relative; flex:0 0 auto; height:100%; border-radius:18px; overflow:hidden; border:1px solid var(--border-strong); background:var(--surface);}
+  .sf img{display:block; height:100%; width:auto;}
+  .sf::after{content:''; position:absolute; left:0; right:0; bottom:0; height:30%; background:linear-gradient(transparent,rgba(8,5,15,.78)); pointer-events:none;}
+  .sf-v{position:absolute; left:12px; bottom:11px; z-index:1; display:flex; align-items:center; gap:5px; color:#fff; font-weight:700; font-size:12.5px; letter-spacing:0; opacity:.95; line-height:1; text-shadow:0 1px 3px rgba(0,0,0,.55);}
+  .sf-v{right:12px;} .sf-k{font-weight:500; opacity:.92; margin-left:3px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.25;} .sf-k::before{content:'·'; margin-right:6px; opacity:.7;}
+  .sf-v.two{display:grid; grid-template-columns:auto 1fr; row-gap:4px;} .sf-v.two .sf-k{grid-column:1 / -1; margin-left:0;} .sf-v.two .sf-k::before{content:none;}
+  .sf-v svg{width:14.5px; height:11.4px; flex:0 0 auto; filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
+  .c3{flex:0 0 430px; border-radius:18px; overflow:hidden; background:var(--surface); border:1px solid var(--border-strong); text-align:left;}
+  .c3 img{display:block; width:100%; aspect-ratio:2/1; object-fit:cover; object-position:center top;}
+  .c3-t{padding:14px 16px 16px; container-type:inline-size;}
+  .c3-who{font-size:14.5px; font-weight:700; color:var(--bright); margin-bottom:6px;}
+  /* 설명글은 줄마다 한 줄(최대 2줄): 카드 폭에 맞춰 글자가 줄어듦 */
+  .c3-line{font-size:clamp(11px,4.8cqi,21px); font-weight:600; line-height:1.5; color:var(--text); white-space:nowrap;}
+  .c3-line b{color:inherit; font-size:inherit; font-weight:inherit;}
+  @media(max-width:760px){ .cases3{grid-template-columns:1fr; gap:10px; padding:0 16px;} .c3{flex-basis:330px;} .c3-t{padding:12px 14px 14px;} .c3row{height:266px;} .sf-v{font-size:12px; left:10px; bottom:9px;} .sf-v svg{width:14px; height:11px;} .sf-v{right:10px; display:grid; grid-template-columns:auto 1fr; row-gap:4px;} .sf-k{grid-column:1 / -1; margin-left:0; font-size:11.5px;} .sf-k::before{content:none;} }
+  .row-name{text-align:center; margin:8px 0 -4px; font-size:14px; font-weight:700;}
+  .row-name.j{color:#7FD8C9;} .row-name.h{color:var(--bright);} .row-name.hj{color:var(--gold-soft);}
+  .marquee:hover .row{animation-play-state:paused;}
+  @keyframes slide{to{transform:translateX(-50%);}}
+  .pf{position:relative; flex:0 0 auto; height:220px; border-radius:16px; overflow:hidden; border:1px solid var(--border); background:var(--surface);}
+  .pf.long{width:390px;} .pf.short{width:124px;}
+  .pf img{width:100%; height:100%; object-fit:cover;}
+  .pf .tag{position:absolute; left:10px; top:10px; font-size:12px; padding:3px 9px; background:rgba(8,5,15,.75); backdrop-filter:blur(4px);}
+  .pf .stat{position:absolute; left:10px; bottom:10px; font-size:12.5px; font-weight:700; color:var(--gold-soft); background:rgba(8,5,15,.75); padding:3px 9px; border-radius:8px;}
+  .pf.ph{display:grid; place-items:center; color:var(--faint); font-size:13.5px; text-align:center;
+    background:linear-gradient(135deg,#123a36,#0d1d24 60%,#15101F);}
+  .pf.ph i{display:block; width:42px; height:42px; margin:0 auto 8px; border-radius:50%; border:2px solid rgba(127,216,201,.6); position:relative;}
+  .pf.ph i::after{content:''; position:absolute; left:16px; top:12px; border-left:13px solid rgba(127,216,201,.8); border-top:8px solid transparent; border-bottom:8px solid transparent;}
+  .pf .cap{position:absolute; left:0; right:0; bottom:0; padding:28px 12px 10px; font-size:13.5px; font-weight:600; color:var(--text); background:linear-gradient(transparent, rgba(8,5,15,.85));}
+  .pf .tag.hj{color:var(--gold-soft);} a.pf{text-decoration:none; color:inherit;}
+  .pf.case{width:200px; border-color:rgba(169,139,255,.45);}
+  .pf.case img{object-position:center 30%;}
+  .cs-txt{position:absolute; left:0; right:0; bottom:0; padding:44px 12px 11px; background:linear-gradient(transparent, rgba(8,5,15,.92) 45%);}
+  .cs-who{font-size:12px; color:var(--dim);}
+  .cs-num{font-size:30px; font-weight:700; line-height:1.1; color:var(--gold-soft);}
+  .cs-num small{font-size:15px; font-weight:600; color:var(--dim);}
+  .cs-what{font-size:12.5px; font-weight:600; color:var(--text);}
+  @media(max-width:600px){ .pf.case{width:150px;} .cs-num{font-size:24px;} .cs-num small{font-size:12px;} .cs-txt{padding:34px 9px 9px;} }
+  @media(max-width:600px){ .pf{height:170px;} .pf.long{width:300px;} .pf.short{width:96px;} }
+
+  /* ② 함께하는 일 */
+  .proof{padding-top:168px; background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .proof-grid{margin-top:36px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .ph-photo{aspect-ratio:4/5; border-radius:16px; border:1px dashed var(--border-strong); display:grid; place-items:center; text-align:center; color:var(--faint); font-size:13.5px;
+    background:repeating-linear-gradient(135deg,rgba(124,77,255,.07) 0 14px,transparent 14px 28px), var(--surface);}
+  /* 현장 사진: 같은 묶음을 3번 이어 붙이고(스크립트), 끝에 가까워지면 한 묶음만큼 되돌려 끝없이 넘어가게 */
+  .collage{margin:36px calc(50% - 50vw) 0; padding:0 0 14px; display:flex; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .collage::-webkit-scrollbar{display:none;}
+  .co-set{flex:0 0 auto; display:grid; grid-auto-flow:column dense; grid-template-rows:repeat(2,180px); grid-auto-columns:180px; gap:8px;}
+  .collage .co{width:100%; height:100%; min-height:0; object-fit:cover; border-radius:12px; display:block; background:var(--surface);}
+  .collage .co.b{grid-column:span 2; grid-row:span 2;}
+  .swipe-hint{margin-top:10px; text-align:center; color:var(--faint); font-size:13.5px;}
+  @media (max-width:700px){ .collage{gap:6px; padding:0 0 12px;} .co-set{grid-template-rows:repeat(2,124px); grid-auto-columns:124px; gap:6px;} .collage .co{border-radius:9px;} }
+  img.ph-photo{display:block; width:100%; object-fit:cover; border:0; background:var(--surface);}
+  .proof-grid figure:nth-child(2n) .ph-photo{transform:translateY(22px);}
+  figcaption{margin-top:10px; font-size:15.5px; font-weight:600;}
+  figcaption small{display:block; font-weight:400; color:var(--faint); font-size:13.5px;}
+  .proof-grid figure:nth-child(2n) figcaption{transform:translateY(22px);}
+  @media(max-width:760px){ .proof-grid{grid-template-columns:1fr 1fr;} }
+
+  /* ③ 고민 하나 */
+  .focus{padding:120px 0 40px; text-align:center;}
+  .ask{max-width:620px; margin:0 auto; padding:44px 28px; border-radius:28px; position:relative;
+    background:radial-gradient(ellipse 80% 70% at 50% 0,rgba(124,77,255,.35),transparent 70%), var(--surface);
+    border:1px solid rgba(169,139,255,.45); box-shadow:0 0 0 6px rgba(124,77,255,.08), 0 30px 80px -30px rgba(124,77,255,.7);}
+  .ask h2{font-size:clamp(26px,5vw,40px);}
+  .ask p{color:var(--dim); margin-top:10px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:100px; padding:14px 26px; font-weight:700; font-size:16px; border:1px solid transparent;}
+  .btn-primary{background:var(--purple); color:#fff; box-shadow:0 10px 30px -10px rgba(124,77,255,.9);}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--border-strong);}
+  .ask .btn{margin-top:26px;}
+  .stem{width:2px; height:56px; margin:0 auto; background:linear-gradient(var(--bright),transparent);}
+
+  /* ④ 고민 지도 */
+  .tree{padding:0 0 40px; display:none;}
+  .tree.on{display:block;}
+  .map{max-width:720px; margin:0 auto 34px; padding:16px; border-radius:20px; background:var(--bg-alt); border:1px solid var(--border);}
+  .map-head{display:flex; justify-content:space-between; align-items:center; font-size:13.5px; color:var(--faint); margin-bottom:6px;}
+  .map-head button{background:none; border:none; color:var(--bright); font-size:13.5px; text-decoration:underline;}
+  .map svg{width:100%; height:auto; display:block;}
+  .e{stroke:rgba(255,255,255,.12); stroke-width:2; fill:none; transition:stroke .4s;}
+  .e.lit{stroke:var(--bright); stroke-width:3.5; filter:drop-shadow(0 0 5px rgba(169,139,255,.9));}
+  .n{fill:#1C1529; stroke:rgba(255,255,255,.25); stroke-width:2; transition:all .4s;}
+  .n.lit{fill:var(--purple); stroke:var(--bright);}
+  .n.cur{fill:var(--bright); stroke:#fff; animation:pulse 1.4s ease-in-out infinite;}
+  .n.leaf{fill:#120C20;}
+  .n.leaf.lit{fill:var(--gold); stroke:#fff; filter:drop-shadow(0 0 8px rgba(232,184,94,.9));}
+  @keyframes pulse{50%{stroke-width:7; stroke:rgba(255,255,255,.4);}}
+  .lbl{font-size:19px; fill:var(--faint); text-anchor:middle; font-family:inherit;}
+  .lbl.lit{fill:var(--gold-soft); font-weight:700;}
+
+  .flow{max-width:620px; margin:0 auto;}
+  .step{position:relative; padding:22px 22px 20px; border-radius:20px; background:var(--surface); border:1px solid var(--border-strong); animation:pop .45s ease both;}
+  .step.done{background:var(--bg-alt); border-color:var(--border); padding:16px 20px;}
+  .step .num{font-size:13px; font-weight:700; color:var(--bright);}
+  .step h3{font-size:20px; line-height:1.4; margin-top:2px;}
+  .step.done h3{font-size:16px; color:var(--dim); font-weight:600;}
+  .step .hint{font-size:14px; color:var(--faint); margin-top:4px;}
+  .step.done .hint{display:none;}
+  .yn{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;}
+  .step.done .yn{margin-top:10px; grid-template-columns:auto auto; justify-content:center;}
+  .step{text-align:center;}
+  .yn button{padding:13px; border-radius:14px; font-weight:700; font-size:16px; color:var(--text); background:var(--surface-2); border:1px solid var(--border-strong); transition:all .2s;}
+  .yn button:hover{border-color:var(--bright);}
+  .yn button.pick{background:var(--purple); border-color:var(--bright);}
+  .step.done .yn button{padding:5px 14px; font-size:14px; border-radius:100px;}
+  .step.done .yn button:not(.pick){opacity:.45;}
+  .link{width:2px; height:34px; margin:0 auto; background:var(--bright); box-shadow:0 0 10px var(--bright); animation:grow .35s ease both; transform-origin:top;}
+  @keyframes grow{from{transform:scaleY(0);}}
+  @keyframes pop{from{opacity:0; transform:translateY(12px) scale(.98);}}
+
+  /* 서비스 결과 */
+  .svc{padding:28px 24px; border-radius:24px; animation:pop .5s ease both;
+    background:radial-gradient(ellipse 70% 55% at 85% 0,rgba(232,184,94,.22),transparent 60%), linear-gradient(160deg,rgba(124,77,255,.35),rgba(20,13,38,.7) 70%), #120C20;
+    border:1px solid rgba(232,184,94,.55); box-shadow:0 0 0 5px rgba(232,184,94,.07), 0 30px 70px -30px rgba(232,184,94,.45);}
+  .svc .found{font-size:13.5px; font-weight:700; color:var(--gold-soft);}
+  .svc h3{font-size:clamp(24px,4.6vw,30px); margin:4px 0 10px;}
+  .svc ul{list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:9px;}
+  .svc li{display:flex; gap:10px; color:var(--dim); font-size:15.5px;}
+  .svc li::before{content:''; flex:0 0 18px; height:18px; margin-top:3px; background:var(--gold-soft);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E") center/contain no-repeat;}
+  .price{margin-top:20px; padding-top:16px; border-top:1px solid var(--border-strong); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .price b{font-size:30px; color:var(--gold-soft);}
+  .price small{color:var(--faint); font-size:13.5px;}
+  .price .tbd{font-size:15px; font-weight:700; color:var(--gold-soft); border:1px dashed var(--gold); border-radius:10px; padding:4px 12px;}
+  .svc .btn{margin-top:20px; width:100%;}
+  /* 신청 전 걱정 풀기 */
+  .ease{padding:50px 0 56px;}
+  /* 아래로 이어지는 네온 화살표 3개 */
+  .arrows{display:block; width:110px; height:110px; margin:0 auto 64px; fill:none; stroke:var(--bright); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;
+    filter:drop-shadow(0 0 8px var(--bright)) drop-shadow(0 0 24px var(--purple));}
+  .apply{padding-top:28px;}
+  @media (max-width:600px){ .arrows{width:78px; height:78px; margin-bottom:44px;} }
+  .arrows polyline{opacity:.25; animation:arw 1.6s ease-in-out infinite;}
+  .arrows polyline:nth-child(2){animation-delay:.22s;} .arrows polyline:nth-child(3){animation-delay:.44s;}
+  @keyframes arw{0%,70%,100%{opacity:.25;} 25%{opacity:1;}}
+  @media (prefers-reduced-motion:reduce){ .arrows polyline{animation:none; opacity:.9;} }
+  .qa{max-width:860px; margin:28px auto 0; padding:22px 24px; border-radius:22px; background:var(--bg-alt); border:1px solid var(--border-strong); display:grid; grid-template-columns:repeat(2, max-content max-content); justify-content:center; align-items:center; gap:6px 26px;}
+  .qa-i{display:contents; font-size:17px; color:var(--dim);}   /* 질문 칸 · 대답 칸이 세로로 줄 맞게 */
+  .qa-i span{padding:10px 0;}
+  .qa-i b{color:var(--text);}
+  .qa-i em{justify-self:start; font-style:normal; font-weight:700; font-size:16px; color:#1A1206; background:var(--gold); padding:3px 12px; border-radius:8px;}
+  .qa-i:nth-child(odd) em{margin-right:44px;}
+  @media (max-width:700px){ .qa{grid-template-columns:minmax(0,max-content) max-content; padding:14px 16px; gap:4px 20px;} .qa-i{font-size:16px;} .qa-i:nth-child(odd) em{margin-right:0;} }
+  /* 셀프 체크 */
+  .chk-box{max-width:860px; margin:0 auto; padding:18px; border-radius:22px; background:var(--bg-alt); border:1px solid var(--border);}
+  .chk{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
+  .ck-row{display:grid; grid-template-columns:62px 1fr 1fr; gap:10px; align-items:stretch;}
+  .ck-g{display:grid; place-items:center; border-radius:14px; background:rgba(124,77,255,.16); border:1px solid var(--border-strong); color:var(--bright); font-weight:700; font-size:16px;}
+  .ck{display:flex; align-items:center; gap:12px; text-align:left; padding:15px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--border-strong); color:var(--text); font:inherit; font-size:16.5px; font-weight:600; cursor:pointer; line-height:1.4;}
+  .ck:hover{border-color:var(--bright);}
+  .ck i{flex:0 0 24px; height:24px; border-radius:8px; border:2px solid var(--border-strong); display:grid; place-items:center;}
+  .ck.on{background:linear-gradient(120deg,rgba(232,184,94,.26),rgba(232,184,94,.08)); border-color:var(--gold);}
+  .ck.on i{background:var(--gold); border-color:var(--gold-soft);}
+  .ck.on i::after{content:''; width:11px; height:6px; border-left:2.5px solid #1A1206; border-bottom:2.5px solid #1A1206; transform:rotate(-45deg) translateY(-1px);}
+  .score{margin-top:14px; display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-radius:16px; background:var(--bg); border:1px solid var(--border-strong);}
+  .sc-n{font-size:17px; color:var(--faint); font-weight:600;} .sc-n b{font-size:44px; line-height:1; color:var(--text); margin-right:2px;}
+  .sc-s{text-align:right;} .sc-s b{display:block; font-size:21px;} .sc-s span{font-size:15px; color:var(--dim);}
+  .chk-box{transition:background .3s, border-color .3s;}
+  .chk-box.lv2 .sc-n b, .chk-box.lv2 .sc-s b{color:#FFC27A;}
+  .chk-box.lv3{background:#15090F; border-color:rgba(255,138,101,.35);} .chk-box.lv3 .sc-n b, .chk-box.lv3 .sc-s b{color:#FF9A6B;}
+  .chk-box.lv4{background:#1B0A0E; border-color:rgba(255,107,107,.5);} .chk-box.lv4 .sc-n b, .chk-box.lv4 .sc-s b{color:#FF7A6B;}
+  .chk-box.lv5{background:#220A0D; border-color:rgba(255,90,90,.7);} .chk-box.lv5 .sc-n b, .chk-box.lv5 .sc-s b{color:#FF5F5F;}
+  .ck.opt i{border-radius:50%;} .ck.opt.on i::after{width:10px; height:10px; border:0; border-radius:50%; background:#1A1206; transform:none;}
+  .road .opts{margin-top:10px; font-size:14.5px; color:var(--text);}
+  .chk-empty{text-align:center; color:var(--faint); margin-top:22px; font-size:16px;}
+  .flow{max-width:620px; margin:0 auto;}
+  .tip{margin-top:6px; color:var(--gold-soft); font-size:15px;}
+  .subs{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+  .svc.sub{padding:18px 16px; background:var(--surface); border:1px solid var(--border-strong); box-shadow:none;}
+  .svc.sub .found{color:var(--faint);}
+  .subs .svc:only-child{grid-column:1 / -1;}
+  .svc.sub h3{font-size:19px; margin:6px 0 0;}
+  .svc.sub .price{margin-top:12px; padding-top:12px;}
+  .svc.sub .price b{font-size:21px;}
+  @media (max-width:640px){ .ck-row{grid-template-columns:1fr; gap:6px; margin-bottom:6px;} .ck-g{justify-self:start; padding:3px 12px; border-radius:999px; font-size:14.5px;} .ck{font-size:16px; padding:13px 14px;} .subs{grid-template-columns:1fr;} .chk-box{padding:14px;} }
+  /* 결과 카드는 가운데 정렬 */
+  .svc{text-align:center;}
+  .svc ul{align-items:center;}
+  .price{justify-content:center;}
+
+  /* ⑤ 신청폼 */
+  .apply{background:var(--bg-alt); border-top:1px solid var(--border);}
+  .form{max-width:620px; margin:32px auto 0; padding:26px 22px; border-radius:24px; background:var(--surface); border:1px solid var(--border-strong);}
+  .road{padding:16px; border-radius:16px; background:var(--bg-alt); border:1px solid var(--border);}
+  .road-t{font-size:13.5px; font-weight:700; color:var(--bright); display:flex; justify-content:space-between;}
+  .road-t span{color:var(--faint); font-weight:400;}
+  .road ol{list-style:none; margin-top:10px; display:flex; flex-direction:column; gap:6px; font-size:14.5px; color:var(--dim);}
+  .road ol li b{color:var(--text);}
+  .road .pickd{margin-top:10px; font-weight:700; color:var(--gold-soft);}
+  .road .empty{margin-top:8px; font-size:14.5px; color:var(--faint);}
+  .field{margin-top:16px;}
+  .field label{display:block; font-size:14px; font-weight:600; margin-bottom:6px;}
+  .field input,.field textarea{width:100%; padding:13px 14px; border-radius:12px; background:var(--bg); border:1px solid var(--border-strong); color:var(--text); font:inherit; font-size:15.5px;}
+  .field textarea{min-height:140px; resize:vertical;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .three{display:grid; grid-template-columns:1fr 1.15fr 1.5fr; gap:12px;}
+  @media(max-width:520px){ .three{grid-template-columns:1fr;} }
+  @media(max-width:520px){ .two{grid-template-columns:1fr;} }
+  .agree{display:flex; gap:8px; margin-top:16px; font-size:14px; color:var(--dim);}
+  .agree.agree2{margin-top:8px;}
+  .agree-err{display:none; margin-top:10px; font-size:14px; color:#FF8A8A;} .agree-err.show{display:block;}
+  .form .btn{width:100%; margin-top:18px;}
+  .form .btn-primary{background:var(--gold); color:#1A1206; box-shadow:0 10px 30px -10px rgba(232,184,94,.8); cursor:pointer;}
+  .after{margin-top:12px; font-size:13.5px; color:var(--faint); text-align:center;}
+  .done{text-align:center; padding:30px 10px;}
+  .done h3{font-size:22px; margin-top:6px;}
+  .done p{color:var(--dim); margin-top:6px;}
+  footer{padding:40px 0; text-align:center; color:var(--faint); font-size:13px;}
+</style>
+</head>
+<body>
+
+<!-- ① 결과 먼저 -->
+<header class="hero">
+  <div class="wrap center">
+    <h1>콘텐츠를 잘 쓰는 사업가는<br>결국 <em>다른 우주</em>에 삽니다</h1>
+    <p class="sub">콘텐츠 기획 전문가와 영상 촬영 · 제작 전문가의 만남</p>
+  </div>
+  <div class="marquee">
+    <div class="row-name j">주인씨필름(영상 촬영·제작 전문)</div>
+    <div class="row" id="row1"></div>
+    <div class="row-name h">횬스랩(콘텐츠 기획 전문)</div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="eyeM" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="22"><rect width="28" height="22" fill="#fff"/><circle cx="18.2" cy="11.2" r="2.7" fill="#000"/></mask></defs></svg>
+    <div class="row rev c3row" id="row2"></div>
+    <div class="row-name hj">함께 한 협업 콘텐츠</div>
+    <div class="row" id="row3"></div>
+  </div>
+</header>
+
+<!-- ② 함께하는 일 -->
+<section class="proof">
+  <div class="wrap">
+    <h2 class="center">현장에서 이렇게 함께해요</h2>
+    <p class="sub center">교육부터 기획 그리고 촬영・제작까지<br>콘텐츠로 무한한 가치를 만들어냅니다</p>
+    <div class="collage"><div class="co-set">
+      <img class="co b" src="sv/co01.jpg" alt="현장 사진">
+      <img class="co" src="sv/co02.jpg" alt="현장 사진">
+      <img class="co" src="sv/co03.jpg" alt="현장 사진">
+      <img class="co" src="sv/co04.jpg" alt="현장 사진">
+      <img class="co" src="sv/co05.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co06.jpg" alt="현장 사진">
+      <img class="co" src="sv/co07.jpg" alt="현장 사진">
+      <img class="co" src="sv/co08.jpg" alt="현장 사진">
+      <img class="co" src="sv/co09.jpg" alt="현장 사진">
+      <img class="co" src="sv/co10.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co11.jpg" alt="현장 사진">
+      <img class="co" src="sv/co12.jpg" alt="현장 사진">
+      <img class="co" src="sv/co13.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co14.jpg" alt="현장 사진">
+      <img class="co" src="sv/co15.jpg" alt="현장 사진">
+      <img class="co" src="sv/co16.jpg" alt="현장 사진">
+      <img class="co" src="sv/co17.jpg" alt="현장 사진">
+      <img class="co" src="sv/co18.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co19.jpg" alt="현장 사진">
+      <img class="co" src="sv/co20.jpg" alt="현장 사진">
+      <img class="co" src="sv/co21.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co22.jpg" alt="현장 사진">
+      <img class="co" src="sv/co23.jpg" alt="현장 사진">
+      <img class="co" src="sv/co24.jpg" alt="현장 사진">
+      <img class="co" src="sv/co25.jpg" alt="현장 사진">
+      <img class="co" src="sv/co26.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co27.jpg" alt="현장 사진">
+      <img class="co" src="sv/co28.jpg" alt="현장 사진">
+      <img class="co" src="sv/co29.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co30.jpg" alt="현장 사진">
+      <img class="co" src="sv/co31.jpg" alt="현장 사진">
+      <img class="co" src="sv/co32.jpg" alt="현장 사진">
+      <img class="co" src="sv/co33.jpg" alt="현장 사진">
+      <img class="co" src="sv/co34.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co35.jpg" alt="현장 사진">
+      <img class="co" src="sv/co36.jpg" alt="현장 사진">
+      <img class="co" src="sv/co37.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co38.jpg" alt="현장 사진">
+      <img class="co" src="sv/co39.jpg" alt="현장 사진">
+      <img class="co" src="sv/co40.jpg" alt="현장 사진">
+      <img class="co" src="sv/co41.jpg" alt="현장 사진">
+      <img class="co" src="sv/co42.jpg" alt="현장 사진">
+      <img class="co" src="sv/co43.jpg" alt="현장 사진">
+      <img class="co" src="sv/co44.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co45.jpg" alt="현장 사진">
+      <img class="co" src="sv/co46.jpg" alt="현장 사진">
+      <img class="co" src="sv/co47.jpg" alt="현장 사진">
+      <img class="co" src="sv/co48.jpg" alt="현장 사진">
+      <img class="co" src="sv/co49.jpg" alt="현장 사진">
+      <img class="co" src="sv/co50.jpg" alt="현장 사진">
+      <img class="co" src="sv/co51.jpg" alt="현장 사진">
+      <img class="co b" src="sv/co52.jpg" alt="현장 사진">
+      <img class="co" src="sv/co53.jpg" alt="현장 사진">
+      <img class="co" src="sv/co54.jpg" alt="현장 사진">
+      <img class="co" src="sv/co55.jpg" alt="현장 사진">
+      <img class="co" src="sv/co56.jpg" alt="현장 사진">
+      <img class="co" src="sv/co57.jpg" alt="현장 사진">
+      <img class="co" src="sv/co58.jpg" alt="현장 사진">
+      <img class="co" src="sv/co59.jpg" alt="현장 사진">
+      <img class="co" src="sv/co60.jpg" alt="현장 사진">
+    </div></div>
+    <p class="swipe-hint">← 옆으로 넘겨 보세요 →</p>
+  </div>
+</section>
+
+<!-- ③ 고민 하나 -->
+<section class="focus" id="focus">
+  <div class="wrap">
+    <div class="ask">
+      <h2>지금 가장 큰 고민,<br>같이 풀어볼까요?</h2>
+      <p>해당되는 것만 골라 보세요. 상담이 훨씬 빨라져요.</p>
+      <button class="btn btn-primary" id="start" type="button">셀프 체크 하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 셀프 체크 -->
+<section class="tree on" id="tree">
+  <div class="stem"></div>
+  <div class="wrap">
+    <div class="chk-box">
+      <div class="map-head"><span>셀프 체크 · 줄마다 더 가까운 쪽을 골라 주세요</span><button type="button" id="reset">다시 고르기</button></div>
+      <div class="chk" id="chk"></div>
+    </div>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<!-- ④-2 신청 전 걱정 풀기 -->
+<section class="ease" id="ease">
+  <div class="wrap">
+    <svg class="arrows" viewBox="0 0 60 60" aria-hidden="true"><polyline points="8,5 30,23 52,5"/><polyline points="8,21 30,39 52,21"/><polyline points="8,37 30,55 52,37"/></svg>
+    <h2 class="center">이런 것들도 고민이셨죠?</h2>
+    <p class="sub center">걱정되는 것부터 답해 드릴게요.</p>
+    <div class="qa">
+      <div class="qa-i"><span>스마트폰으로 <b>찍기만</b> 해도 될까요?</span><em>네!</em></div>
+      <div class="qa-i"><span><b>뭘 찍을지 몰라도</b> 될까요?</span><em>그럼요!</em></div>
+      <div class="qa-i"><span><b>편집을 하나도 몰라도</b> 될까요?</span><em>네!</em></div>
+      <div class="qa-i"><span><b>카메라 앞이 어색해도</b> 될까요?</span><em>그럼요!</em></div>
+      <div class="qa-i"><span><b>촬영이 처음</b>이어도 될까요?</span><em>네!</em></div>
+      <div class="qa-i"><span><b>서울이 아니어도</b> 될까요?</span><em>네!</em></div>
+      <div class="qa-i"><span><b>작은 가게</b>여도 될까요?</span><em>그럼요!</em></div>
+      <div class="qa-i"><span>신청하면 <b>상담부터</b> 받을 수 있나요?</span><em>네!</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 신청 -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <svg class="arrows" viewBox="0 0 60 60" aria-hidden="true"><polyline points="8,5 30,23 52,5"/><polyline points="8,21 30,39 52,21"/><polyline points="8,37 30,55 52,37"/></svg>
+    <h2 class="center">남은 고민은 여기 다 적어주세요</h2>
+    <p class="sub center">고른 항목은 자동으로 담겨요. 꼼꼼히 보고 먼저 연락드릴게요.</p>
+    <form class="form" id="form" novalidate>
+      <div class="road" id="road"></div>
+      <div class="three">
+        <div class="field"><label for="fName">이름</label><input id="fName" autocomplete="name"></div>
+        <div class="field"><label for="fPhone">연락처</label><input id="fPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000"></div>
+        <div class="field"><label for="fBiz">업체명 · 업종</label><input id="fBiz" placeholder="예) 퍼플 카페 · 요식업"></div>
+      </div>
+      <div class="field"><label for="fPlace">사업장 위치</label><input id="fPlace" placeholder="예) 서울 강남구"></div>
+      <div class="field"><label for="fLink">채널 주소 (선택)</label><input id="fLink" placeholder="인스타 · 유튜브 · 홈페이지"></div>
+      <div class="field"><label for="fWorry">더 자세한 고민</label>
+        <textarea id="fWorry" placeholder="예) 매장은 잘 되는데 온라인 문의가 거의 없어요. 인스타는 하고 있는데…"></textarea></div>
+      <label class="agree"><input type="checkbox" id="fAgree"> (필수) 상담 연락을 위한 개인정보 수집에 동의해요.</label>
+      <label class="agree agree2"><input type="checkbox" id="fAgree2"> (필수) 자료 및 웨비나 참여 링크 전달 등을 위한 홍보에 동의해요.</label>
+      <p class="agree-err" id="agreeErr">두 항목 모두 동의해야 신청할 수 있어요.</p>
+      <button class="btn btn-primary" type="submit">상담 신청하기</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 횬스랩 × 주인씨필름</footer>
+
+<script>
+/* ---------- ① 포트폴리오: 주인씨필름 영상 · 횬스랩 성과 · 함께 만든 콘텐츠를 섞어서 ---------- */
+// 출처: juinseefilm.com/portfolio , 횬스랩 포트폴리오(캔바)
+function film(id, who, cap){
+  var w = WHO_TAG[who];
+  return '<a class="pf long" href="https://youtu.be/' + id + '" target="_blank" rel="noopener"><img src="sv/yt_' + id + '.jpg" alt="">' +
+    '<span class="tag ' + who + '">' + w + '</span>' + (cap ? '<span class="cap">' + cap + '</span>' : '') + '</a>';
+}
+function shorts(id){
+  return '<a class="pf short" href="https://youtube.com/shorts/' + id + '" target="_blank" rel="noopener"><img src="sv/yt_' + id + '.jpg" alt=""><span class="tag hj">함께</span></a>';
+}
+var SHOW_CS_TEXT = false;
+function cs(img, who, from, to, what, pos){
+  return '<div class="pf case"><img src="sv/' + img + '.jpg" alt=""' + (pos ? ' style="object-position:' + pos + '"' : '') + '>' +
+    '<span class="tag h">횬스랩</span>' +
+    // 성과 문구(업종 · 숫자)는 다시 정리할 때까지 숨김 (2026-11-18). SHOW_CS_TEXT 를 true 로 바꾸면 다시 나와요.
+    (SHOW_CS_TEXT ? '<div class="cs-txt"><div class="cs-who">' + who + '</div>' +
+    '<div class="cs-num">' + (from ? '<small>' + from + ' → </small>' : '') + to + '</div><div class="cs-what">' + what + '</div></div>' : '') + '</div>';
+}
+var WHO_TAG = { h:'횬스랩', j:'주인씨필름', hj:'함께 만든 콘텐츠' };
+// 1줄: 주인씨필름 영상
+var r1 = [
+  film('9GML2bjIlhU','j','필라테스 기구 브랜드 · 글로벌 광고'),
+  film('KPsuqJdrSJc','j','프리미엄 펜션 · 홍보 영상'),
+  film('u_wX3xOHgmo','j','패션 브랜드 필름'),
+  film('q7EJ0PzeK-g','j','스크린골프 · 광고 CF'),
+  film('bWACUnRBW1g','j','19,000평 · 기업 홍보 영상'),
+  film('MXzgIhG_wxs','j','사업가 300명 모임 · 스케치 영상'),
+  film('-iTHcJQfsYE','j','칼 연마 · 시네마틱 영상'),
+  film('_DiJV7JoVHA','j','해외 상영 · 글로벌 기업 홍보')
+].join('');
+// 2줄: 횬스랩 성과 (실제 콘텐츠 캡처 + 숫자)
+var r2 = [
+  cs('case1','에스테틱 · 2년 대행','4만','14만','팔로워','center 80%'),
+  cs('case2','컬러 컨설팅 · 1년 대행','575','4,030','팔로워'),
+  cs('case5','양말 브랜드 · 월 20개','','673%↑','광고 효율 (두 달)'),
+  cs('case4','낚시 채널 · 대행','300','1만','팔로워'),
+  cs('case6','피부관리샵 · 대행','','73만','영상 한 편 조회수'),
+  cs('case3','인테리어 소품 쇼핑몰 · 1년','800','1,900','팔로워'),
+  cs('case7','만두 가게 · 대행','','2배','SNS 보고 온 포장 손님'),
+  cs('case8','정육 식당 · 대행','1,000','1,900','팔로워')
+].join('');
+// 3줄: 함께 만든 콘텐츠 (퍼플 유니버스 팟캐스트 · 쇼츠)
+var r3 = [
+  film('KwnqpQlL3Uc','hj'),
+  film('FFPIUFgT2Ws','hj'),
+  film('qNfpTqLDRzQ','hj'),
+  film('c0YijgwVC-I','hj'),
+  film('v98A9itEzOo','hj'),
+  film('Qm9kkk4X7fM','hj'),
+  film('6gQRVdOYetY','hj'),
+  film('JCBiqez1RVo','hj'),
+  film('8lJ0e-R5dMs','hj'),
+  film('pMsBFvEOXFo','hj'),
+  film('eu47_C0BUIc','hj'),
+  film('NZstPBthnlA','hj')
+].join('');
+document.getElementById('row1').innerHTML = r1 + r1;   // 두 번 이어 붙여 끊김 없이 흐르게
+// 횬스랩 사례: 대표님이 다시 정리한 3개 (2026-11-18). 예전 8개(r2)는 위에 남겨 둠.
+function c3(img, who, lines){
+  return '<div class="c3"><img src="sv/' + img + '.jpg" alt=""><div class="c3-t"><div class="c3-who">' + who + '</div>' +
+    lines.map(function(l){ return '<div class="c3-line">' + l + '</div>'; }).join('') + '</div></div>';
+}
+// 사례 카드 사이사이에 조회수 잘 나온 숏폼 캡처를 12~13개씩 (2026-11-24, 모두 52장). 조회수는 캡처에 찍힌 숫자 그대로(K는 만으로 바꿈).
+var SFK = {sf01:'퍼스널 브랜딩(에스테틱)', sf02:'수제 만두 가게(송도)', sf03:'SMP 전문샵(대전)', sf04:'인테리어 소품(용인)', sf05:'낚시 가게(영종도)', sf06:'낚시 가게(영종도)', sf07:'정육점(대전)', sf08:'컬러 컨설팅(청담동)', sf09:'수제 만두 가게(송도)', sf10:'SMP 전문샵(대전)', sf11:'낚시 가게(영종도)', sf12:'수제 만두 가게(송도)', sf13:'인테리어 소품(용인)', sf14:'정육점(대전)', sf15:'낚시 가게(영종도)', sf16:'컬러 컨설팅(청담동)', sf17:'아동 한복(진주)', sf18:'낚시 가게(영종도)', sf19:'인테리어 소품(용인)', sf20:'퍼스널 브랜딩(에스테틱)', sf21:'컬러 컨설팅(청담동)', sf22:'유아동 스티커(안산)', sf23:'유아동 스티커(안산)', sf24:'유아동 스티커(안산)', sf25:'유아동 스티커(안산)', sf26:'퍼스널 브랜딩(암웨이)', sf27:'퍼스널 브랜딩(부동산)', sf28:'퍼스널 브랜딩(부동산)', sf29:'풀빌라 펜션(홍천)', sf30:'풀빌라 펜션(홍천)', sf31:'풀빌라 펜션(홍천)', sf32:'풀빌라 펜션(홍천)', sf33:'퍼스널 브랜딩(자산 관리)', sf34:'퍼스널 브랜딩(자산 관리)', sf35:'퍼스널 브랜딩(자산 관리)', sf36:'한의원(압구정동)', sf37:'한의원(압구정동)', sf38:'한의원(압구정동)', sf39:'한의원(압구정동)', sf40:'한의원(압구정동)', sf41:'한의원(압구정동)', sf42:'한의원(압구정동)', sf43:'한의원(압구정동)', sf44:'한의원(압구정동)', sf45:'맞춤 정장샵(청담동)', sf46:'맞춤 정장샵(청담동)', sf47:'맞춤 정장샵(청담동)', sf48:'아동 한복(진주)', sf49:'아동 한복(진주)', sf50:'아동 한복(진주)', sf51:'아동 한복(진주)', sf52:'퍼스널 브랜딩(출판업)'};   // 숏폼별 사업 분류 (파일 이름 → 분류)
+function sf(img, v){
+  return '<div class="sf"><img src="sv/' + img + '.jpg" alt=""><div class="sf-v"><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2.6 10.6C7 3.2 21 3.2 25.4 10.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14.4" r="5.4" fill="#fff" mask="url(#eyeM)"/></svg>' + v + (SFK[img] ? '<span class="sf-k">' + SFK[img] + '</span>' : '') + '</div></div>';
+}
+var r2c = [
+  c3('case_a','낚시 부녀 채널 · 1년',['유튜브 구독자 <b>1.4만 명</b> 증가','인스타그램 <b>1만 명</b> 증가']),
+  sf('sf01','136만'), sf('sf22','4만'), sf('sf36','3.5만'), sf('sf05','443.7만'), sf('sf40','1.3만'), sf('sf02','16.9만'), sf('sf33','5.7만'), sf('sf29','3.4만'), sf('sf45','7.4만'), sf('sf03','73.5만'), sf('sf27','3.9만'), sf('sf48','1.6만'), sf('sf21','107.5만'),
+  c3('case_b','청담동 맞춤 정장 · 8개월',['인스타그램 영상을 보고 온 손님이','<b>1,000만 원 이상</b> 하이엔드 정장 맞춤']),
+  sf('sf06','157만'), sf('sf07','4.9만'), sf('sf38','6.2만'), sf('sf26','16.9만'), sf('sf46','7.3만'), sf('sf08','161.5만'), sf('sf34','1.2만'), sf('sf49','8만'), sf('sf31','1만'), sf('sf09','11.9만'), sf('sf41','8.2만'), sf('sf10','36만'), sf('sf25','7.6만'),
+  c3('case_c','오라소마 컬러 컨설팅 · 1년',['인스타그램 <b>4천 명</b> 증가','평균 조회수 1만 이상']),
+  sf('sf11','68.9만'), sf('sf12','2.8만'), sf('sf37','2만'), sf('sf32','9.6만'), sf('sf13','9.9만'), sf('sf35','1.3만'), sf('sf50','1만'), sf('sf20','40.6만'), sf('sf14','3.2만'), sf('sf42','2.6만'), sf('sf24','7.9만'), sf('sf47','3.9만'), sf('sf15','21.3만'),
+  c3('case_d','프라이빗 풀빌라 펜션 · 일회성',['성수기 펜션 홍보 영상 14개 제작','광고비 50만 원으로 2,000만 원 매출 발생']),
+  sf('sf16','105.7만'), sf('sf17','1.1만'), sf('sf39','2.8만'), sf('sf18','25.1만'), sf('sf23','3.2만'), sf('sf51','6.7만'), sf('sf19','2.9만'), sf('sf52','10.5만'), sf('sf30','5.3만'), sf('sf43','1.8만'), sf('sf28','1.4만'), sf('sf44','1.4만'), sf('sf04','4.6만')
+].join('');
+document.getElementById('row2').innerHTML = r2c + r2c;   // 두 번 이어 붙여 끊김 없이 흐르게
+document.getElementById('row3').innerHTML = r3 + r3;
+// 카드가 좁아 분류 글자가 잘리면 조회수 아랫줄로 내린다
+function sfFit(){
+  [].forEach.call(document.querySelectorAll('#row2 .sf-v'), function(v){
+    var k = v.querySelector('.sf-k'); if(!k) return;
+    v.classList.remove('two');
+    if(k.scrollWidth > k.clientWidth + 1) v.classList.add('two');
+  });
+}
+window.addEventListener('load', sfFit); window.addEventListener('resize', sfFit);
+
+/* ---------- ④ 셀프 체크: 고른 항목마다 점수를 더해 가장 맞는 서비스를 고름 ---------- */
+var CHECKS = [   // 한 줄(유형)에 2개씩. g = 유형 이름
+  { g:'기획', t:'기존 콘텐츠 기획안이 제대로 됐는지 전문가의 검토가 필요해요', w:{ s_zoom:4 } },
+  { g:'기획', t:'0부터 새롭게 콘텐츠 기획안을 짜야 하는 상황입니다',           w:{ s_self:3, s_zoom:1 } },
+  { g:'촬영', t:'카메라 앞이 어색하고 촬영 해본 적이 없어요',     w:{ s_self:3 } },
+  { g:'촬영', t:'카메라가 어색하진 않는데 촬영 조언이 필요해요', w:{ s_self:3 } },
+  { g:'편집', t:'콘텐츠 편집에 할애할 시간이 아예 없어요',                 w:{ s_self:4 } },
+  { g:'편집', t:'콘텐츠 편집에 할애할 시간이 있거나 직원이 있는 상황', w:{ s_zoom:2, s_member:1 } },
+  { g:'운영', t:'업로드 하고 관리할 시간이 없어요',           w:{ s_self:3, s_pro:1 } },
+  { g:'운영', t:'편집된 완성본만 있으면 운영은 가능해요',     w:{ s_self:3 } },
+  { g:'배움', t:'1:1 멘토링이 필요한 상황이에요',                 w:{ s_zoom:4 } },
+  { g:'배움', t:'많은 분들과 지속적으로 성장하고 싶어요',          w:{ s_member:5 } }
+];
+var WHO = { h:['h','횬스랩 단독'], j:['j','주인씨필름 단독 · 구주인 대표'], hj:['hj','횬스랩 × 주인씨필름 협업'], pu:['hj','퍼플 유니버스 · 횬스랩 × 주인씨필름'] };
+var S = {
+  s_zoom: { name:'원데이 줌컨설팅', short:'줌', who:'h', price:'22만 원', note:'부가세 포함',
+            items:['90분 1:1 줌 진행','3C 전략 · 4H 전략 구성','브랜드 페르소나 정립','6개월 운영 플랜 제공'] },
+  s_member:{ name:'퍼플 유니버스 멤버십', short:'멤버십', who:'pu', price:'220만 원', note:'1년 · 부가세 포함 · 12개월 할부 시 월 약 18만 원',
+            items:['1년 동안 사업가들과 함께 성장','1:1 줌코칭 · 분기별 1회','매주 일요일 밤 9시 전체 줌미팅 (오프라인 일정에 따라 변동)','매월 오프라인 모임 2회 · 전문가 강의'] },
+  s_self: { name:'찍기만 하세요', short:'셀프 촬영', who:'hj', price:'월 55만 원', note:'부가세 포함 · 광고비 별도',
+            items:['직접 찍어서 보내주시면 끝','콘텐츠 기획 + 편집해서 납품','기획은 분기마다 한 번 새로','스레드 · 카드뉴스 기획도 가능','촬영이 어려우면 1회 방문해 알려드려요 (촬영비 별도)','올리고 관리하는 SNS 운영도 맡길 수 있어요 (운영비 별도)'] },
+  s_pro:  { name:'대행 · 롱폼 특화', short:'롱폼', who:'hj', price:'월 330만 원부터', note:'부가세 포함 · 광고비 별도',
+            items:['월 2회 촬영','10분 이내 월 8개 또는 10~20분 월 4개','+ 숏폼 16개 · 3개 플랫폼 업로드','[판매 퍼널 설계] 서비스 제공'] },
+  s_promo:{ name:'스타일리쉬 홍보 영상', short:'홍보 영상', who:'j', price:'미팅 후 결정', note:'',
+            items:['브랜드 홍보 영상 기획 · 촬영 · 편집','[주인씨필름] 전문 제작팀','광고 · 상세페이지에 바로 쓰는 영상'] }
+};
+
+var LEVELS = [   // [몇 개부터, 상태, 한 줄 설명]
+  [0,'체크 전','해당되는 것을 골라 주세요'],
+  [1,'양호','지금처럼 가도 괜찮아요'],
+  [2,'주의','콘텐츠 점검이 필요해요'],
+  [3,'경고','혼자 하기엔 벅찬 상태예요'],
+  [4,'심각','맡기는 걸 권해 드려요'],
+  [5,'긴급','지금 바로 상담이 필요해요']
+];
+// 범위 · 예산: 둘 중 하나만 고르는 칸. 문제 개수(/10)에는 세지 않고, 추천에만 반영해요.
+var OPTS = {
+  scope:  { g:'범위', o:[ { t:'개인 · 신규 창업자',               w:{ s_self:1, s_zoom:1 } },
+                          { t:'법인 · 전문 자격사 · 중소기업 이상', w:{ s_pro:3 } } ] },
+  budget: { g:'예산', o:[ { t:'월 100만 원 미만 지출 가능',                  w:{ s_self:2, s_pro:-20 } },   // 예산이 적으면 롱폼 특화는 추천하지 않음
+                          { t:'월 100만 원 이상 지출 가능',                  w:{ s_pro:20 } } ] }   // 예산이 넉넉하면 롱폼 특화를 먼저
+};
+var sel = {};      // { scope:0|1, budget:0|1 }
+var picked = {};   // 고른 체크 항목 번호
+var ORDER = ['s_self','s_zoom','s_member','s_pro','s_promo'];   // 점수가 같을 때 앞쪽이 먼저
+function rank(){
+  var sc = {};
+  Object.keys(picked).forEach(function(i){ var w = CHECKS[i].w; Object.keys(w).forEach(function(k){ sc[k] = (sc[k] || 0) + w[k]; }); });
+  Object.keys(sel).forEach(function(k){ var w = OPTS[k].o[sel[k]].w; Object.keys(w).forEach(function(x){ sc[x] = (sc[x] || 0) + w[x]; }); });
+  return Object.keys(sc).filter(function(k){ return sc[k] > 0; }).sort(function(a,b){ return (sc[b] - sc[a]) || (ORDER.indexOf(a) - ORDER.indexOf(b)); });
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function card(id, main){
+  var s = S[id], w = WHO[s.who], tips = '';
+  if(main && id === 's_self' && picked[2]) tips += '<p class="tip">촬영이 처음이면 1회 방문해서 알려드려요. 얼굴 없이 하는 스레드 · 카드뉴스로 시작할 수도 있어요.</p>';
+  if(main && id === 's_self' && picked[3]) tips += '<p class="tip">1회 방문해서 자리 · 빛 · 소리 잡는 법을 알려드려요 (촬영비 별도).</p>';
+  if(main && id === 's_self' && picked[6]) tips += '<p class="tip">올리고 관리하는 것까지 원하시면 SNS 운영을 더해 드려요 (운영비 별도).</p>';
+  if(main && id === 's_self' && picked[7]) tips += '<p class="tip">기획 + 편집한 완성본을 보내드려요. 올리는 건 직접 하시면 돼요.</p>';
+  return '<div class="svc' + (main ? '' : ' sub') + '"><div class="found">' + (main ? '지금 대표님께 가장 맞는 서비스' : '함께 보면 좋아요') + '</div>' +
+    '<span class="tag ' + w[0] + '">' + w[1] + '</span><h3>' + s.name + '</h3>' + tips +
+    (main ? '<ul>' + s.items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="price"><small>기본 단가</small><b>' + s.price + '</b>' + (s.note ? '<small>' + s.note + '</small>' : '') + '</div>' +
+    (main ? '<a class="btn btn-primary" href="#apply">이 서비스로 상담 신청하기</a>' : '') + '</div>';
+}
+function drawFlow(scroll){
+  var rows = '', i;
+  for(i = 0; i < CHECKS.length; i += 2){
+    rows += '<div class="ck-row"><div class="ck-g">' + CHECKS[i].g + '</div>' + [i, i + 1].map(function(k){
+      return '<button type="button" class="ck opt' + (picked[k] ? ' on' : '') + '" data-i="' + k + '" aria-pressed="' + (picked[k] ? 'true' : 'false') + '"><i></i><span>' + CHECKS[k].t + '</span></button>'; }).join('') + '</div>';
+  }
+  function optRow(k){
+    return '<div class="ck-row"><div class="ck-g">' + OPTS[k].g + '</div>' + OPTS[k].o.map(function(o, j){
+      return '<button type="button" class="ck opt' + (sel[k] === j ? ' on' : '') + '" data-o="' + k + ':' + j + '" aria-pressed="' + (sel[k] === j ? 'true' : 'false') + '"><i></i><span>' + o.t + '</span></button>'; }).join('') + '</div>';
+  }
+  document.getElementById('chk').innerHTML = optRow('scope') + rows + optRow('budget');
+  // 상품은 추천하지 않고 상담 신청으로 안내 (2026-11-23 대표님 결정). rank() · card() · S 는 남겨만 둠
+  var h = '<p class="chk-empty">고른 내용은 상담 신청서에 자동으로 담겨요.</p>';   // 결과 카드는 띄우지 않음 (2026-11-23)
+  document.getElementById('flow').innerHTML = h;
+  drawRoad();
+}
+document.getElementById('chk').addEventListener('click', function(e){
+  var b = e.target.closest('.ck'); if(!b) return;
+  if(b.dataset.o){ var o = b.dataset.o.split(':'); if(sel[o[0]] === +o[1]) delete sel[o[0]]; else sel[o[0]] = +o[1]; drawFlow(false); return; }
+  var i = +b.dataset.i;   // 한 줄(유형)에서는 하나만: 짝꿍 칸은 풀어 줌
+  if(picked[i]) delete picked[i]; else { delete picked[i ^ 1]; picked[i] = 1; }
+  drawFlow(false);
+});
+document.getElementById('start').addEventListener('click', function(){ document.getElementById('tree').scrollIntoView({ behavior:'smooth', block:'start' }); });
+document.getElementById('reset').addEventListener('click', function(){ picked = {}; sel = {}; drawFlow(false); });
+
+/* ---------- ⑤ 신청폼: 고른 항목이 자동으로 담김 ---------- */
+function drawRoad(){
+  var ks = Object.keys(picked), r = rank(), os = Object.keys(sel);
+  var h = '<div class="road-t">나의 셀프 체크<span>자동으로 담겨요</span></div>';
+  if(os.length) h += '<p class="opts">' + ['scope','budget'].filter(function(k){ return k in sel; }).map(function(k){ return OPTS[k].g + ' · ' + OPTS[k].o[sel[k]].t; }).join('<br>') + '</p>';
+  if(!ks.length && !r.length){ h += '<p class="empty">위에서 고르면 여기에 담겨요.</p>'; }
+  else {
+    h += '<ol>' + ks.map(function(i){ return '<li>✓ ' + CHECKS[i].t + '</li>'; }).join('') + '</ol>';
+  }
+  document.getElementById('road').innerHTML = h;
+}
+// 확인용: 주소 끝에 #demo 를 붙이면 몇 개를 고른 모습으로 열림
+if(location.hash === '#demo'){ picked = { 0:1, 2:1, 4:1 }; }   // 줄마다 하나씩
+if(location.hash.indexOf('#pick=') === 0){ location.hash.slice(6).split(',').forEach(function(i){ picked[+i] = 1; }); }
+drawFlow(false);
+
+['fAgree','fAgree2'].forEach(function(id){ document.getElementById(id).addEventListener('change', function(){ document.getElementById('agreeErr').classList.remove('show'); }); });
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbwDzbGSI5X9JnZUXxdXcoDb7UVJRm4jUJ73qzACFs2hzzZDsNqGTtyiD9vEzhxB_-EP/exec";   // apply3 과 같은 접수 주소 ('올인원신청' 탭)
+var fPhone = document.getElementById('fPhone');
+fPhone.addEventListener('input', function(){   // 숫자만 쳐도 010-0000-0000 모양으로
+  var d = this.value.replace(/\D/g, '').slice(0, 11);
+  this.value = d.length > 7 ? d.slice(0,3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4) : d.length > 3 ? d.slice(0,3) + '-' + d.slice(3) : d;
+});
+function fv(id){ return document.getElementById(id).value.trim(); }
+function formMsg(t){ var e = document.getElementById('agreeErr'); e.textContent = t; e.classList.toggle('show', !!t); }
+['fName','fPhone','fBiz','fPlace'].forEach(function(id){ document.getElementById(id).addEventListener('input', function(){ formMsg(''); }); });
+function selfCheckText(){   // 고른 셀프 체크를 글로
+  var out = ['scope','budget'].filter(function(k){ return k in sel; }).map(function(k){ return OPTS[k].g + ' · ' + OPTS[k].o[sel[k]].t; });
+  Object.keys(picked).forEach(function(i){ out.push('✓ ' + CHECKS[i].t); });
+  return out.join('\n');
+}
+var sending = false;
+document.getElementById('form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  if(sending) return;
+  var form = this, btn = form.querySelector('button[type="submit"]');
+  var need = [['fName','이름을 적어주세요.'], ['fPhone','연락처를 적어주세요.'], ['fBiz','업체명 · 업종을 적어주세요.'], ['fPlace','사업장 위치를 적어주세요.']];
+  for(var k = 0; k < need.length; k++){
+    if(!fv(need[k][0])){ formMsg(need[k][1]); document.getElementById(need[k][0]).focus(); return; }
+  }
+  if(!/^01[016789]-\d{3,4}-\d{4}$/.test(fv('fPhone'))){ formMsg('연락처를 010-0000-0000 모양으로 적어주세요.'); fPhone.focus(); return; }
+  if(!(document.getElementById('fAgree').checked && document.getElementById('fAgree2').checked)){ formMsg('두 항목 모두 동의해야 신청할 수 있어요.'); return; }   // 두 동의 모두 필수
+  formMsg('');
+  var chk = selfCheckText();
+  var concern = (chk ? '[셀프 체크]\n' + chk + '\n\n' : '') + '[홍보 동의] 동의' + (fv('fWorry') ? '\n\n[고민]\n' + fv('fWorry') : '');
+  var body = JSON.stringify({
+    type: 'allinone',                 // Code.gs 의 allinoneApply → '올인원신청' 탭
+    name: fv('fName'), phone: fv('fPhone'), biz: fv('fBiz'), chapter: '서비스 안내(apply4)', area: fv('fPlace'),
+    links: fv('fLink'), shoot: '-', manage: '-', concern: concern, when: '-', agree: '동의'
+  });
+  sending = true; btn.disabled = true; var old = btn.textContent; btn.textContent = '보내는 중…';
+  function fail(t){ sending = false; btn.disabled = false; btn.textContent = old; formMsg(t); }
+  try{
+    var res = await fetch(ENDPOINT, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: body, redirect:'follow' });
+    var out = await res.json().catch(function(){ return null; });
+    if(out && out.ok === false){ fail('접수 중 문제가 생겼어요: ' + (out.error || '알 수 없는 오류')); return; }
+  }catch(err){
+    try{ await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: body }); }
+    catch(err2){ fail('전송에 실패했어요. 인터넷 연결을 확인하고 다시 눌러주세요.'); return; }
+  }
+  form.innerHTML = '<div class="done"><div style="font-size:34px;">💜</div><h3>신청이 접수됐어요</h3>' +
+    '<p>셀프 체크와 적어주신 내용을 꼼꼼히 보고,<br>함께할 수 있는 곳이면 먼저 연락드릴게요.</p></div>';
+  document.getElementById('apply').scrollIntoView({ block:'start' });
+});
+
+// 현장 사진: 끝과 끝이 이어지게 (묶음을 3번 놓고 가운데에서 시작, 한 묶음 넘어가면 제자리로)
+(function(){
+  var col = document.querySelector('.collage'); if(!col) return;
+  var set = col.querySelector('.co-set'); if(!set) return;
+  for(var k = 0; k < 2; k++){ var c = set.cloneNode(true); c.setAttribute('aria-hidden','true'); col.appendChild(c); }
+  function W(){ return col.children[1].offsetLeft - col.children[0].offsetLeft; }
+  function fix(){ var w = W(); if(!w) return; if(col.scrollLeft < w * 0.5) col.scrollLeft += w; else if(col.scrollLeft > w * 1.5) col.scrollLeft -= w; }
+  col.scrollLeft = W();
+  col.addEventListener('scroll', fix, {passive:true});
+  window.addEventListener('resize', function(){ col.scrollLeft = W(); });
+})();
+
+// 횬스랩 줄: 사례 카드가 화면에 보이는 동안만 30% 느리게 (부드럽게 바뀌도록 조금씩 맞춤)
+(function(){
+  var row = document.getElementById('row2'); if(!row || !row.getAnimations) return;
+  var cards = row.querySelectorAll('.c3'), rate = 1, last = 0;
+  function tick(now){
+    var an = row.getAnimations()[0], dt = Math.min(200, now - (last || now)); last = now;
+    if(an){
+      var on = false, w = window.innerWidth;
+      for(var i = 0; i < cards.length; i++){ var r = cards[i].getBoundingClientRect(); if(r.right > 0 && r.left < w){ on = true; break; } }
+      var goal = on ? 0.7 : 1;
+      if(Math.abs(goal - rate) > 0.001){ rate += (goal - rate) * (1 - Math.exp(-dt / 350)); an.playbackRate = rate; }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
