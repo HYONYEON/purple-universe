@@ -253,7 +253,7 @@
   .field{margin-top:16px;}
   .field label{display:block; font-size:14px; font-weight:600; margin-bottom:6px;}
   .field input,.field textarea{width:100%; padding:13px 14px; border-radius:12px; background:var(--bg); border:1px solid var(--border-strong); color:var(--text); font:inherit; font-size:15.5px;}
-  .field textarea{min-height:140px; resize:vertical;}
+  .field textarea{min-height:140px; resize:vertical;} .field #fWorry{min-height:210px;}   /* 고민 칸은 1.5배 */
   .two{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   .three{display:grid; grid-template-columns:1fr 1.15fr 1.5fr; gap:12px;}
   @media(max-width:520px){ .three{grid-template-columns:1fr;} }
@@ -416,13 +416,13 @@
         <div class="field"><label for="fBiz">업체명 · 업종</label><input id="fBiz" placeholder="예) 퍼플 카페 · 요식업"></div>
       </div>
       <div class="field"><label for="fPlace">사업장 위치</label><input id="fPlace" placeholder="예) 서울 강남구"></div>
-      <div class="field"><label for="fLink">채널 주소 (선택)</label><input id="fLink" placeholder="인스타 · 유튜브 · 홈페이지"></div>
+      <div class="field"><label for="fLink">채널 주소 (선택)</label><textarea id="fLink" placeholder="인스타 · 유튜브 · 홈페이지"></textarea></div>
       <div class="field"><label for="fWorry">더 자세한 고민</label>
         <textarea id="fWorry" placeholder="예) 매장은 잘 되는데 온라인 문의가 거의 없어요. 인스타는 하고 있는데…"></textarea></div>
       <label class="agree"><input type="checkbox" id="fAgree"> (필수) 상담 연락을 위한 개인정보 수집에 동의해요.</label>
       <label class="agree agree2"><input type="checkbox" id="fAgree2"> (필수) 자료 및 웨비나 참여 링크 전달 등을 위한 홍보에 동의해요.</label>
       <p class="agree-err" id="agreeErr">두 항목 모두 동의해야 신청할 수 있어요.</p>
-      <button class="btn btn-primary" type="submit">무료 컨설팅 신청하기</button>
+      <button class="btn btn-primary" type="submit">무료 줌컨설팅 신청하기</button>
     </form>
   </div>
 </section>
