@@ -131,7 +131,12 @@
   .hist-y li{font-size:15.5px; line-height:1.55; color:var(--dim);}
   .hist-y li b{color:var(--text); font-weight:600;}
   .hist-y li small{font-size:14px; color:var(--faint);}
-  @media (max-width:700px){ .hist{margin-top:48px;} .hist h3{font-size:21px;} .hist-top span{font-size:14.5px; padding:7px 13px;} .hist-flow .row span{font-size:15px; padding:8px 15px;} .hist-y{grid-template-columns:1fr; gap:8px;} }
+  .hist2 .hist-y{grid-template-columns:96px minmax(0,1fr);}
+  .hist2 .hist-flow .row{animation-duration:120s;}
+  .hist-cap{margin:0; padding:18px 0 12px; border-top:1px solid var(--border); font-size:16px; font-weight:700; color:var(--text);}
+  .hist-cap + .hist-y{border-top:0; padding-top:0;}
+  .hist2 .hist-y.flat{grid-template-columns:1fr;}
+  @media (max-width:700px){ .hist{margin-top:48px;} .hist h3{font-size:21px;} .hist-top span{font-size:14.5px; padding:7px 13px;} .hist-flow .row span{font-size:15px; padding:8px 15px;} .hist-y, .hist2 .hist-y{grid-template-columns:1fr; gap:8px;} }
   .swipe-hint{margin-top:14px; display:flex; align-items:center; justify-content:center; gap:14px; color:var(--faint); font-size:14.5px;}
   .co-btn{width:44px; height:44px; border-radius:50%; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:18px; line-height:1; font-family:inherit; cursor:pointer;}
   .co-btn:hover{border-color:var(--bright);}
@@ -420,6 +425,15 @@
       <div class="hist-flow" id="histFlow"></div>
       <button type="button" class="hist-btn" id="histBtn" aria-expanded="false">교육 이력 전체 보기 ↓</button>
       <div class="hist-all" id="histAll"></div>
+    </div>
+
+    <!-- 횬스랩 교육 이력 -->
+    <div class="hist hist2">
+      <h3>횬스랩 교육 이력</h3>
+      <div class="hist-top"><span>온라인 강의 100건 이상</span><span>1:1 코칭 · 컨설팅 450건 이상</span><span>무료 웨비나 57회 진행</span></div>
+      <div class="hist-flow" id="hist2Flow"></div>
+      <button type="button" class="hist-btn" id="hist2Btn" aria-expanded="false">교육 이력 전체 보기 ↓</button>
+      <div class="hist-all" id="hist2All"></div>
     </div>
   </div>
 </section>
@@ -827,6 +841,40 @@ document.getElementById('form').addEventListener('submit', async function(e){
       return '<li><b>' + h(r[0]) + '</b> ' + h(r[1]) + (r[2] ? ' <small>' + h(r[2]) + '</small>' : '') + '</li>';
     }).join('') + '</ul></div>';
   }).join('') + '<div class="hist-y"><b>기타</b><ul>' + ETC.map(function(t){ return '<li>' + h(t) + '</li>'; }).join('') + '</ul></div>';
+  btn.addEventListener('click', function(){
+    var open = all.classList.toggle('show');
+    btn.textContent = open ? '교육 이력 접기 ↑' : '교육 이력 전체 보기 ↓';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+// 횬스랩 교육 이력 (온라인 웨비나 · 특강 / 출강 / 1:1 코칭)
+(function(){
+  var H2 = [
+    ['온라인 웨비나 · 특강 68회', [
+      ['2026', [['57회 남콘남비 웨비나','스몰 비즈니스가 살아남는 콘텐츠 전략과 수익 모델'], ['56회 남콘남비 웨비나','남다른 콘텐츠로 남다른 비즈니스를 해보자'], ['55회 남콘남비 웨비나','2026년, 이런 콘텐츠 · 비즈니스만 살아남는다']]],
+      ['2025', [['54회','2026년에 유행할 콘텐츠 분석'], ['53회','어떤 콘텐츠를 벤치마킹해야 빠르게 성장할까'], ['52회','비즈니스 카테고리별 스토리텔링 콘텐츠 기획'], ['51회','나만의 무기가 되는 셀프 브랜딩 콘텐츠'], ['50회 콜라보','자영업자를 위한 숏폼 콘텐츠와 네이버 플레이스 인사이트'], ['49회','스레드 전략 및 셀프 브랜딩'], ['48회','자영업자 레퍼런스 모음집'], ['47회','3C 전략과 멀티 플랫폼 활용법'], ['46회','자영업자 · 프리랜서 · 사업가를 위한 숏폼 레퍼런스 뜯어보기'], ['45회','찐팬 마케팅과 스레드 전략'], ['44회','숏폼 스토리텔링 콘텐츠와 브랜딩 전략'], ['43회','숏폼으로 다 판다, 숏커머스'], ['42회','10배 효과적인 SNS 운영법'], ['40 · 41회','SNS 프레임 깨기 1 · 2'], ['39회','종합 크리에이터 퍼스널 콘텐츠 기획 방향'], ['38회','카페 · 디저트 · 베이커리 콘텐츠 기획 방향'], ['37회','2025년 셀러(숏커머스) 콘텐츠 기획 방향'], ['특강','숏폼 콘텐츠 박살내기 2']]],
+      ['2024', [['35 · 36회','2025년 자영업자 / 프리랜서 · 사업가 콘텐츠 기획 방향'], ['1 ~ 34회','올인원 숏폼 브랜딩 웨비나','자영업자 · 프리랜서 · 셀러 편 포함'], ['특강','숏폼 콘텐츠 박살내기 1'], ['숏폼 x 이커머스','연합 특강 2회'], ['석세스컴퍼니','특강 2회'], ['낭독클럽','특강 2회'], ['퍼널연구소','특강'], ['게릴라 줌피드백','2회']]]
+    ]],
+    ['기관 · 기업 출강', [
+      ['', [['A-prime 항로클래스','전문 자격사들을 위한 콘텐츠 기획 전략','6시간'], ['해운대 청년 크리에이터 육성 과정','브랜딩 설계부터 콘텐츠 기획 · 촬영 · 제작, 퍼널 설계까지','24시간'], ['청년취업사관학교 동작캠퍼스','숏폼 알고리즘 및 SNS 플랫폼 활용 방안','10시간'], ['청년취업사관학교 동작캠퍼스','2026 숏폼 콘텐츠 트렌드 및 비즈니스 방향성','3시간'], ['목포대학교','개인의 SNS 브랜딩과 숏폼을 해야 하는 이유','온라인 · 2시간'], ['리드젠 이커머스','콘텐츠로 다 팔자! 숏커머스의 시대','1시간']]]
+    ]],
+    ['1:1 코칭', [
+      ['', [['1:1 콘텐츠 비즈니스 컨설팅','450건 이상 진행']]]
+    ]]
+  ];
+  var FLOW = ['남콘남비 웨비나','올인원 숏폼 브랜딩 웨비나','스레드 전략','숏커머스','찐팬 마케팅','셀프 브랜딩','스토리텔링 콘텐츠','3C 전략 · 멀티 플랫폼','SNS 프레임 깨기','숏폼 레퍼런스 분석','자영업자 콘텐츠 기획','프리랜서 · 사업가 콘텐츠 기획','셀러 콘텐츠 기획','카페 · 디저트 · 베이커리 콘텐츠','네이버 플레이스 콜라보','2026 콘텐츠 트렌드','1:1 콘텐츠 비즈니스 컨설팅','A-prime 항로클래스','해운대 청년 크리에이터 육성 과정','청년취업사관학교 동작캠퍼스','목포대학교','리드젠 이커머스','석세스컴퍼니','낭독클럽','퍼널연구소'];
+  var flow = document.getElementById('hist2Flow'), all = document.getElementById('hist2All'), btn = document.getElementById('hist2Btn');
+  if(!flow || !all || !btn) return;
+  function h(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var one = FLOW.map(function(n){ return '<span>' + h(n) + '</span>'; }).join('');
+  flow.innerHTML = '<div class="row">' + one + one + '</div>';   // 두 번 이어 붙여 끊김 없이
+  all.innerHTML = H2.map(function(g){
+    return '<p class="hist-cap">' + h(g[0]) + '</p>' + g[1].map(function(y){
+      return '<div class="hist-y' + (y[0] ? '' : ' flat') + '">' + (y[0] ? '<b>' + h(y[0]) + '</b>' : '') + '<ul>' + y[1].map(function(r){
+        return '<li><b>' + h(r[0]) + '</b> ' + h(r[1]) + (r[2] ? ' <small>' + h(r[2]) + '</small>' : '') + '</li>';
+      }).join('') + '</ul></div>';
+    }).join('');
+  }).join('');
   btn.addEventListener('click', function(){
     var open = all.classList.toggle('show');
     btn.textContent = open ? '교육 이력 접기 ↑' : '교육 이력 전체 보기 ↓';
