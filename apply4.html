@@ -299,7 +299,15 @@
   .done h3{font-size:22px; margin-top:6px;}
   .done p{color:var(--dim); margin-top:6px;}
   footer{padding:40px 0; text-align:center; color:var(--faint); font-size:13px;}
+
+  /* 첫 화면 안에 끼워 넣을 때(주소 끝에 ?embed=1): 겹치는 큰 제목 · 바닥글을 빼고 배경을 비운다 */
+  .embed, .embed body{background:transparent;}
+  .embed body{overflow:hidden;}
+  .embed .mock-bar, .embed footer, .embed .hero > .wrap{display:none;}
+  .embed .hero{background:none; padding-top:8px;}
+  .embed .marquee{margin-top:0;}
 </style>
+<script data-embed>if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 
