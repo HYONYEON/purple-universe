@@ -54,7 +54,8 @@
   .row{display:flex; gap:14px; width:max-content; animation:slide 60s linear infinite;}
   .row.rev{animation-direction:reverse; animation-duration:70s;}
   .cases3{max-width:1100px; margin:14px auto 6px; padding:0 20px; display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
-  .c3row{animation-duration:487s; height:332px;}
+  .c3row{animation-duration:487s; --h:332px; height:var(--h); align-items:flex-start;}
+  .c3row > .sf, .c3row > .c3{height:var(--h);}
   .sf{position:relative; flex:0 0 auto; height:100%; border-radius:18px; overflow:hidden; border:1px solid var(--border-strong); background:var(--surface);}
   .sf img{display:block; height:100%; width:auto;}
   .sf::after{content:''; position:absolute; left:0; right:0; bottom:0; height:30%; background:linear-gradient(transparent,rgba(8,5,15,.78)); pointer-events:none;}
@@ -75,7 +76,7 @@
   /* 설명글은 줄마다 한 줄(최대 2줄): 카드 폭에 맞춰 글자가 줄어듦 */
   .c3-line{font-size:clamp(11px,4.8cqi,21px); font-weight:600; line-height:1.5; color:var(--text); white-space:nowrap;}
   .c3-line b{color:inherit; font-size:inherit; font-weight:inherit;}
-  @media(max-width:760px){ .cases3{grid-template-columns:1fr; gap:10px; padding:0 16px;} .c3{flex-basis:330px;} .c3-t{padding:12px 14px 14px;} .c3row{height:266px;} .sf-v{font-size:12px; left:10px; bottom:9px;} .sf-v svg{width:14px; height:11px;} .sf-v{right:10px; display:grid; grid-template-columns:auto 1fr; row-gap:4px;} .sf-k{grid-column:1 / -1; margin-left:0; font-size:11.5px;} .sf-k::before{content:none;} }
+  @media(max-width:760px){ .cases3{grid-template-columns:1fr; gap:10px; padding:0 16px;} .c3{flex-basis:330px;} .c3-t{padding:12px 14px 14px;} .c3row{--h:266px;} .sf-v{font-size:12px; left:10px; bottom:9px;} .sf-v svg{width:14px; height:11px;} .sf-v{right:10px; display:grid; grid-template-columns:auto 1fr; row-gap:4px;} .sf-k{grid-column:1 / -1; margin-left:0; font-size:11.5px;} .sf-k::before{content:none;} }
   .row-name{text-align:center; margin:8px 0 -4px; font-size:14px; font-weight:700;}
   .row-name.j{color:#7FD8C9;} .row-name.h{color:var(--bright);} .row-name.hj{color:var(--gold-soft);}
   .row:hover{animation-play-state:paused;}   /* 마우스를 올린 줄만 멈춤 */
@@ -134,19 +135,19 @@
   .hist2 .hist-y{grid-template-columns:96px minmax(0,1fr);}
   .hist2 .hist-flow .row{animation-duration:120s;}
   /* 고객 후기 띠 */
-  .rev{margin-top:76px; text-align:center;}
-  .rev h3{font-size:24px; font-weight:700;}
-  .rev-flow{max-width:1080px; margin:26px auto 0; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);}
-  .rev-flow .row{gap:16px; align-items:stretch;}
-  .rev-card{flex:0 0 auto; width:calc((min(1080px, 100vw) - 32px) / 3); padding:24px 24px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border-strong); text-align:left; display:flex; flex-direction:column;}
-  .rev-star{color:var(--gold-soft); font-size:17px; letter-spacing:3px;}
-  .rev-card p{margin-top:12px; font-size:16.5px; line-height:1.65; color:var(--text); flex:1;}
-  .rev-who{margin-top:18px; display:flex; align-items:center; gap:11px;}
-  .rev-who i{flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:rgba(124,77,255,.22); color:var(--bright); font-style:normal; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center;}
-  .rev-who b{display:block; font-size:16px; font-weight:600;}
-  .rev-who small{display:block; font-size:14.5px; color:var(--faint);}
-  @media (max-width:900px){ .rev-card{width:calc((100vw - 16px) / 2.15);} }
-  @media (max-width:700px){ .rev{margin-top:56px;} .rev h3{font-size:21px;} .rev-card{width:80vw; padding:20px;} .rev-card p{font-size:16px;} }
+  .rvw{margin-top:76px; text-align:center;}   /* 주의: .rev 는 흐르는 줄의 거꾸로 표시라 쓰면 안 됨 */
+  .rvw h3{font-size:24px; font-weight:700;}
+  .rvw-flow{max-width:1080px; margin:26px auto 0; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);}
+  .rvw-flow .row{gap:16px; align-items:stretch;}
+  .rvw-card{flex:0 0 auto; width:calc((min(1080px, 100vw) - 32px) / 3); padding:24px 24px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border-strong); text-align:left; display:flex; flex-direction:column;}
+  .rvw-star{color:var(--gold-soft); font-size:17px; letter-spacing:3px;}
+  .rvw-card p{margin-top:12px; font-size:16.5px; line-height:1.65; color:var(--text); flex:1;}
+  .rvw-who{margin-top:18px; display:flex; align-items:center; gap:11px;}
+  .rvw-who i{flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:rgba(124,77,255,.22); color:var(--bright); font-style:normal; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center;}
+  .rvw-who b{display:block; font-size:16px; font-weight:600;}
+  .rvw-who small{display:block; font-size:14.5px; color:var(--faint);}
+  @media (max-width:900px){ .rvw-card{width:calc((100vw - 16px) / 2.15);} }
+  @media (max-width:700px){ .rvw{margin-top:56px;} .rvw h3{font-size:21px;} .rvw-card{width:80vw; padding:20px;} .rvw-card p{font-size:16px;} }
   .hist-cap{margin:0; padding:18px 0 12px; border-top:1px solid var(--border); font-size:16px; font-weight:700; color:var(--text);}
   .hist-cap + .hist-y{border-top:0; padding-top:0;}
   .hist2 .hist-y.flat{grid-template-columns:1fr;}
@@ -321,7 +322,14 @@
   .embed .hero{background:none; padding-top:8px;}
   .embed .marquee{margin-top:0;}
 </style>
-<script data-embed>if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<script data-embed>if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+// 사진을 못 받아 오면 잠깐 뒤 다시 받는다 (최대 4번)
+document.addEventListener('error', function(e){
+  var t = e.target; if(!t || t.tagName !== 'IMG' || /^data:/.test(t.src)) return;
+  var n = (+t.getAttribute('data-retry') || 0) + 1; if(n > 4) return;
+  t.setAttribute('data-retry', n);
+  setTimeout(function(){ t.src = t.src.split('?')[0] + '?r=' + n; }, 1200 * n);
+}, true);</script>
 </head>
 <body>
 
@@ -331,11 +339,11 @@
     <h1>콘텐츠를 잘 쓰는 사업가는<br>결국 <em>다른 우주</em>에 삽니다</h1>
     <p class="sub">콘텐츠 기획 전문가와 영상 촬영 · 제작 전문가의 만남</p>
   </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="eyeM" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="22"><rect width="28" height="22" fill="#fff"/><circle cx="18.2" cy="11.2" r="2.7" fill="#000"/></mask></defs></svg>
   <div class="marquee">
     <div class="row-name j">주인씨 (주인씨필름 - 영상 촬영·제작 전문)</div>
     <div class="row" id="row1"></div>
     <div class="row-name h">마파 (횬스랩 - 콘텐츠 기획 전문)</div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="eyeM" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="22"><rect width="28" height="22" fill="#fff"/><circle cx="18.2" cy="11.2" r="2.7" fill="#000"/></mask></defs></svg>
     <div class="row rev c3row" id="row2"></div>
     <div class="row-name hj">함께 협업한 비즈니스 콘텐츠</div>
     <div class="row" id="row3"></div>
@@ -348,95 +356,95 @@
     <h2 class="center">현장에서는 이렇게 함께해요</h2>
     <p class="sub center">교육부터 기획 그리고 촬영・제작까지<br>콘텐츠로 무한한 가치를 만들어냅니다</p>
     <div class="collage"><div class="co-set">
-      <img class="co b" src="sv/co35.jpg" alt="현장 사진">
-      <img class="co" src="sv/co44.jpg" alt="현장 사진">
-      <img class="co" src="sv/co23.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co19.jpg" alt="현장 사진">
-      <img class="co" src="sv/co57.jpg" alt="현장 사진">
-      <img class="co" src="sv/co18.jpg" alt="현장 사진">
-      <img class="co" src="sv/co59.jpg" alt="현장 사진">
-      <img class="co" src="sv/co21.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co30.jpg" alt="현장 사진">
-      <img class="co" src="sv/co78.jpg" alt="현장 사진">
-      <img class="co" src="sv/co32.jpg" alt="현장 사진">
-      <img class="co" src="sv/co17.jpg" alt="현장 사진">
-      <img class="co" src="sv/co46.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co45.jpg" alt="현장 사진">
-      <img class="co" src="sv/co55.jpg" alt="현장 사진">
-      <img class="co" src="sv/co87.jpg" alt="현장 사진">
-      <img class="co" src="sv/co50.jpg" alt="현장 사진">
-      <img class="co" src="sv/co24.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co01.jpg" alt="현장 사진">
-      <img class="co" src="sv/co34.jpg" alt="현장 사진">
-      <img class="co" src="sv/co63.jpg" alt="현장 사진">
-      <img class="co" src="sv/co60.jpg" alt="현장 사진">
-      <img class="co" src="sv/co88.jpg" alt="현장 사진">
-      <img class="co" src="sv/co76.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co83.jpg" alt="현장 사진">
-      <img class="co" src="sv/co70.jpg" alt="현장 사진">
-      <img class="co" src="sv/co12.jpg" alt="현장 사진">
-      <img class="co" src="sv/co07.jpg" alt="현장 사진">
-      <img class="co" src="sv/co43.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co66.jpg" alt="현장 사진">
-      <img class="co" src="sv/co84.jpg" alt="현장 사진">
-      <img class="co" src="sv/co28.jpg" alt="현장 사진">
-      <img class="co" src="sv/co25.jpg" alt="현장 사진">
-      <img class="co" src="sv/co04.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co61.jpg" alt="현장 사진">
-      <img class="co" src="sv/co39.jpg" alt="현장 사진">
-      <img class="co" src="sv/co64.jpg" alt="현장 사진">
-      <img class="co" src="sv/co79.jpg" alt="현장 사진">
-      <img class="co" src="sv/co42.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co77.jpg" alt="현장 사진">
-      <img class="co" src="sv/co81.jpg" alt="현장 사진">
-      <img class="co" src="sv/co48.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co69.jpg" alt="현장 사진">
-      <img class="co" src="sv/co58.jpg" alt="현장 사진">
-      <img class="co" src="sv/co31.jpg" alt="현장 사진">
-      <img class="co" src="sv/co37.jpg" alt="현장 사진">
-      <img class="co" src="sv/co68.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co80.jpg" alt="현장 사진">
-      <img class="co" src="sv/co65.jpg" alt="현장 사진">
-      <img class="co" src="sv/co72.jpg" alt="현장 사진">
-      <img class="co" src="sv/co36.jpg" alt="현장 사진">
-      <img class="co" src="sv/co85.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co11.jpg" alt="현장 사진">
-      <img class="co" src="sv/co71.jpg" alt="현장 사진">
-      <img class="co" src="sv/co41.jpg" alt="현장 사진">
-      <img class="co" src="sv/co40.jpg" alt="현장 사진">
-      <img class="co" src="sv/co53.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co52.jpg" alt="현장 사진">
-      <img class="co" src="sv/co73.jpg" alt="현장 사진">
-      <img class="co" src="sv/co62.jpg" alt="현장 사진">
-      <img class="co" src="sv/co89.jpg" alt="현장 사진">
-      <img class="co" src="sv/co10.jpg" alt="현장 사진">
-      <img class="co" src="sv/co82.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co22.jpg" alt="현장 사진">
-      <img class="co" src="sv/co02.jpg" alt="현장 사진">
-      <img class="co" src="sv/co15.jpg" alt="현장 사진">
-      <img class="co" src="sv/co33.jpg" alt="현장 사진">
-      <img class="co" src="sv/co09.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co14.jpg" alt="현장 사진">
-      <img class="co" src="sv/co13.jpg" alt="현장 사진">
-      <img class="co" src="sv/co16.jpg" alt="현장 사진">
-      <img class="co" src="sv/co75.jpg" alt="현장 사진">
-      <img class="co" src="sv/co86.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co06.jpg" alt="현장 사진">
-      <img class="co" src="sv/co29.jpg" alt="현장 사진">
-      <img class="co" src="sv/co05.jpg" alt="현장 사진">
-      <img class="co" src="sv/co51.jpg" alt="현장 사진">
-      <img class="co" src="sv/co20.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co27.jpg" alt="현장 사진">
-      <img class="co" src="sv/co26.jpg" alt="현장 사진">
-      <img class="co" src="sv/co47.jpg" alt="현장 사진">
-      <img class="co" src="sv/co08.jpg" alt="현장 사진">
-      <img class="co" src="sv/co67.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co38.jpg" alt="현장 사진">
-      <img class="co" src="sv/co54.jpg" alt="현장 사진">
-      <img class="co" src="sv/co03.jpg" alt="현장 사진">
-      <img class="co b" src="sv/co74.jpg" alt="현장 사진">
-      <img class="co" src="sv/co56.jpg" alt="현장 사진">
-      <img class="co" src="sv/co49.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co35.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co44.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co23.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co19.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co57.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co18.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co59.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co21.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co30.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co78.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co32.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co17.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co46.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co45.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co55.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co87.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co50.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co24.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co01.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co34.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co63.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co60.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co88.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co76.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co83.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co70.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co12.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co07.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co43.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co66.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co84.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co28.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co25.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co04.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co61.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co39.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co64.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co79.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co42.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co77.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co81.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co48.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co69.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co58.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co31.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co37.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co68.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co80.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co65.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co72.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co36.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co85.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co11.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co71.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co41.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co40.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co53.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co52.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co73.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co62.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co89.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co10.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co82.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co22.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co02.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co15.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co33.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co09.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co14.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co13.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co16.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co75.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co86.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co06.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co29.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co05.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co51.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co20.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co27.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co26.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co47.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co08.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co67.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co38.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co54.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co03.jpg" alt="현장 사진">
+      <img class="co b" loading="lazy" decoding="async" src="sv/co74.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co56.jpg" alt="현장 사진">
+      <img class="co" loading="lazy" decoding="async" src="sv/co49.jpg" alt="현장 사진">
     </div></div>
     <p class="swipe-hint"><button type="button" class="co-btn" id="coPrev" aria-label="이전 사진">←</button><span>옆으로 넘겨 보세요</span><button type="button" class="co-btn" id="coNext" aria-label="다음 사진">→</button></p>
 
@@ -460,9 +468,9 @@
   </div>
 
   <!-- 고객 후기: 3장이 보이고 띠처럼 흐름. 후기가 없으면(REVIEWS 가 비면) 이 구역은 안 보인다 -->
-  <div class="rev" id="rev" hidden>
+  <div class="rvw" id="rev" hidden>
     <h3>함께한 대표님들의 이야기</h3>
-    <div class="rev-flow"><div class="row" id="revRow"></div></div>
+    <div class="rvw-flow"><div class="row" id="revRow"></div></div>
   </div>
 </section>
 
@@ -923,8 +931,8 @@ document.getElementById('form').addEventListener('submit', async function(e){
   var list = REVIEWS.slice();
   while(list.length < 6) list = list.concat(REVIEWS);   // 화면을 채울 만큼은 이어 붙인다
   var one = list.map(function(r){
-    return '<div class="rev-card"><div class="rev-star" aria-label="별 다섯 개">★★★★★</div><p>' + h(r[2]) + '</p>' +
-      '<div class="rev-who"><i>' + h(String(r[0]).charAt(0)) + '</i><span><b>' + h(r[0]) + '</b><small>' + h(r[1]) + '</small></span></div></div>';
+    return '<div class="rvw-card"><div class="rvw-star" aria-label="별 다섯 개">★★★★★</div><p>' + h(r[2]) + '</p>' +
+      '<div class="rvw-who"><i>' + h(String(r[0]).charAt(0)) + '</i><span><b>' + h(r[0]) + '</b><small>' + h(r[1]) + '</small></span></div></div>';
   }).join('');
   row.innerHTML = one + one;   // 두 번 이어 붙여 끊김 없이. 마우스를 올리면 멈춘다(.row:hover)
   row.style.animationDuration = (list.length * 9) + 's';
