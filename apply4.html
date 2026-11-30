@@ -112,7 +112,7 @@
   .hist-top{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px;}
   .hist-top span{padding:8px 16px; border-radius:100px; background:rgba(124,77,255,.16); border:1px solid rgba(169,139,255,.35); font-size:15.5px; font-weight:600;}
   .hist-flow{margin:22px calc(50% - 50vw) 0; overflow:hidden; display:flex; flex-direction:column; gap:10px; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
-  .hist-flow .row{gap:10px; animation-duration:80s;}
+  .hist-flow .row{gap:10px; animation-duration:170s;}
   .hist-flow .row.rev{animation-duration:95s;}
   .hist-flow .row span{flex:0 0 auto; padding:9px 18px; border-radius:100px; background:var(--surface); border:1px solid var(--border); font-size:16px; font-weight:600; color:var(--dim); white-space:nowrap;}
   .hist-btn{margin-top:22px; padding:12px 26px; border-radius:100px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:15.5px; font-weight:600; font-family:inherit; cursor:pointer;}
@@ -299,9 +299,9 @@
     <p class="sub">콘텐츠 기획 전문가와 영상 촬영 · 제작 전문가의 만남</p>
   </div>
   <div class="marquee">
-    <div class="row-name j">주인씨필름(영상 촬영·제작 전문)</div>
+    <div class="row-name j">주인씨(주인씨필름ㅣ영상 촬영·제작 전문)</div>
     <div class="row" id="row1"></div>
-    <div class="row-name h">횬스랩(콘텐츠 기획 전문)</div>
+    <div class="row-name h">마파(횬스랩ㅣ콘텐츠 기획 전문)</div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="eyeM" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="22"><rect width="28" height="22" fill="#fff"/><circle cx="18.2" cy="11.2" r="2.7" fill="#000"/></mask></defs></svg>
     <div class="row rev c3row" id="row2"></div>
     <div class="row-name hj">함께 한 협업 콘텐츠</div>
@@ -802,11 +802,10 @@ document.getElementById('form').addEventListener('submit', async function(e){
   var flow = document.getElementById('histFlow'), all = document.getElementById('histAll'), btn = document.getElementById('histBtn');
   if(!flow || !all || !btn) return;
   function h(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  // 흐르는 줄: 기관 이름만, 겹치지 않게 모아 두 줄로
+  // 흐르는 줄: 기관 이름만, 겹치지 않게 모아 한 줄로
   var seen = {}, names = [];
   HIST.forEach(function(y){ y[1].forEach(function(r){ if(r[0] !== '퍼플유니버스' && !seen[r[0]]){ seen[r[0]] = 1; names.push(r[0]); } }); });
-  var half = Math.ceil(names.length / 2);
-  [names.slice(0, half), names.slice(half)].forEach(function(list, i){
+  [names].forEach(function(list, i){   // 한 줄로만
     var one = list.map(function(n){ return '<span>' + h(n) + '</span>'; }).join('');
     flow.insertAdjacentHTML('beforeend', '<div class="row' + (i ? ' rev' : '') + '">' + one + one + '</div>');   // 두 번 이어 붙여 끊김 없이
   });
