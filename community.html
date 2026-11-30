@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커뮤니티 시안 — 퍼플 유니버스</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08050F; --bg-alt:#0E0918; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.07);
+    --border:rgba(184,155,255,.16); --border-strong:rgba(184,155,255,.32);
+    --purple:#7C4DFF; --purple-bright:#A98BFF; --purple-pale:#C9B6FF; --gold:#E8B85E; --gold-soft:#F3D89A;
+    --text:#F4F1FC; --text-dim:#B7ACD1; --text-faint:#8A7FA8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'IBM Plex Sans KR',sans-serif; word-break:keep-all; line-height:1.6; overflow-x:hidden;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit;}
+  .mock-bar{background:#2A1A55; color:var(--text-dim); font-size:13.5px; text-align:center; padding:7px 12px; border-bottom:1px solid var(--border-strong);}
+  .mock-bar b{color:var(--gold-soft);}
+
+  /* ── 홈페이지 상단 메뉴: 소개 ▾ · 서비스 · 커뮤니티 ── */
+  .top{position:sticky; top:0; z-index:30; background:rgba(8,5,15,.86); backdrop-filter:blur(14px); border-bottom:1px solid var(--border);}
+  .top-in{max-width:1180px; margin:0 auto; padding:0 20px; height:62px; display:flex; align-items:center; gap:18px;}
+  .brand{font-weight:700; font-size:17.5px; display:flex; align-items:center; gap:9px;}
+  .brand i{width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,var(--purple),#9B6BFF); display:block;}
+  .menu{margin-left:auto; display:flex; align-items:center; gap:4px;}
+  .menu > .mi{position:relative;}
+  .menu a.m, .menu button.m{display:block; padding:9px 15px; border-radius:100px; background:none; border:none; color:var(--text-dim); font-size:15.5px; font-weight:500; cursor:pointer;}
+  .menu a.m:hover, .menu button.m:hover{color:var(--text);}
+  .menu .m.on{color:var(--text); font-weight:700; box-shadow:inset 0 -2px 0 var(--purple-bright); border-radius:0;}
+  .drop{position:absolute; left:0; top:100%; min-width:190px; padding:8px; border-radius:16px; background:#150E26; border:1px solid var(--border-strong); box-shadow:0 22px 44px -16px rgba(0,0,0,.85); display:none; flex-direction:column;}
+  .mi:hover .drop, .mi:focus-within .drop{display:flex;}
+  .drop a{padding:9px 12px; border-radius:10px; color:var(--text-dim); font-size:15px;}
+  .drop a:hover{background:var(--surface-2); color:var(--text);}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:24px 20px 80px; display:grid; grid-template-columns:232px minmax(0,1fr); gap:16px; align-items:start;}
+
+  .side, main{min-width:0;}
+  /* 왼쪽: 소개 카드 + 분류 */
+  .side{position:sticky; top:86px; display:flex; flex-direction:column; gap:14px; max-height:calc(100vh - 100px); overflow-y:auto; scrollbar-width:none;}
+  .side::-webkit-scrollbar{display:none;}
+  .side > *{flex:0 0 auto;}
+  .card{border-radius:20px; overflow:hidden; background:var(--surface); border:1px solid var(--border);}
+  .cover{height:118px; background:radial-gradient(ellipse 90% 120% at 30% 0, rgba(124,77,255,.75), transparent 70%), linear-gradient(135deg,#1B1036,#0E0918); display:flex; align-items:flex-end; padding:14px 16px; font-size:15px; line-height:1.4; color:var(--purple-pale); font-weight:600;}
+  .card-b{padding:16px 16px 18px;}
+  .card-b h1{font-size:21px; font-weight:700;}
+  .card-b p{font-size:15px; color:var(--text-dim); margin-top:6px;}
+  .stats{display:flex; gap:14px; margin:14px 0 16px; font-size:14.5px; color:var(--text-dim);}
+  .stats b{display:block; font-size:19px; color:var(--text);}
+  .join{display:block; text-align:center; padding:13px; border-radius:14px; background:linear-gradient(135deg,var(--purple),#9B6BFF); color:#fff; font-weight:700; font-size:16px;}
+  .cats{padding:8px;}
+  .cat{display:flex; width:100%; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:12px; background:none; border:none; color:var(--text-dim); font-size:15.5px; text-align:left; cursor:pointer;}
+  .cat:hover{background:var(--surface-2); color:var(--text);}
+  .cat.on{background:rgba(124,77,255,.2); color:var(--text); font-weight:600;}
+  .cat small{font-size:13.5px; color:var(--text-faint);}
+  .cat.main{font-size:16.5px; font-weight:600; color:var(--text); padding:12px;}
+  .cat.sub{font-size:15px; padding:8px 12px 8px 26px;}
+  .cat.on{font-weight:700;}
+
+  /* 오른쪽: 일정 · 공지 · 글 */
+  .sched{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 16px; border-radius:16px; background:var(--surface); border:1px solid var(--border-strong);}
+  .sched .pill{flex:0 0 auto; padding:3px 11px; border-radius:100px; background:rgba(232,184,94,.16); color:var(--gold-soft); font-size:13.5px; font-weight:700;}
+  .sched b{font-size:16px;}
+  .sched span{font-size:14.5px; color:var(--text-dim);}
+  .sched a{margin-left:auto; color:var(--purple-bright); font-size:14.5px; font-weight:600;}
+  h2.sec{font-size:18px; font-weight:700; margin:22px 0 10px; display:flex; align-items:baseline; gap:8px;}
+  h2.sec small{font-size:14px; font-weight:500; color:var(--text-faint);}
+  .pin{display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:rgba(124,77,255,.1); margin-bottom:6px; font-size:15.5px; font-weight:600;}
+  .pin i{font-style:normal; flex:0 0 auto; padding:2px 9px; border-radius:8px; background:rgba(124,77,255,.3); color:var(--purple-pale); font-size:13px;}
+  .feed{display:flex; flex-direction:column; gap:10px;}
+  .post{display:grid; grid-template-columns:minmax(0,1fr) 132px; gap:16px; align-items:center; padding:16px 18px; border-radius:18px; background:var(--surface); border:1px solid var(--border); transition:border-color .18s ease;}
+  .post:hover{border-color:var(--purple-bright);}
+  .post.noimg{grid-template-columns:1fr;}
+  .meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; color:var(--text-faint); margin-bottom:6px;}
+  .tag{padding:2px 10px; border-radius:100px; font-size:13px; font-weight:600; background:rgba(124,77,255,.18); color:var(--purple-bright);}
+  .tag.kit{background:rgba(127,216,201,.15); color:#7FD8C9;}
+  .tag.web{background:rgba(232,184,94,.16); color:var(--gold-soft);}
+  .post h3{font-size:17.5px; font-weight:600; line-height:1.45;}
+  .post p{font-size:15px; color:var(--text-dim); margin-top:5px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line;}
+  .thumb{width:132px; aspect-ratio:4 / 3; border-radius:12px; overflow:hidden; background:var(--bg-alt);}
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .more{display:block; margin:16px auto 0; padding:12px 26px; border-radius:100px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:15.5px; font-weight:600; cursor:pointer;}
+  .more:hover{border-color:var(--purple-bright);}
+  .empty{padding:40px 0; text-align:center; color:var(--text-faint); font-size:15.5px;}
+
+  /* 멤버 전용 */
+  .lock{padding:30px 22px; border-radius:20px; background:var(--surface); border:1px solid var(--border); text-align:center;}
+  .lock b{display:block; font-size:20px; margin-bottom:6px;}
+  .lock p{color:var(--text-dim); font-size:15.5px;}
+  .lock-list{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:20px 0;}
+  .lock-list div{padding:16px 12px; border-radius:14px; background:var(--bg-alt); border:1px solid var(--border); font-size:15.5px; font-weight:600;}
+  .lock-list small{display:block; margin-top:4px; font-size:14px; font-weight:400; color:var(--text-faint);}
+  .lock a{display:inline-block; padding:12px 24px; border-radius:100px; background:linear-gradient(135deg,var(--purple),#9B6BFF); color:#fff; font-weight:700; font-size:15.5px;}
+
+  @media(max-width:900px){
+    .wrap{grid-template-columns:minmax(0,1fr); gap:16px; padding-top:16px;}
+    .side{position:static; max-height:none; overflow:visible;}
+    .cover{height:84px;}
+    .cats{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:10px;}
+    .cats::-webkit-scrollbar{display:none;}
+    .cat, .cat.main, .cat.sub{flex:0 0 auto; width:auto; gap:6px; border:1px solid var(--border); border-radius:100px; padding:8px 14px; font-size:15px; white-space:nowrap;}
+    .cat.sub{display:none; border-style:dashed;}
+    .cats.note .cat.sub{display:flex;}
+    .lock-list{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    .top-in{height:56px; gap:8px;} .brand{font-size:16px;} .brand span{display:none;}
+    .menu a.m, .menu button.m{padding:8px 10px; font-size:15px;}
+    .post{grid-template-columns:minmax(0,1fr) 96px; gap:12px; padding:14px;} .thumb{width:96px;}
+    .post h3{font-size:16.5px;}
+    .sched a{margin-left:0;}
+  }
+</style>
+</head>
+<body>
+<div class="mock-bar"><b>예시안</b> · 홈페이지에 적용되지 않은 시안이에요. 글은 지금 홈페이지에 올라간 것을 그대로 불러왔어요.</div>
+
+<!-- 홈페이지 상단 메뉴 -->
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="home-v2.html"><i></i><span>퍼플 유니버스</span></a>
+    <nav class="menu">
+      <div class="mi"><a class="m" href="home-v2.html">브랜드 스토리</a></div>
+      <div class="mi"><a class="m" href="home-v2.html#consult">무료 줌 컨설팅</a></div>
+      <div class="mi"><a class="m on" href="community.html">커뮤니티</a></div>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="card">
+      <div class="cover">콘텐츠를 잘 쓰는 사업가들의 공간</div>
+      <div class="card-b">
+        <h1>퍼플 유니버스</h1>
+        <p>콘텐츠 기획 전문가와 영상 제작 전문가가 함께 쌓는 노트 · 툴킷 · 웨비나.</p>
+        <div class="stats" id="stats"></div>
+        <a class="join" href="https://purpleuniverse.net/#pricing">멤버십 알아보기</a>
+      </div>
+    </div>
+    <div class="card cats" id="cats"></div>
+  </aside>
+
+  <main>
+    <div class="sched" id="sched"></div>
+    <div id="pins"></div>
+    <h2 class="sec" id="secTitle"></h2>
+    <div id="view"></div>
+  </main>
+</div>
+
+<script src="https://purpleuniverse.net/notes-data.js"></script>
+<script src="https://purpleuniverse.net/webinars-data.js"></script>
+<script>
+var SITE = 'https://purpleuniverse.net/';
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function abs(u){ return !u ? '' : /^https?:/.test(u) ? u : SITE + u.replace(/^\//, ''); }
+function ytId(u){ var m = String(u || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; }
+function dot(d){ return String(d || '').replace(/-/g, '.'); }
+
+// 분류: 왼쪽 목록과 글 꼬리표에 같이 씀
+var CATS = [
+  { key:'marketing', label:'마케팅 뉴스클리핑', tab:'note' },
+  { key:'insight',   label:'비즈니스 인사이트', tab:'note' },
+  { key:'sns',       label:'SNS 인사이트',      tab:'note' },
+  { key:'rec',       label:'웨비나 · LIVE 녹화본', tab:'note' },
+  { key:'kit',       label:'퍼플 툴킷',         tab:'kit' },
+  { key:'web',       label:'웨비나 · 클래스',   tab:'web' }
+];
+// 툴킷은 지금 툴킷 페이지에 있는 다섯 가지 (시안이라 여기 적어 둠)
+var KITS = [
+  { id:'k-3c',    title:'내 비즈니스 3C 구조 잡기',       sub:'Contents → Community → Commerce, 콘텐츠가 매출로 이어지는 흐름까지', date:'2026-10-01' },
+  { id:'k-4h',    title:'4H 콘텐츠 전략 한 번에 짜기',    sub:'3H(무엇을 올릴지) + 1H(올린 뒤 어떻게 굴지), 4주 캘린더까지', date:'2026-10-01' },
+  { id:'k-human', title:'1H 사람 냄새 소통 설계',          sub:'‘이 사람한테는 물어봐도 되겠다’는 마음 만들기', date:'2026-10-01' },
+  { id:'k-hub',   title:'Hub 시리즈 이름 · 포맷 만들기',  sub:'구독을 늘리는 단 하나의 축, 매주 기다리게 만드는 시리즈', date:'2026-10-01' },
+  { id:'k-help',  title:'Help 검색 질문 30개 뽑기',        sub:'고객이 실제로 검색창에 치는 문장 그대로', date:'2026-10-01' }
+];
+
+// 노트 · 툴킷 · 웨비나를 한 줄로 모음
+var POSTS = [];
+(window.NOTES || []).forEach(function(n){
+  var cat = (n.cat === 'webinar' || n.cat === 'live') ? 'rec' : n.cat;
+  var first = (n.body || []).filter(function(b){ return b.t === 'img'; })[0];
+  var y = ytId(n.yt);
+  POSTS.push({ tab:'note', cat:cat, date:n.date, title:n.desc || n.title, sub:'',
+    img: abs(n.img || (first && first.v) || '') || (y ? 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg' : ''),
+    href: SITE + 'n/' + n.no });
+});
+KITS.forEach(function(k){ POSTS.push({ tab:'kit', cat:'kit', date:k.date, title:k.title, sub:k.sub, img:'', href: SITE + 'toolkit#' + k.id }); });
+(window.WEBINARS || []).forEach(function(w){
+  POSTS.push({ tab:'web', cat:'web', date:w.date, title:w.title, sub:[dot(w.date), w.time, w.place].filter(Boolean).join(' · '), img:abs(w.poster), href: SITE + 'w/' + w.no, raw:w });
+});
+POSTS.sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+
+var TABS = [
+  { key:'all',  label:'전체 글' },
+  { key:'note', label:'퍼플 노트' },
+  { key:'kit',  label:'퍼플 툴킷' },
+  { key:'web',  label:'웨비나 · 클래스' },
+  { key:'mem',  label:'멤버 전용 🔒' }
+];
+var tab = 'all', cat = '', shown = 10;
+function count(f){ return POSTS.filter(f).length; }
+function list(){
+  return POSTS.filter(function(p){ return (tab === 'all' || p.tab === tab) && (!cat || p.cat === cat); });
+}
+function catLabel(k){ var c = CATS.filter(function(c){ return c.key === k; })[0]; return c ? c.label : ''; }
+
+function draw(){
+  document.getElementById('stats').innerHTML =
+    '<div><b>' + count(function(p){ return p.tab === 'note'; }) + '</b>노트</div>' +
+    '<div><b>' + KITS.length + '</b>툴킷</div>' +
+    '<div><b>' + count(function(p){ return p.tab === 'web'; }) + '</b>웨비나 · 클래스</div>';
+  // 왼쪽 세로 목록: 큰 탭(전체 · 노트 · 툴킷 · 웨비나 · 멤버 전용) + 노트 아래 작은 분류
+  var box = document.getElementById('cats');
+  box.classList.toggle('note', tab === 'note');
+  box.innerHTML = TABS.map(function(t){
+    var n = t.key === 'all' ? POSTS.length : t.key === 'mem' ? '' : count(function(p){ return p.tab === t.key; });
+    var h = '<button type="button" class="cat main' + (tab === t.key && !cat ? ' on' : '') + '" data-tab="' + t.key + '">' + t.label + '<small>' + n + '</small></button>';
+    if(t.key === 'note') h += CATS.filter(function(c){ return c.tab === 'note'; }).map(function(c){
+      return '<button type="button" class="cat sub' + (cat === c.key ? ' on' : '') + '" data-cat="' + c.key + '">' + c.label + '<small>' + count(function(p){ return p.cat === c.key; }) + '</small></button>';
+    }).join('');
+    return h;
+  }).join('');
+
+  var view = document.getElementById('view'), title = document.getElementById('secTitle');
+  if(tab === 'mem'){
+    title.innerHTML = '멤버 전용';
+    view.innerHTML = '<div class="lock"><b>🔒 멤버만 볼 수 있는 공간이에요</b><p>로그인하면 아래 세 가지가 열려요.</p>' +
+      '<div class="lock-list"><div>줌미팅 다시보기<small>매주 전체 줌미팅 녹화본</small></div><div>콘텐츠 브레인<small>4H 물결로 문장 만들기</small></div><div>레퍼런스 아카이브<small>잘된 계정 뜯어보기</small></div></div>' +
+      '<a href="' + SITE + 'members">멤버 로그인</a></div>';
+    return;
+  }
+  var L = list();
+  title.innerHTML = (cat ? catLabel(cat) : tab === 'all' ? '전체 글' : TABS.filter(function(t){ return t.key === tab; })[0].label) + '<small>' + L.length + '개 · 최신순</small>';
+  if(!L.length){ view.innerHTML = '<div class="empty">아직 올라온 글이 없어요.</div>'; return; }
+  view.innerHTML = '<div class="feed">' + L.slice(0, shown).map(function(p){
+    return '<a class="post' + (p.img ? '' : ' noimg') + '" href="' + esc(p.href) + '" target="_blank" rel="noopener"><div>' +
+      '<div class="meta"><span class="tag ' + (p.tab === 'kit' ? 'kit' : p.tab === 'web' ? 'web' : '') + '">' + esc(catLabel(p.cat)) + '</span><span>' + dot(p.date) + '</span></div>' +
+      '<h3>' + esc(p.title) + '</h3>' + (p.sub ? '<p>' + esc(p.sub) + '</p>' : '') + '</div>' +
+      (p.img ? '<div class="thumb"><img src="' + esc(p.img) + '" alt="" loading="lazy"></div>' : '') + '</a>';
+  }).join('') + '</div>' + (L.length > shown ? '<button type="button" class="more" id="more">더 보기 (' + (L.length - shown) + '개 남음)</button>' : '');
+}
+
+// 위쪽 일정 한 줄: 다가오는 웨비나 · 클래스 (없으면 가장 최근 것)
+(function(){
+  var today = new Date().toISOString().slice(0, 10);
+  var ws = (window.WEBINARS || []).slice().sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+  var up = ws.filter(function(w){ return w.date >= today && w.status !== 'closed'; })[0];
+  var w = up || ws[ws.length - 1];
+  document.getElementById('sched').innerHTML = !w ? '<span class="pill">일정</span><span>다음 일정을 준비하고 있어요.</span>' :
+    '<span class="pill">' + (up ? '다가오는 일정' : '지난 일정') + '</span><b>' + esc(w.title) + '</b><span>' + esc([dot(w.date), w.time, w.place].filter(Boolean).join(' · ')) + '</span>' +
+    '<a href="' + SITE + 'w/' + w.no + '" target="_blank" rel="noopener">자세히 보기 →</a>';
+  // 고정 공지 (예시 문구)
+  document.getElementById('pins').innerHTML = '<h2 class="sec">공지<small>예시 문구예요</small></h2>' +
+    '<div class="pin"><i>공지</i>처음 오셨나요? 퍼플 유니버스 커뮤니티 이용 안내</div>' +
+    '<div class="pin"><i>공지</i>매주 일요일 밤 9시, 멤버 전체 줌미팅이 열려요</div>';
+})();
+
+document.getElementById('cats').addEventListener('click', function(e){
+  var b = e.target.closest('.cat'); if(!b) return;
+  if(b.dataset.cat){ cat = b.dataset.cat; tab = 'note'; }   // 작은 분류는 퍼플 노트 안
+  else { tab = b.dataset.tab; cat = ''; }
+  shown = 10; draw();
+});
+document.getElementById('view').addEventListener('click', function(e){ if(e.target.id === 'more'){ shown += 10; draw(); } });
+draw();
+</script>
+</body>
+</html>
