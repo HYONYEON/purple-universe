@@ -54,7 +54,7 @@
   .row{display:flex; gap:14px; width:max-content; animation:slide 60s linear infinite;}
   .row.rev{animation-direction:reverse; animation-duration:70s;}
   .cases3{max-width:1100px; margin:14px auto 6px; padding:0 20px; display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
-  .c3row{animation-duration:452s; height:332px;}
+  .c3row{animation-duration:474s; height:332px;}
   .sf{position:relative; flex:0 0 auto; height:100%; border-radius:18px; overflow:hidden; border:1px solid var(--border-strong); background:var(--surface);}
   .sf img{display:block; height:100%; width:auto;}
   .sf::after{content:''; position:absolute; left:0; right:0; bottom:0; height:30%; background:linear-gradient(transparent,rgba(8,5,15,.78)); pointer-events:none;}
@@ -64,6 +64,12 @@
   .sf-v svg{width:14.5px; height:11.4px; flex:0 0 auto; filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
   .c3{flex:0 0 430px; border-radius:18px; overflow:hidden; background:var(--surface); border:1px solid var(--border-strong); text-align:left;}
   .c3 img{display:block; width:100%; aspect-ratio:2/1; object-fit:cover; object-position:center top;}
+  /* 사례 카드 위쪽을 숏폼 캡처 3장으로 채우는 모양 (조회수는 글자로 얹음) */
+  .c3-imgs{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; aspect-ratio:2/1; background:#fff;}
+  .c3-imgs > div{position:relative; min-width:0; overflow:hidden;}
+  .c3 .c3-imgs img{width:100%; height:100%; aspect-ratio:auto; object-fit:cover; object-position:center top;}
+  .c3-imgs span{position:absolute; left:8px; bottom:6px; display:flex; align-items:center; gap:4px; font-size:12.5px; font-weight:700; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.9);}
+  .c3-imgs span svg{width:15px; height:12px;}
   .c3-t{padding:14px 16px 16px; container-type:inline-size;}
   .c3-who{font-size:14.5px; font-weight:700; color:var(--bright); margin-bottom:6px;}
   /* 설명글은 줄마다 한 줄(최대 2줄): 카드 폭에 맞춰 글자가 줄어듦 */
@@ -549,7 +555,10 @@ var r3 = [
 document.getElementById('row1').innerHTML = r1 + r1;   // 두 번 이어 붙여 끊김 없이 흐르게
 // 횬스랩 사례: 대표님이 다시 정리한 3개 (2026-11-18). 예전 8개(r2)는 위에 남겨 둠.
 function c3(img, who, lines){
-  return '<div class="c3"><img src="sv/' + img + '.jpg" alt=""><div class="c3-t"><div class="c3-who">' + who + '</div>' +
+  // img 가 [[파일, 조회수], …] 이면 숏폼 캡처 3장을 나란히 놓는다
+  var top = typeof img === 'string' ? '<img src="sv/' + img + '.jpg" alt="">' :
+    '<div class="c3-imgs">' + img.map(function(m){ return '<div><img src="sv/' + m[0] + '.jpg" alt=""><span><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M2.6 10.6C7 3.2 21 3.2 25.4 10.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14.4" r="5.4" fill="#fff" mask="url(#eyeM)"/></svg>' + m[1] + '</span></div>'; }).join('') + '</div>';
+  return '<div class="c3">' + top + '<div class="c3-t"><div class="c3-who">' + who + '</div>' +
     lines.map(function(l){ return '<div class="c3-line">' + l + '</div>'; }).join('') + '</div></div>';
 }
 // 사례 카드 사이사이에 조회수 잘 나온 숏폼 캡처를 12~13개씩 (2026-11-24, 모두 52장). 조회수는 캡처에 찍힌 숫자 그대로(K는 만으로 바꿈).
@@ -565,7 +574,9 @@ var r2c = [
   c3('case_c','오라소마 컬러 컨설팅 · 1년',['인스타그램 <b>4천 명</b> 증가','평균 조회수 1만 이상']),
   sf('sf11','68.9만'), sf('sf12','2.8만'), sf('sf37','2만'), sf('sf32','9.6만'), sf('sf13','9.9만'), sf('sf35','1.3만'), sf('sf50','1만'), sf('sf20','40.6만'), sf('sf14','3.2만'), sf('sf42','2.6만'), sf('sf24','7.9만'), sf('sf47','3.9만'), sf('sf15','21.3만'),
   c3('case_d','프라이빗 풀빌라 펜션 · 일회성',['성수기 펜션 홍보 영상 14개 제작','광고비 50만 원으로 2,000만 원 매출 발생']),
-  sf('sf16','105.7만'), sf('sf17','1.1만'), sf('sf39','2.8만'), sf('sf18','25.1만'), sf('sf23','3.2만'), sf('sf51','6.7만'), sf('sf19','2.9만'), sf('sf52','10.5만'), sf('sf30','5.3만'), sf('sf43','1.8만'), sf('sf28','1.4만'), sf('sf44','1.4만'), sf('sf04','4.6만')
+  sf('sf16','105.7만'), sf('sf17','1.1만'), sf('sf39','2.8만'), sf('sf18','25.1만'), sf('sf23','3.2만'), sf('sf51','6.7만'), sf('sf19','2.9만'),
+  c3([['sf51','6.7만'],['sf49','8만'],['sf48','1.6만']],'아동한복 · 1년',['26년 추석 시즌 얼리버드 콘텐츠 기획','평균 월 매출 대비 3,000% 목표 달성']),
+  sf('sf52','10.5만'), sf('sf30','5.3만'), sf('sf43','1.8만'), sf('sf28','1.4만'), sf('sf44','1.4만'), sf('sf04','4.6만')
 ].join('');
 document.getElementById('row2').innerHTML = r2c + r2c;   // 두 번 이어 붙여 끊김 없이 흐르게
 document.getElementById('row3').innerHTML = r3 + r3;
