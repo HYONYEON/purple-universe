@@ -981,6 +981,17 @@
 .founders .hist-flow .row{display:flex; width:max-content; animation:histSlide 170s linear infinite;}
 .founders .hist2 .hist-flow .row{animation-duration:120s;}
 @keyframes histSlide{to{transform:translateX(-50%);}}
+/* 두 열의 줄 높이 맞추기: 카드 · 제목 · 알약 · 흐르는 띠 · 버튼이 좌우 같은 줄에 놓인다 */
+@media(min-width:761px){
+  @supports (grid-template-rows:subgrid){
+    .founder-grid{row-gap:0;}
+    .fcol{display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0;}
+    .founders .hist{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0;}
+    .founders .hist > *{min-width:0;}
+    .founders .hist-top{align-self:start;}
+    .founders .hist-btn{justify-self:center; align-self:start;}
+  }
+}
 
 /* 끼워 넣은 서비스 안내 */
 #svcWrap{position:relative; z-index:1;}
