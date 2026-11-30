@@ -133,6 +133,20 @@
   .hist-y li small{font-size:14px; color:var(--faint);}
   .hist2 .hist-y{grid-template-columns:96px minmax(0,1fr);}
   .hist2 .hist-flow .row{animation-duration:120s;}
+  /* 고객 후기 띠 */
+  .rev{margin-top:76px; text-align:center;}
+  .rev h3{font-size:24px; font-weight:700;}
+  .rev-flow{max-width:1080px; margin:26px auto 0; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);}
+  .rev-flow .row{gap:16px; align-items:stretch;}
+  .rev-card{flex:0 0 auto; width:calc((min(1080px, 100vw) - 32px) / 3); padding:24px 24px 22px; border-radius:18px; background:var(--surface); border:1px solid var(--border-strong); text-align:left; display:flex; flex-direction:column;}
+  .rev-star{color:var(--gold-soft); font-size:17px; letter-spacing:3px;}
+  .rev-card p{margin-top:12px; font-size:16.5px; line-height:1.65; color:var(--text); flex:1;}
+  .rev-who{margin-top:18px; display:flex; align-items:center; gap:11px;}
+  .rev-who i{flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:rgba(124,77,255,.22); color:var(--bright); font-style:normal; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center;}
+  .rev-who b{display:block; font-size:16px; font-weight:600;}
+  .rev-who small{display:block; font-size:14.5px; color:var(--faint);}
+  @media (max-width:900px){ .rev-card{width:calc((100vw - 16px) / 2.15);} }
+  @media (max-width:700px){ .rev{margin-top:56px;} .rev h3{font-size:21px;} .rev-card{width:80vw; padding:20px;} .rev-card p{font-size:16px;} }
   .hist-cap{margin:0; padding:18px 0 12px; border-top:1px solid var(--border); font-size:16px; font-weight:700; color:var(--text);}
   .hist-cap + .hist-y{border-top:0; padding-top:0;}
   .hist2 .hist-y.flat{grid-template-columns:1fr;}
@@ -443,6 +457,12 @@
       <button type="button" class="hist-btn" id="hist2Btn" aria-expanded="false">교육 이력 전체 보기 ↓</button>
       <div class="hist-all" id="hist2All"></div>
     </div>
+  </div>
+
+  <!-- 고객 후기: 3장이 보이고 띠처럼 흐름. 후기가 없으면(REVIEWS 가 비면) 이 구역은 안 보인다 -->
+  <div class="rev" id="rev" hidden>
+    <h3>함께한 대표님들의 이야기</h3>
+    <div class="rev-flow"><div class="row" id="revRow"></div></div>
   </div>
 </section>
 
@@ -888,6 +908,27 @@ document.getElementById('form').addEventListener('submit', async function(e){
     btn.textContent = open ? '교육 이력 접기 ↑' : '교육 이력 전체 보기 ↓';
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+})();
+
+// 고객 후기 — [이름, 업종, 후기]. 실제로 받은 후기만 적는다(비어 있으면 구역이 안 보임).
+(function(){
+  var REVIEWS = [
+  ];
+  if(/[?&]sample=1/.test(location.search)){   // 모양만 미리 볼 때: 주소 끝에 ?sample=1
+    REVIEWS = ['카페', '에스테틱', '온라인 쇼핑몰', '전문 자격사', '인테리어 소품', '아동한복'].map(function(k){ return ['○○○ 대표', k, '여기에 후기 문구가 들어가요. 두세 줄 정도가 가장 읽기 좋아요.']; });
+  }
+  var box = document.getElementById('rev'), row = document.getElementById('revRow');
+  if(!box || !row || !REVIEWS.length) return;
+  function h(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var list = REVIEWS.slice();
+  while(list.length < 6) list = list.concat(REVIEWS);   // 화면을 채울 만큼은 이어 붙인다
+  var one = list.map(function(r){
+    return '<div class="rev-card"><div class="rev-star" aria-label="별 다섯 개">★★★★★</div><p>' + h(r[2]) + '</p>' +
+      '<div class="rev-who"><i>' + h(String(r[0]).charAt(0)) + '</i><span><b>' + h(r[0]) + '</b><small>' + h(r[1]) + '</small></span></div></div>';
+  }).join('');
+  row.innerHTML = one + one;   // 두 번 이어 붙여 끊김 없이. 마우스를 올리면 멈춘다(.row:hover)
+  row.style.animationDuration = (list.length * 9) + 's';
+  box.hidden = false;
 })();
 </script>
 </body>
