@@ -106,6 +106,26 @@
   .co-set{flex:0 0 auto; display:grid; grid-auto-flow:column dense; grid-template-rows:repeat(2,180px); grid-auto-columns:180px; gap:8px;}
   .collage .co{width:100%; height:100%; min-height:0; object-fit:cover; border-radius:12px; display:block; background:var(--surface);}
   .collage .co.b{grid-column:span 2; grid-row:span 2;}
+  /* 주인씨필름 교육 이력: 대표 직함 + 흐르는 기관 이름 + 펼쳐 보는 전체 목록 */
+  .hist{margin-top:64px; text-align:center;}
+  .hist h3{font-size:24px; font-weight:700;}
+  .hist-top{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px;}
+  .hist-top span{padding:8px 16px; border-radius:100px; background:rgba(124,77,255,.16); border:1px solid rgba(169,139,255,.35); font-size:15.5px; font-weight:600;}
+  .hist-flow{margin:22px calc(50% - 50vw) 0; overflow:hidden; display:flex; flex-direction:column; gap:10px; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .hist-flow .row{gap:10px; animation-duration:80s;}
+  .hist-flow .row.rev{animation-duration:95s;}
+  .hist-flow .row span{flex:0 0 auto; padding:9px 18px; border-radius:100px; background:var(--surface); border:1px solid var(--border); font-size:16px; font-weight:600; color:var(--dim); white-space:nowrap;}
+  .hist-btn{margin-top:22px; padding:12px 26px; border-radius:100px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:15.5px; font-weight:600; font-family:inherit; cursor:pointer;}
+  .hist-btn:hover{border-color:var(--bright);}
+  .hist-all{display:none; max-width:820px; margin:22px auto 0; text-align:left;}
+  .hist-all.show{display:block;}
+  .hist-y{display:grid; grid-template-columns:76px minmax(0,1fr); gap:14px; padding:16px 0; border-top:1px solid var(--border);}
+  .hist-y > b{font-size:19px; color:var(--bright);}
+  .hist-y ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px;}
+  .hist-y li{font-size:15.5px; line-height:1.55; color:var(--dim);}
+  .hist-y li b{color:var(--text); font-weight:600;}
+  .hist-y li small{font-size:14px; color:var(--faint);}
+  @media (max-width:700px){ .hist{margin-top:48px;} .hist h3{font-size:21px;} .hist-top span{font-size:14.5px; padding:7px 13px;} .hist-flow .row span{font-size:15px; padding:8px 15px;} .hist-y{grid-template-columns:1fr; gap:8px;} }
   .swipe-hint{margin-top:14px; display:flex; align-items:center; justify-content:center; gap:14px; color:var(--faint); font-size:14.5px;}
   .co-btn{width:44px; height:44px; border-radius:50%; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:18px; line-height:1; font-family:inherit; cursor:pointer;}
   .co-btn:hover{border-color:var(--bright);}
@@ -386,6 +406,15 @@
       <img class="co" src="sv/co49.jpg" alt="현장 사진">
     </div></div>
     <p class="swipe-hint"><button type="button" class="co-btn" id="coPrev" aria-label="이전 사진">←</button><span>옆으로 넘겨 보세요</span><button type="button" class="co-btn" id="coNext" aria-label="다음 사진">→</button></p>
+
+    <!-- 주인씨필름 교육 이력 -->
+    <div class="hist">
+      <h3>주인씨필름 교육 이력</h3>
+      <div class="hist-top"><span>동명대학교 엔터테인먼트예술학과 겸임교수</span><span>해커스 캠퍼스 영상편집 부문 대표 튜터</span><span>서울미디어대학원 미디어경영학 석사</span></div>
+      <div class="hist-flow" id="histFlow"></div>
+      <button type="button" class="hist-btn" id="histBtn" aria-expanded="false">교육 이력 전체 보기 ↓</button>
+      <div class="hist-all" id="histAll"></div>
+    </div>
   </div>
 </section>
 
@@ -448,6 +477,8 @@
       <div class="field"><label for="fLink">채널 주소 (선택)</label><textarea id="fLink" placeholder="인스타 · 유튜브 · 홈페이지"></textarea></div>
       <div class="field"><label for="fWorry">더 자세한 고민</label>
         <textarea id="fWorry" placeholder="예) 매장은 잘 되는데 온라인 문의가 거의 없어요. 인스타는 하고 있는데…"></textarea></div>
+      <div class="field"><label for="fWhen">줌컨설팅 가능한 시간</label>
+        <textarea id="fWhen" placeholder="평일과 주말, 어느 시간대에 줌미팅이 가능한지 적어주세요"></textarea></div>
       <label class="agree"><input type="checkbox" id="fAgree"> (필수) 상담 연락을 위한 개인정보 수집에 동의해요.</label>
       <label class="agree agree2"><input type="checkbox" id="fAgree2"> (필수) 자료 및 웨비나 참여 링크 전달 등을 위한 홍보에 동의해요.</label>
       <p class="agree-err" id="agreeErr">두 항목 모두 동의해야 신청할 수 있어요.</p>
@@ -686,7 +717,7 @@ document.getElementById('form').addEventListener('submit', async function(e){
   var body = JSON.stringify({
     type: 'allinone',                 // Code.gs 의 allinoneApply → '올인원신청' 탭
     name: fv('fName'), phone: fv('fPhone'), biz: fv('fBiz'), chapter: '서비스 안내(apply4)', area: fv('fPlace'),
-    links: fv('fLink'), shoot: '-', manage: '-', concern: concern, when: '-', agree: '동의'
+    links: fv('fLink'), shoot: '-', manage: '-', concern: concern, when: fv('fWhen') || '-', agree: '동의'
   });
   sending = true; btn.disabled = true; var old = btn.textContent; btn.textContent = '보내는 중…';
   function fail(t){ sending = false; btn.disabled = false; btn.textContent = old; formMsg(t); }
@@ -752,6 +783,43 @@ document.getElementById('form').addEventListener('submit', async function(e){
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+
+// 주인씨필름 교육 이력 (juinseefilm.com/branding-media-edu 에서 가져옴) — [기관, 내용, 덧붙임]
+(function(){
+  var HIST = [
+    ['2026', [['디즈니 코리아','드림스테이지 영상제작부문 특강'], ['중부여성발전센터','취업 및 실무 역량강화 & 영상제작 역량강화 특강'], ['중부여성발전센터','현장실습 협력업체 교육','영상제작 실무 교육'], ['퍼플유니버스','비즈니스 콘텐츠 네트워크 브랜드 정식 런칭']]],
+    ['2025', [['LG','영상 공모전 전문가 부문 심사위원'], ['중부여성발전센터','영상제작 부문 산업협력업체 선정'], ['중부여성발전센터','현장실습 집중교육','영상제작 실무 교육'], ['한국문화정보원','문화PD 영상제작 전문교육','촬영/편집'], ['해커스 캠퍼스','프리미어프로 영상편집 부문 대표 강사 선정 및 시리즈 강연'], ['VALUE UP BRANDING','수익화 컨텐츠 프로젝트 교육','제작 부문']]],
+    ['2024', [['서울미디어대학원','미디어 및 콘텐츠 부문 산학협력업체 선정'], ['국립국악원','영상제작 멘토링 위원'], ['국립국악원','영상제작 교육','촬영/편집'], ['꿈을 Green다','장애인 대상 영상제작 교육','전 과정']]],
+    ['2023', [['경기콘텐츠진흥원','경기1인크리에이터 컨설턴트 위원'], ['한국문화정보원','문화PD 영상제작부문 멘토링 위원'], ['국립국악원','영상제작 멘토링 위원'], ['국립국악원','영상제작 교육','촬영/편집'], ['서초구청','크리에이터 교육','전 과정'], ['강서50플러스센터','크리에이터 교육','촬영/편집/멘토링'], ['국립중앙도서관','크리에이터 양성교육','전 과정']]],
+    ['2022', [['한국문화정보원','문화PD 선발 심사위원'], ['한국문화정보원','문화PD 영상제작 전문교육','촬영/편집'], ['KT · 중소기업유통센터','영상제작 정기교육','촬영/편집/컨설팅'], ['인천창조경제센터','인플루언서 영상제작 교육 VOD 강의 및 제작','촬영/편집/디자인'], ['경기도 교육청','청소년 방송크리에이터 컨설팅 & 멘토','기획/촬영/편집']]],
+    ['2021', [['KT · Creator K','크리에이터 교육','촬영/편집'], ['중부여성발전센터','유튜브 운영 종합교육','기획/촬영/편집 + 특강'], ['KT · 중소기업유통센터','영상제작 정기교육','촬영/편집/컨설팅'], ['영등포구청','크리에이터 교육','기획/촬영'], ['강서구청','크리에이터 교육','종합'], ['성남산업진흥원','크리에이터 교육','촬영/편집'], ['국립중앙도서관','크리에이터 양성교육','촬영/모바일 편집'], ['서울미디어대학원','미디어 비즈니스 특강'], ['서초구청','크리에이터 교육','종합'], ['에듀소켓 (성균관대학교)','뉴미디어 플랫폼 기획 특강'], ['전북대학교','크리에이터 교육','촬영'], ['인천 관광지원센터','크리에이터 콘텐츠 멘토링 교육']]],
+    ['2020', [['KT · Creator K','크리에이터 교육','촬영/편집'], ['중부여성발전센터','유튜브 운영 종합교육','기획/촬영/편집 + 특강'], ['KT · 중소기업유통센터','영상제작 교육','촬영/편집/컨설팅'], ['서울미디어대학원','미디어비즈니스 특강'], ['에듀소켓 (성균관대학교)','뉴미디어 플랫폼 기획 특강'], ['JTV 전주방송','크리에이터 양성교육','기획/촬영/편집'], ['성동구청','크리에이터 교육','촬영'], ['성균관대학교','영상전문가 양성교육 특강'], ['무안군청','크리에이터 양성 컨설팅'], ['전라북도 콘텐츠코리아랩','크리에이터 양성교육','기획/촬영/편집'], ['서울문화재단','콘텐츠 역량강화 교육','촬영/편집']]],
+    ['2019', [['경기도콘텐츠진흥원','경기도 1인 크리에이터 교육','기획/촬영/편집/멘토링'], ['SBA 서울산업진흥원','크리에이터 교육','종합'], ['JTBC','직원 대상 콘텐츠 교육','기획/촬영/편집'], ['NH농협','임직원 대상 콘텐츠 교육','촬영/편집'], ['SKT','직원 대상 콘텐츠 교육','촬영/편집'], ['영등포구청','크리에이터 교육','촬영/편집'], ['부산 콘텐츠코리아랩','크리에이터 교육','편집'], ['삼성전자','갤럭시 기술지원 교육','촬영/편집']]],
+    ['2018', [['부산 정보산업진흥원','크리에이터 교육','편집'], ['CBS','홍보 역량강화 아카데미 특강'], ['EBS · TMD','특기적성 아카데미','종합']]]
+  ];
+  var ETC = ['유튜브 채널 운영 컨설팅 (개인 / 기업) · 대표 사례 쏘영: 현 구독자 1,100만 명 이상', '교육생 유튜브 채널 컨설팅 및 우수 교육생 취업 기회 제공', '전업 인플루언서 활동 · 유튜브 활용 취업 및 수익화 성공 교육생 다수'];
+  var flow = document.getElementById('histFlow'), all = document.getElementById('histAll'), btn = document.getElementById('histBtn');
+  if(!flow || !all || !btn) return;
+  function h(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  // 흐르는 줄: 기관 이름만, 겹치지 않게 모아 두 줄로
+  var seen = {}, names = [];
+  HIST.forEach(function(y){ y[1].forEach(function(r){ if(r[0] !== '퍼플유니버스' && !seen[r[0]]){ seen[r[0]] = 1; names.push(r[0]); } }); });
+  var half = Math.ceil(names.length / 2);
+  [names.slice(0, half), names.slice(half)].forEach(function(list, i){
+    var one = list.map(function(n){ return '<span>' + h(n) + '</span>'; }).join('');
+    flow.insertAdjacentHTML('beforeend', '<div class="row' + (i ? ' rev' : '') + '">' + one + one + '</div>');   // 두 번 이어 붙여 끊김 없이
+  });
+  all.innerHTML = HIST.map(function(y){
+    return '<div class="hist-y"><b>' + y[0] + '</b><ul>' + y[1].map(function(r){
+      return '<li><b>' + h(r[0]) + '</b> ' + h(r[1]) + (r[2] ? ' <small>' + h(r[2]) + '</small>' : '') + '</li>';
+    }).join('') + '</ul></div>';
+  }).join('') + '<div class="hist-y"><b>기타</b><ul>' + ETC.map(function(t){ return '<li>' + h(t) + '</li>'; }).join('') + '</ul></div>';
+  btn.addEventListener('click', function(){
+    var open = all.classList.toggle('show');
+    btn.textContent = open ? '교육 이력 접기 ↑' : '교육 이력 전체 보기 ↓';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
 })();
 </script>
 </body>
