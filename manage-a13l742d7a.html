@@ -302,10 +302,12 @@
 
     <!-- 왼쪽 : 신청 현황 -->
     <aside class="side">
-      <!-- 신청 현황 — apply 페이지로 들어온 신청을 여기서 바로 확인 -->
-      <section class="card" id="applyCard" style="margin-bottom:16px;">
+      <!-- 신청 현황 — apply 페이지로 들어온 신청을 여기서 바로 확인
+           2026-12-01 숨김: 6기 신청(/apply)을 지금 안 써서. 다시 보이게 하려면 아래 스크립트의 APPLY_LIST_OFF 를 false 로.
+           (조회 키가 아직 없는 브라우저에서만 '조회 키' 입력 칸으로 잠깐 보인다 — 올인원 신청이 같은 키를 쓰기 때문) -->
+      <section class="card" id="applyCard" style="margin-bottom:16px; display:none;">
         <h2 style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-          신청 현황
+          <span id="applyTitle">신청 현황</span>
           <span id="applyBadge"></span>
           <button class="btn btn-ghost btn-sm" id="applyRefresh" type="button"
                   style="margin-left:auto; padding:5px 12px; font-size:12.5px;">새로고침</button>
@@ -1180,6 +1182,8 @@ function pickVideo(file){
    키는 이 브라우저에만 저장되고 사이트에는 올라가지 않습니다. */
 const APPLY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwDzbGSI5X9JnZUXxdXcoDb7UVJRm4jUJ73qzACFs2hzzZDsNqGTtyiD9vEzhxB_-EP/exec';
 
+const APPLY_LIST_OFF = true;   // 6기 신청(/apply)을 안 쓰는 동안 '신청 현황' 목록을 숨긴다. 다시 보이게 하려면 false
+
 function applyKey(){ return localStorage.getItem('pu_apply_key') || ''; }
 function lastSeen(){ return localStorage.getItem('pu_apply_seen') || ''; }
 
@@ -1226,6 +1230,16 @@ async function loadApplications(){
   loadAllinone();                         // 올인원 신청도 같이 (같은 조회 키)
 
   const key = applyKey();
+  const card = document.getElementById('applyCard'), title = document.getElementById('applyTitle');
+  if(card) card.style.display = '';
+  if(APPLY_LIST_OFF){
+    // 목록은 숨기고, 조회 키가 없을 때만 키 입력 칸으로 보여 준다
+    if(key){ if(card) card.style.display = 'none'; return; }
+    if(title) title.textContent = '조회 키';
+    document.getElementById('applyRefresh').style.display = 'none';
+    askApplyKey('올인원 신청을 보려면 조회 키를 한 번만 입력해주세요.');
+    return;
+  }
   if(!key){ askApplyKey(); return; }
 
   badge.className = 'zero';
@@ -1327,7 +1341,7 @@ async function loadAllinone(){
   const key = applyKey();
   if(!key){
     badge.className = 'zero'; badge.textContent = '—';
-    body.innerHTML = '<p class="ap-empty">위 신청 현황에 조회 키를 넣으면 같이 보여요.</p>';
+    body.innerHTML = '<p class="ap-empty">위에 조회 키를 넣으면 보여요.</p>';
     return;
   }
   badge.className = 'zero'; badge.textContent = '…';
@@ -1342,6 +1356,9 @@ async function loadAllinone(){
     badge.className = 'zero'; badge.textContent = '?';
     body.innerHTML = '<p class="ap-empty">올인원 신청 목록을 불러오지 못했어요. 새로고침을 눌러주세요.</p>';
     return;
+  }
+  if(APPLY_LIST_OFF && data && data.error === 'unauthorized'){   // 키가 틀리면 지우고 다시 묻는다 (신청 현황을 숨긴 동안엔 여기서 처리)
+    localStorage.removeItem('pu_apply_key'); loadApplications(); return;
   }
   if(!data || data.ok === false || !data.items){
     badge.className = 'zero'; badge.textContent = '?';
