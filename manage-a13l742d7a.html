@@ -315,10 +315,10 @@
         <div id="applyBody"></div>
       </section>
 
-      <!-- 올인원 서비스(숏폼) 121 신청 — apply2 페이지로 들어온 신청 -->
+      <!-- 무료 줌컨설팅 신청 — 첫 화면 · apply4 의 신청서로 들어온 것 (예전 올인원 신청 apply2 와 같은 '올인원신청' 탭에 쌓임) -->
       <section class="card" id="aioCard" style="margin-bottom:16px;">
         <h2 style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-          올인원 신청
+          무료 줌컨설팅 신청
           <span id="aioBadge"></span>
           <button class="btn btn-ghost btn-sm" id="aioRefresh" type="button"
                   style="margin-left:auto; padding:5px 12px; font-size:12.5px;">새로고침</button>
@@ -1237,7 +1237,7 @@ async function loadApplications(){
     if(key){ if(card) card.style.display = 'none'; return; }
     if(title) title.textContent = '조회 키';
     document.getElementById('applyRefresh').style.display = 'none';
-    askApplyKey('올인원 신청을 보려면 조회 키를 한 번만 입력해주세요.');
+    askApplyKey('무료 줌컨설팅 신청을 보려면 조회 키를 한 번만 입력해주세요.');
     return;
   }
   if(!key){ askApplyKey(); return; }
@@ -1354,7 +1354,7 @@ async function loadAllinone(){
     data = await r.json();
   }catch(e){
     badge.className = 'zero'; badge.textContent = '?';
-    body.innerHTML = '<p class="ap-empty">올인원 신청 목록을 불러오지 못했어요. 새로고침을 눌러주세요.</p>';
+    body.innerHTML = '<p class="ap-empty">신청 목록을 불러오지 못했어요. 새로고침을 눌러주세요.</p>';
     return;
   }
   if(APPLY_LIST_OFF && data && data.error === 'unauthorized'){   // 키가 틀리면 지우고 다시 묻는다 (신청 현황을 숨긴 동안엔 여기서 처리)
@@ -1367,7 +1367,7 @@ async function loadAllinone(){
   }
 
   const links = '<a href="/allinone-8rrmowqbhy.html" target="_blank" rel="noopener" style="font-size:13px;">답변 전체 보기 ↗</a> · ' +
-    '<a href="https://purpleuniverse.net/apply2" target="_blank" rel="noopener" style="font-size:13px;">신청 페이지 ↗</a> · ' +
+    '<a href="https://purpleuniverse.net/" target="_blank" rel="noopener" style="font-size:13px;">신청 페이지 ↗</a> · ' +
     '<a href="https://docs.google.com/spreadsheets/d/1g2GO2DxfN1abIpnzVoI0NiU0yMhQCqs19jSj2BTdF8c/edit" target="_blank" rel="noopener" style="font-size:13px;">시트 ↗</a>';
   const items = data.items.filter(function(it){ return !it.test; });
   const seen  = aioSeen();
@@ -1396,16 +1396,16 @@ async function loadAllinone(){
             (it.area ? '<br>' + apEsc(it.area) : '') +
           '</div>' +
           '<div class="ap-tags">' +
-            (it.shoot  ? '<span class="ap-tag">촬영 · ' + apEsc(it.shoot) + '</span>' : '') +
-            (it.manage ? '<span class="ap-tag">운영 · ' + apEsc(it.manage) + '</span>' : '') +
+            (it.shoot  && it.shoot  !== '-' ? '<span class="ap-tag">촬영 · ' + apEsc(it.shoot) + '</span>' : '') +   // 무료 줌컨설팅 신청서엔 이 두 칸이 없어 '-' 로 들어옴 → 안 보이게
+            (it.manage && it.manage !== '-' ? '<span class="ap-tag">운영 · ' + apEsc(it.manage) + '</span>' : '') +
           '</div>' +
           (it.concern ? '<p class="ap-concern">' + apEsc(it.concern) + '</p>' : '') +
-          (it.when ? '<p class="ap-concern">121 편한 시간 · ' + apEsc(it.when) + '</p>' : '') +
+          (it.when && it.when !== '-' ? '<p class="ap-concern">가능한 시간 · ' + apEsc(it.when) + '</p>' : '') +
           (it.phone ? '<p class="ap-phone">' + apEsc(it.phone) + '</p>' : '') +
         '</div>';
       }).join('') +
     '</div>' +
-    '<p class="ap-empty" style="margin-top:12px;">누적 ' + data.total + '명 / 선착순 5명<br>' + links + '</p>';
+    '<p class="ap-empty" style="margin-top:12px;">누적 ' + data.total + '명<br>' + links + '</p>';
 
   const newest = items.reduce(function(a,b){ return (a.at > b.at) ? a : b; }).at;
   setTimeout(function(){ localStorage.setItem('pu_aio_seen', newest); }, 1500);
