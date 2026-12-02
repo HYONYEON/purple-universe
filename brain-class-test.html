@@ -119,7 +119,7 @@
 </style>
 </head>
 <body>
-<div class="mock-bar"><b>테스트 화면</b>이에요 · 강의 제목 · 숙제 · 가격 묶음은 모두 예시예요</div>
+<div class="mock-bar"><b>테스트 화면</b>이에요 · 강의 제목 · 숙제는 예시예요</div>
 
 <div class="app">
   <aside class="side">
@@ -184,7 +184,7 @@
     { n:'3. 촬영', pack:'2단계 강의', price:'49,900원' },
     { n:'4. 편집', pack:'2단계 강의', price:'49,900원' },
     { n:'5. 퍼널', pack:'2단계 강의', price:'49,900원' },
-    { n:'6. AI 활용', pack:'2단계 강의', price:'49,900원' }
+    { n:'6. AI 활용', msg:'구독하면 매달 새 강의로 만나요.', price:'구독' }
   ];
   var LECS = [
     { t:"'국산' 다음 한 줄 찾기", q:'우리 제품을 한 문장으로 소개한다면?', ph:'예: 30년 가위만 만든 공장에서 나온 주방가위예요' },
@@ -266,7 +266,7 @@
     var b = e.target.closest('[data-lock]'); if(!b) return;
     var s = STAGES[+b.getAttribute('data-lock')];
     $('popT').textContent = s.n.replace(/^\d+\.\s*/, '') + ' 강의는 잠겨 있어요';
-    $('popS').textContent = s.pack + '를 열면 볼 수 있어요.';
+    $('popS').textContent = s.msg || (s.pack + '를 열면 볼 수 있어요.');
     $('popP').textContent = s.price;
     $('dim').hidden = false;
   });
