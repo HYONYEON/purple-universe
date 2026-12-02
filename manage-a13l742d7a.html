@@ -204,6 +204,10 @@
   #applyBadge.zero, #aioBadge.zero{background:var(--surface); color:var(--text-faint);}
   .ap-tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;}
   .ap-tag{font-size:12px; font-weight:600; padding:2px 9px; border-radius:100px; background:rgba(232,184,94,.13); color:var(--gold-soft);}
+  .ap-kinds{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;}
+  .ap-kind{padding:5px 11px; border-radius:100px; border:1px solid rgba(255,255,255,.18); background:none; color:#CFC8E0; font:inherit; font-size:13px; font-weight:600; cursor:pointer;}
+  .ap-kind b{font-weight:700; opacity:.75; margin-left:2px;}
+  .ap-kind.on{background:rgba(124,77,255,.22); border-color:#A98BFF; color:#fff;}
   .ap-list{display:flex; flex-direction:column; gap:8px; max-height:340px; overflow-y:auto; margin:0 -4px; padding:0 4px;}
   .ap-list::-webkit-scrollbar{width:6px;}
   .ap-list::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:3px;}
@@ -1366,6 +1370,12 @@ async function loadAllinone(){
     return;
   }
 
+  drawAllinone(data);
+}
+let aioKind = 'all', aioRedraw = null;   // 지금 고른 신청서 종류 · 화면만 다시 그리는 함수
+function drawAllinone(data){   // 받아 온 목록을 그린다 (종류를 바꿀 땐 다시 받아 오지 않고 이것만 다시 부름)
+  const badge = document.getElementById('aioBadge');
+  const body  = document.getElementById('aioBody');
   const links = '<a href="/allinone-8rrmowqbhy.html" target="_blank" rel="noopener" style="font-size:13px;">답변 전체 보기 ↗</a> · ' +
     '<a href="https://purpleuniverse.net/" target="_blank" rel="noopener" style="font-size:13px;">신청 페이지 ↗</a> · ' +
     '<a href="https://docs.google.com/spreadsheets/d/1g2GO2DxfN1abIpnzVoI0NiU0yMhQCqs19jSj2BTdF8c/edit" target="_blank" rel="noopener" style="font-size:13px;">시트 ↗</a>';
@@ -1382,9 +1392,22 @@ async function loadAllinone(){
     return;
   }
 
-  body.innerHTML =
+  // 신청서별로 나눠 보기 — 어느 신청서로 들어왔는지는 'BNI 챕터' 칸에 찍힌 값으로 안다
+  //   apply4(첫 화면 · 무료 줌컨설팅) = '서비스 안내(apply4)' / apply3(외부 신청) = '외부 신청' / 그 밖(챕터 이름을 직접 적음) = apply2
+  const kindOf = function(it){ const c = String(it.chapter || ''); return c.indexOf('apply4') >= 0 ? 'a4' : c === '외부 신청' ? 'a3' : 'a2'; };
+  const KINDS = [['all','전체'], ['a4','apply4 · 줌컨설팅'], ['a3','apply3 · 외부'], ['a2','apply2 · BNI']];
+  if(!KINDS.some(function(k){ return k[0] === aioKind; })) aioKind = 'all';
+  const shown = items.filter(function(it){ return aioKind === 'all' || kindOf(it) === aioKind; });
+  const tabs = '<div class="ap-kinds">' + KINDS.map(function(k){
+    const n = k[0] === 'all' ? items.length : items.filter(function(it){ return kindOf(it) === k[0]; }).length;
+    return '<button type="button" class="ap-kind' + (k[0] === aioKind ? ' on' : '') + '" data-kind="' + k[0] + '">' + k[1] + ' <b>' + n + '</b></button>';
+  }).join('') + '</div>';
+  aioRedraw = function(){ drawAllinone(data); };
+
+  body.innerHTML = tabs +
+    (!shown.length ? '<p class="ap-empty" style="padding:14px 0;">이 신청서로 들어온 신청은 아직 없어요.</p>' : '') +
     '<div class="ap-list">' +
-      items.map(function(it){
+      shown.map(function(it){
         const isFresh = !seen || it.at > seen;
         return '<div class="ap-item' + (isFresh ? ' fresh' : '') + '">' +
           '<div class="ap-top">' +
@@ -1411,6 +1434,10 @@ async function loadAllinone(){
   setTimeout(function(){ localStorage.setItem('pu_aio_seen', newest); }, 1500);
 }
 document.getElementById('aioRefresh').onclick = function(){ loadAllinone(); };
+document.getElementById('aioBody').addEventListener('click', function(e){   // 신청서 종류 고르기
+  const b = e.target.closest('[data-kind]'); if(!b) return;
+  aioKind = b.dataset.kind; if(aioRedraw) aioRedraw();
+});
 
 document.getElementById('applyRefresh').onclick = function(){
   localStorage.setItem('pu_apply_seen', lastSeen());   // 그대로 두고 다시 조회
