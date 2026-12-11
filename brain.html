@@ -437,12 +437,6 @@ if(EMBED){
       내 업종이 없나요? <span class="linkish" data-go="prompt" data-open="k-4h">4H 전략 프롬프트</span>로 내 것만 뽑아보세요.</p>
   </section>
 
-  <!-- 레퍼런스 -->
-  <section class="panel" id="p-ref">
-    <p class="p-intro">잘 된 콘텐츠를 하나씩 뜯어봅니다. 왜 터졌는지, 내 업종이면 어떻게 바꿀지까지.</p>
-    <div class="empty"><b>첫 분석 자료를 준비하고 있어요</b>곧 이 자리에 올라와요.</div>
-  </section>
-
   <!-- 다음 웨비나 -->
   <section class="sec" id="nextSec" style="display:none;">
     <h2>다음 웨비나</h2>
@@ -960,8 +954,7 @@ const TABS = [
   { k:'topic',  t:'주제 뽑기' },
   { k:'prompt', t:'프롬프트 · 템플릿', newd: KIT.prompts.map(p => p.added).sort().pop() },
   { k:'check',  t:'콘텐츠 체크리스트' },
-  { k:'month',  t:'이번 달 추천' },
-  { k:'ref',    t:'레퍼런스 분석' }
+  { k:'month',  t:'이번 달 추천' }
 ];
 $('tabs').innerHTML = TABS.map(t => '<button class="tab" data-tab="' + t.k + '" type="button">' + t.t +
   (isNew(t.newd) ? '<span class="new"></span>' : '') + '</button>').join('');
