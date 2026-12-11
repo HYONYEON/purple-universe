@@ -825,10 +825,7 @@ function openModal(w){
   rest += '<p class="after-m">웨비나는 계속 무료로 엽니다. 1년을 같이 설계하는 과정이 궁금하시면 <a href="/">멤버십</a>을 둘러보세요.</p>';
 
   /* 모집 중인 웨비나엔 '끝까지 참여하면 툴킷' 안내 */
-  const kitNote = (open && kindOf(w) === 'webinar')
-    ? '<div class="kit-note">🎁 웨비나 마지막에 <b>콘텐츠 기획력을 30배 올려줄 무료 툴킷 페이지</b> 링크를 공유드리니, <b>꼭 끝까지 참여해 주세요!</b>' +
-      '<button type="button" data-peek>30X 퍼플 툴킷에 뭐가 들어있나요? →</button></div>'
-    : '';
+  const kitNote = '';   // 웨비나 툴킷 선물 안내는 2026-12-12 종료(툴킷은 콘텐츠 브레인으로 합쳐 누구나 열림)
 
   /* 포스터가 있으면 PC에선 왼쪽 포스터 · 오른쪽 내용 두 칸으로 (스크롤 줄이기) */
   if(media && !(past && yt)){
