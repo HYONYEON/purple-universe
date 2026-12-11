@@ -190,6 +190,8 @@
     .dk{display:none;}
     .facts dt{flex-basis:76px;}
   }
+  /* 콘텐츠 브레인: 커뮤니티 안에 바로 끼워 보이기 */
+  .brain{display:block; width:100%; min-height:640px; border:0; background:transparent;}
   .sec .go{float:right; font-size:15px; font-weight:600; color:var(--bright, #A98BFF); text-decoration:none;}
   .sec .go:hover{text-decoration:underline;}
   /* 커뮤니티 탭 앞 구분선 */
@@ -290,7 +292,8 @@ var TABS = [
   { key:'mem',  label:'멤버 전용 🔒' }
 ];
 var tab = 'all', cat = '', shown = 10;
-var PAGE = { kit:['brain', '콘텐츠 브레인 페이지로 →'], web:['webinar', '웨비나 · 클래스 페이지로 →'] };
+var PAGE = { web:['webinar', '웨비나 · 클래스 페이지로 →'] };
+var kitOpen = '', kitFrom = null;   // 콘텐츠 브레인 안에서 바로 펼칠 도구 · 들어오기 전 보던 목록
 var cur = null, listY = 0, fromList = false;   // 지금 읽는 글 · 목록 스크롤 위치
 function count(f){ return POSTS.filter(f).length; }
 function list(){
@@ -319,6 +322,13 @@ function draw(){
   document.getElementById('sched').style.display = cur ? 'none' : '';
   title.style.display = cur ? 'none' : '';
   if(cur){ view.innerHTML = readHTML(cur); wireRead(view); return; }
+  if(tab === 'kit'){   // 콘텐츠 브레인은 다른 페이지로 넘어가지 않고 여기서 바로
+    title.innerHTML = '콘텐츠 브레인';
+    var f = document.getElementById('brainFrame');
+    if(!f || f.getAttribute('data-open') !== kitOpen)
+      view.innerHTML = '<iframe class="brain" id="brainFrame" title="콘텐츠 브레인" data-open="' + esc(kitOpen) + '" src="/brain?embed=1' + (kitOpen ? '#' + esc(kitOpen) : '') + '"></iframe>';
+    return;
+  }
   if(tab === 'mem'){
     title.innerHTML = '멤버 전용';
     view.innerHTML = '<div class="lock"><b>🔒 멤버만 볼 수 있는 공간이에요</b><p>로그인하면 아래 세 가지가 열려요.</p>' +
@@ -434,10 +444,6 @@ function webHTML(w){
   var right = facts + note + body + act;
   return (past && yt ? ytFrame(yt, w.title) : '') + (media ? '<div class="wsplit">' + media + '<div>' + right + '</div></div>' : right);
 }
-function kitHTML(k){
-  return '<div class="rbody">' + paras(k.sub) + '</div>' +
-    '<a class="act" href="' + SITE + 'brain#' + k.id + '">콘텐츠 브레인에서 열기 →</a>';
-}
 function readHTML(p){
   var r = p.raw, tagc = p.tab === 'kit' ? 'kit' : p.tab === 'web' ? 'web' : '', extra = '';
   if(p.tab === 'note'){
@@ -451,7 +457,7 @@ function readHTML(p){
   return '<article class="read"><div class="read-top"><button type="button" class="back" id="back">← 목록으로</button>' +
     '<button type="button" class="copy" id="copy" data-url="' + esc(p.share) + '">이 글 주소 복사</button></div>' +
     '<div class="meta"><span class="tag ' + tagc + '">' + esc(catLabel(p.cat)) + '</span><span>' + dot(p.date) + '</span>' + extra + '</div>' +
-    '<h1>' + esc(p.title) + '</h1>' + (p.tab === 'note' ? noteHTML(r) : p.tab === 'web' ? webHTML(r) : kitHTML(r)) + '</article>';
+    '<h1>' + esc(p.title) + '</h1>' + (p.tab === 'note' ? noteHTML(r) : webHTML(r)) + '</article>';
 }
 function wireRead(box){
   Array.prototype.forEach.call(box.querySelectorAll('.deck'), function(d){
@@ -474,6 +480,12 @@ function closeRead(){
 function route(){
   var k = ''; try{ k = decodeURIComponent(location.hash.slice(1)); }catch(e){}
   var p = k ? POSTS.filter(function(x){ return x.key === k; })[0] : null, was = cur;
+  if(p && p.tab === 'kit'){   // 콘텐츠 브레인 글은 브레인 화면에서 그 도구를 바로 펼침
+    if(tab !== 'kit' || !kitFrom) kitFrom = { tab:tab === 'kit' ? 'all' : tab, cat:cat, y:window.scrollY };
+    tab = 'kit'; cat = ''; kitOpen = p.key; cur = null; fromList = false;
+    draw(); window.scrollTo(0, 0); return;
+  }
+  if(!p && kitFrom){ tab = kitFrom.tab; cat = kitFrom.cat; listY = kitFrom.y; kitFrom = null; kitOpen = ''; cur = null; fromList = false; draw(); window.scrollTo(0, listY); return; }
   if(p && !was){ listY = window.scrollY; }
   if(!p) fromList = false;
   cur = p || null;
@@ -482,6 +494,11 @@ function route(){
   else if(was) window.scrollTo(0, listY);
 }
 window.addEventListener('hashchange', route);
+// 끼워 넣은 콘텐츠 브레인이 알려 주는 높이에 맞춰 칸을 늘려요
+window.addEventListener('message', function(e){
+  if(e.origin !== location.origin || !e.data || !e.data.puBrainH) return;
+  var f = document.getElementById('brainFrame'); if(f) f.style.height = Math.ceil(e.data.puBrainH) + 'px';
+});
 
 // 위쪽 일정 한 줄: 다가오는 웨비나 · 클래스 (없으면 가장 최근 것)
 (function(){
@@ -499,7 +516,8 @@ document.getElementById('cats').addEventListener('click', function(e){
   if(b.dataset.cat){ cat = b.dataset.cat; tab = 'note'; }   // 작은 분류는 퍼플 노트 안
   else { tab = b.dataset.tab; cat = ''; }
   shown = cat === 'marketing' ? 12 : 10;
-  if(cur){ cur = null; fromList = false; history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, 0); }
+  kitOpen = ''; kitFrom = null;
+  if(cur || location.hash){ cur = null; fromList = false; history.replaceState(null, '', location.pathname + location.search); window.scrollTo(0, 0); }
   draw();
 });
 document.getElementById('view').addEventListener('click', function(e){

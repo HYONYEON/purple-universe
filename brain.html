@@ -319,7 +319,21 @@
     .bt-h{font-size:22px;} .bt-seed{flex-direction:column;} .bt-seed input{flex:none; width:100%;} .bt-seed .btn{width:100%; justify-content:center;}
     .bt-card{flex-direction:column; align-items:stretch; gap:12px; padding:18px;} .bt-sent{font-size:18.5px;} .bt-copy{width:100%;}
   }
+  /* 커뮤니티 안에 끼워 보일 때(?embed=1): 위 메뉴 · 첫 문구 · 맨 아래 글은 커뮤니티에 이미 있어서 숨김 */
+  .embed body{background:transparent; background-image:none;}
+  .embed header, .embed footer, .embed .hero, .embed .side-ban, .embed #nextSec{display:none !important;}
+  .embed .wrap{padding:0;}
+  .embed .tabs{position:static; padding-top:0;}
 </style>
+<script>
+/* 커뮤니티 안에 끼워 보일 때 */
+var EMBED = false;
+try{ EMBED = window.top !== window && /[?&]embed=1/.test(location.search) && !!window.frameElement; }catch(e){}
+if(EMBED){
+  document.documentElement.classList.add('embed');
+  var puBase = document.createElement('base'); puBase.target = '_top'; document.head.appendChild(puBase);   /* 링크는 바깥 화면에서 열기 */
+}
+</script>
 </head>
 <body>
 
@@ -792,7 +806,9 @@ const LS = {
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
+function toast(m){ const t = $('toast'); t.textContent = m;
+  if(EMBED){ try{ t.style.bottom = 'auto'; t.style.top = Math.max(20, parent.innerHeight - frameElement.getBoundingClientRect().top - 90) + 'px'; }catch(e){} }
+  t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
 async function copy(text){
   try{ await navigator.clipboard.writeText(text); }
   catch(e){ const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
@@ -1020,6 +1036,16 @@ $('shareAll').onclick = () => share('', '');
     if(!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type:'text/plain;charset=utf-8' }))))
       fetch(url, { method:'POST', mode:'no-cors', keepalive:true, headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: body });
   }catch(e){}
+})();
+</script>
+<script>
+/* 커뮤니티 안에 끼워 보일 때: 내용 높이를 바깥 화면에 알려 줘요 */
+(function(){
+  if(!EMBED) return;
+  var last = 0;
+  function tell(){ var h = Math.ceil(document.body.getBoundingClientRect().height); if(h && h !== last){ last = h; parent.postMessage({ puBrainH:h }, location.origin); } }
+  if(window.ResizeObserver) new ResizeObserver(tell).observe(document.body); else setInterval(tell, 500);
+  window.addEventListener('load', tell); tell();
 })();
 </script>
 </body>
