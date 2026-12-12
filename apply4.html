@@ -103,7 +103,7 @@
   @media(max-width:600px){ .pf{height:170px;} .pf.long{width:300px;} .pf.short{width:96px;} }
 
   /* ② 함께하는 일 */
-  .proof{padding-top:168px; background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .proof{padding-top:168px;}   /* 배경 · 위아래 선 없앰(2026-12-13 대표님: 구간 사이 경계 없이 한 배경으로) */
   .proof-grid{margin-top:36px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
   .ph-photo{aspect-ratio:4/5; border-radius:16px; border:1px dashed var(--border-strong); display:grid; place-items:center; text-align:center; color:var(--faint); font-size:13.5px;
     background:repeating-linear-gradient(135deg,rgba(124,77,255,.07) 0 14px,transparent 14px 28px), var(--surface);}
@@ -287,7 +287,7 @@
   .price{justify-content:center;}
 
   /* ⑤ 신청폼 */
-  .apply{background:var(--bg-alt); border-top:1px solid var(--border);}
+  .apply{}   /* 배경 · 위 선 없앰(2026-12-13) */
   .form{max-width:620px; margin:32px auto 0; padding:26px 22px; border-radius:24px; background:var(--surface); border:1px solid var(--border-strong);}
   .road{padding:16px; border-radius:16px; background:var(--bg-alt); border:1px solid var(--border);}
   .road-t{font-size:13.5px; font-weight:700; color:var(--bright); display:flex; justify-content:space-between;}
