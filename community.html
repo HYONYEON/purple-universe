@@ -202,7 +202,29 @@
   /* 휴대폰: 메뉴 4개가 한 줄에 들어가게 */
   @media (max-width:700px){ .top-in{padding:0 12px; gap:6px;} .brand{flex:0 0 auto;} .menu{gap:0; min-width:0; overflow-x:auto; scrollbar-width:none;} .menu::-webkit-scrollbar{display:none;} .menu a.m{padding:8px 4px; font-size:13px; letter-spacing:-.03em; white-space:nowrap;} .menu .sep{margin:0 2px;} }
   /* 위 메뉴를 홈 화면과 같은 높이 · 위치 · 글자 크기로 (PC) */
-  @media (min-width:701px){ .top-in{height:68px; padding:0 28px;} .menu{gap:28px;} .menu a.m{padding:6px 2px; font-size:17.5px; border-radius:0;} .menu .sep{margin:0;} }
+  @media (min-width:981px){ .top-in{height:68px; padding:0 28px;} .menu{gap:28px;} .menu a.m{padding:6px 2px; font-size:17.5px; border-radius:0;} .menu .sep{margin:0;} }
+
+  /* ---------- 휴대폰 메뉴 (홈 화면과 같은 펼침 메뉴) ---------- */
+  .navtoggle{display:none; flex:0 0 auto; width:42px; height:42px; margin-left:auto; align-items:center; justify-content:center;
+    background:var(--surface); border:1px solid var(--border); border-radius:12px; cursor:pointer; color:var(--text);}
+  .navtoggle:hover{background:var(--surface-2); border-color:var(--border-strong);}
+  .navtoggle span{display:block; position:relative; width:19px; height:2px; border-radius:2px; background:currentColor; transition:transform .28s ease, opacity .2s ease;}
+  .navtoggle span::before, .navtoggle span::after{content:''; position:absolute; left:0; width:19px; height:2px; border-radius:2px; background:currentColor; transition:transform .28s ease;}
+  .navtoggle span::before{top:-6px;}
+  .navtoggle span::after{top:6px;}
+  .navtoggle.open span{background:transparent;}
+  .navtoggle.open span::before{transform:translateY(6px) rotate(45deg);}
+  .navtoggle.open span::after{transform:translateY(-6px) rotate(-45deg);}
+  .mobmenu{display:none; border-top:1px solid var(--border); background:rgba(8,5,15,.97); backdrop-filter:blur(14px);}
+  .mobmenu.open{display:block;}
+  .mobmenu-inner{padding:10px 28px 22px;}
+  .mobmenu a{display:block; padding:15px 2px; font-size:18.5px; color:var(--text-dim); border-bottom:1px solid rgba(184,155,255,.10); text-decoration:none;}
+  .mobmenu a:last-child{border-bottom:none;}
+  .mobmenu a.mm-page{color:var(--purple-pale); font-weight:600;}
+  .mobmenu .mm-divider{height:1px; margin:8px 0; background:var(--border-strong); opacity:.5;}
+  @media(min-width:981px){ .mobmenu{display:none !important;} }
+  @media (prefers-reduced-motion: reduce){ .navtoggle span, .navtoggle span::before, .navtoggle span::after{transition:none;} }
+  @media (max-width:980px){ .menu{display:none;} .navtoggle{display:flex;} .top-in{height:70px; padding:0 28px; gap:0;} .brand{font-size:19px;} .brand span{display:inline;} }
 </style>
 </head>
 <body>
@@ -219,6 +241,17 @@
       <span class="sep" aria-hidden="true"></span>
       <div class="mi"><a class="m" href="/brain">콘텐츠 브레인</a></div>
     </nav>
+    <button class="navtoggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobMenu"><span></span></button>
+  </div>
+  <div class="mobmenu" id="mobMenu">
+    <div class="mobmenu-inner">
+      <a href="/">브랜드</a>
+      <a href="/#universe">스토리</a>
+      <a href="/#consult">무료 줌컨설팅</a>
+      <div class="mm-divider"></div>
+      <a href="/community" class="mm-page">커뮤니티</a>
+      <a href="/brain" class="mm-page">콘텐츠 브레인</a>
+    </div>
   </div>
 </header>
 
@@ -539,6 +572,28 @@ document.getElementById('view').addEventListener('click', function(e){
 });
 document.getElementById('sched').addEventListener('click', function(e){ if(e.target.closest('a')) fromList = true; });
 route();
+</script>
+<script>
+/* 휴대폰 펼침 메뉴 (홈 화면과 같은 방식) */
+(function(){
+  var btn = document.getElementById('navToggle'), menu = document.getElementById('mobMenu');
+  if(!btn || !menu) return;
+  function setOpen(on){
+    menu.classList.toggle('open', on);
+    btn.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '메뉴 닫기' : '메뉴 열기');
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
+  document.addEventListener('click', function(e){
+    if(!menu.classList.contains('open')) return;
+    if(menu.contains(e.target) || btn.contains(e.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 980) setOpen(false); });
+})();
 </script>
 </body>
 </html>
