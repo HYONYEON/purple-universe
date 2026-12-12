@@ -1006,6 +1006,15 @@
 /* 끼워 넣은 서비스 안내 */
 #svcWrap{position:relative; z-index:1;}
 #svc{display:block; width:100%; height:3000px; border:0; background:transparent;}
+/* 화면 아래 가운데에 떠 있는 '무료 줌컨설팅 신청하기' 버튼 — 첫 화면을 지나면 나오고, 신청 구간·바닥글에서는 숨는다 */
+.float-cta{position:fixed; left:50%; bottom:22px; z-index:90; padding:15px 30px; border-radius:999px; white-space:nowrap;
+  font-size:17px; font-weight:700; color:#fff; text-decoration:none; background:linear-gradient(135deg,var(--purple),#9B6BFF);
+  box-shadow:0 12px 36px rgba(124,77,255,.5), 0 4px 14px rgba(0,0,0,.45);
+  opacity:0; visibility:hidden; transform:translateX(-50%) translateY(14px);
+  transition:opacity .3s ease, transform .3s ease, visibility .3s;}
+.float-cta.show{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+@media(max-width:520px){ .float-cta{bottom:calc(14px + env(safe-area-inset-bottom)); font-size:16px; padding:14px 26px;} }
+@media (prefers-reduced-motion: reduce){ .float-cta{transition:none;} }
 </style>
 </head>
 <body>
@@ -1685,6 +1694,7 @@ document.querySelectorAll('.faq-item').forEach(item => {
 })();
 
 </script>
+<a href="#consult" class="float-cta nav-consult" id="floatCta">무료 줌컨설팅 신청하기 →</a>
 <script>
 (function(){
   var f = document.getElementById('svc'); if(!f) return;
@@ -1710,6 +1720,19 @@ document.querySelectorAll('.faq-item').forEach(item => {
   document.querySelectorAll('.nav-consult').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); goTo('focus'); });
   });
+  // 떠 있는 신청 버튼: 첫 화면을 지난 뒤 ~ 신청 구간(고민 고르기)이 화면에 들어오기 전까지만 보인다
+  var fc = document.getElementById('floatCta'), hero = document.querySelector('.hero'), tick = false;
+  function showHide(){
+    tick = false; if(!fc || !hero) return;
+    var d = doc(), el = d && d.getElementById('focus'), vh = window.innerHeight;
+    var stop = el ? f.getBoundingClientRect().top + el.getBoundingClientRect().top : f.getBoundingClientRect().bottom;
+    fc.classList.toggle('show', hero.getBoundingClientRect().bottom < 40 && stop > vh * 0.5);
+  }
+  function ask(){ if(!tick){ tick = true; requestAnimationFrame(showHide); } }
+  window.addEventListener('scroll', ask, { passive:true });
+  window.addEventListener('resize', ask);
+  f.addEventListener('load', function(){ setTimeout(showHide, 300); });
+  showHide();
 })();
 </script>
 </body>
