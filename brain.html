@@ -46,13 +46,13 @@
   /* 헤더 */
   header{position:sticky; top:0; z-index:60; background:rgba(8,5,15,.82); backdrop-filter:blur(12px);
     border-bottom:1px solid var(--border);}
-  header .wrap{display:flex; align-items:center; justify-content:space-between; height:66px; gap:14px;}
-  .brand{font-weight:700; font-size:17px; display:flex; align-items:center; gap:10px;}
-  .brand img{width:32px; height:32px; object-fit:contain; display:block; mix-blend-mode:screen;}
+  header .wrap{display:flex; align-items:center; justify-content:space-between; height:68px; gap:14px;}
+  .brand{font-weight:700; font-size:19px; display:flex; align-items:center; gap:10px;}
+  .brand img{width:30px; height:30px; object-fit:contain; display:block; mix-blend-mode:screen;}
   .brand small{font-family:'Space Grotesk'; font-size:12px; letter-spacing:.14em; color:var(--gold-soft);
     border:1px solid rgba(232,184,94,.35); padding:2px 9px; border-radius:100px; font-weight:600;}
   /* 상단 메뉴 — 퍼플 노트·웨비나 페이지와 동일 */
-  .navlinks{display:flex; align-items:center; gap:24px; font-size:16px; color:var(--text-dim); margin-left:auto; margin-right:8px;}
+  .navlinks{display:flex; align-items:center; gap:28px; font-size:17.5px; color:var(--text-dim); margin-left:auto; margin-right:0;}
   .navlinks a{position:relative; padding:6px 2px; white-space:nowrap; text-decoration:none; color:inherit;}
   .navlinks a:hover{color:var(--text);}
   .nav-sep{width:1px; height:16px; background:var(--border-strong); display:inline-block; flex:none;}
@@ -61,6 +61,7 @@
     background:linear-gradient(90deg, transparent, #A98BFF, transparent); box-shadow:0 0 10px rgba(169,139,255,.8); animation:navGlow 2.6s ease-in-out infinite;}
   @keyframes navGlow{ 0%,100%{opacity:.75;} 50%{opacity:1;} }
   .h-right{display:flex; align-items:center; gap:10px; flex:none;}
+  .h-right:not(:has(*)){display:none;}   /* 버튼이 없을 땐 자리도 차지하지 않게 */
   .navcta{background:linear-gradient(135deg,#8B5CF6,#7C4DFF); color:#fff; padding:9px 18px; border-radius:100px;
     font-size:14.5px; font-weight:600; text-decoration:none; white-space:nowrap; box-shadow:0 4px 20px rgba(124,77,255,.35);}
   .brand{flex:none;}
@@ -71,7 +72,7 @@
     .navlinks::-webkit-scrollbar{display:none;}
   }
   @media(max-width:560px){ .h-share{display:none;} }
-  @media(max-width:420px){ .navlinks{gap:9px; font-size:13.5px; letter-spacing:-.02em;} }   /* 휴대폰: 메뉴 5개가 한 줄에 */
+  @media(max-width:420px){ .navlinks{gap:7px; font-size:13.5px; letter-spacing:-.03em;} }   /* 휴대폰: 메뉴 5개가 한 줄에 */
   .h-share{white-space:nowrap; font-size:14px; font-weight:600; padding:9px 16px; border-radius:100px; cursor:pointer;
     background:var(--surface); border:1px solid var(--border-strong); color:var(--text);}
 
@@ -122,7 +123,7 @@
   .me-foot{font-size:12.5px; color:var(--text-faint); margin-top:12px;}
 
   /* 탭 */
-  .tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:22px; position:sticky; top:66px; z-index:40;
+  .tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:22px; position:sticky; top:69px; z-index:40;
     background:var(--bg); padding-top:10px; padding-bottom:10px;}
   .tabs::-webkit-scrollbar{display:none;}
   .tab{flex:none; padding:10px 18px; border-radius:100px; cursor:pointer; font-size:15px; font-weight:600;
@@ -347,10 +348,10 @@ if(EMBED){
       <a href="/#consult">무료 줌컨설팅</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="/community">커뮤니티</a>
+      <span class="nav-sep" aria-hidden="true"></span>
       <a href="/brain" class="nav-here">콘텐츠 브레인</a>
     </nav>
     <div class="h-right">
-      <button class="h-share" id="shareAll" type="button">이 페이지 공유하기</button>
       <!-- 멤버쉽 전용 탭 숨김(2026-11-29 커뮤니티 먼저 만들고 다시 설정). 다시 보이게 하려면 주석만 풀기: <a href="/members" class="navcta">멤버쉽 전용</a> -->
     </div>
   </div>
@@ -983,7 +984,6 @@ async function share(id, title){
   if(navigator.share){ try{ await navigator.share({ title:text, url }); return; }catch(e){ if(e.name === 'AbortError') return; } }
   await copy(url); toast('링크를 복사했어요 — 필요한 분께 보내주세요');
 }
-$('shareAll').onclick = () => share('', '');
 
 /* ---------- 다음 웨비나 (웨비나 관리 페이지와 자동 연동) ---------- */
 (function(){

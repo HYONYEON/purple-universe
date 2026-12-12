@@ -200,7 +200,9 @@
   .brand{font-size:19px; gap:10px;}
   .brand img{width:30px; height:30px;}
   /* 휴대폰: 메뉴 4개가 한 줄에 들어가게 */
-  @media (max-width:700px){ .top-in{padding:0 12px; gap:6px;} .brand{flex:0 0 auto;} .menu{gap:0; min-width:0; overflow-x:auto; scrollbar-width:none;} .menu::-webkit-scrollbar{display:none;} .menu a.m{padding:8px 5px; font-size:13px; letter-spacing:-.02em; white-space:nowrap;} }
+  @media (max-width:700px){ .top-in{padding:0 12px; gap:6px;} .brand{flex:0 0 auto;} .menu{gap:0; min-width:0; overflow-x:auto; scrollbar-width:none;} .menu::-webkit-scrollbar{display:none;} .menu a.m{padding:8px 4px; font-size:13px; letter-spacing:-.03em; white-space:nowrap;} .menu .sep{margin:0 2px;} }
+  /* 위 메뉴를 홈 화면과 같은 높이 · 위치 · 글자 크기로 (PC) */
+  @media (min-width:701px){ .top-in{height:68px; padding:0 28px;} .menu{gap:28px;} .menu a.m{padding:6px 2px; font-size:17.5px; border-radius:0;} .menu .sep{margin:0;} }
 </style>
 </head>
 <body>
@@ -214,6 +216,7 @@
       <div class="mi"><a class="m" href="/#consult">무료 줌컨설팅</a></div>
       <span class="sep" aria-hidden="true"></span>
       <div class="mi"><a class="m on" href="/community">커뮤니티</a></div>
+      <span class="sep" aria-hidden="true"></span>
       <div class="mi"><a class="m" href="/brain">콘텐츠 브레인</a></div>
     </nav>
   </div>
