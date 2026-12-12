@@ -34,7 +34,7 @@
 
   /* ── 홈페이지 상단 메뉴: 소개 ▾ · 서비스 · 커뮤니티 ── */
   .top{position:sticky; top:0; z-index:30; background:rgba(8,5,15,.86); backdrop-filter:blur(14px); border-bottom:1px solid var(--border);}
-  .top-in{max-width:1180px; margin:0 auto; padding:0 20px; height:62px; display:flex; align-items:center; gap:18px;}
+  .top-in{max-width:1920px; margin:0 auto; padding:0 clamp(20px,3vw,56px); height:62px; display:flex; align-items:center; gap:18px;}
   .brand{font-weight:700; font-size:17.5px; display:flex; align-items:center; gap:9px;}
   .brand i{width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,var(--purple),#9B6BFF); display:block;}
   .menu{margin-left:auto; display:flex; align-items:center; gap:4px;}
@@ -47,7 +47,7 @@
   .drop a{padding:9px 12px; border-radius:10px; color:var(--text-dim); font-size:15px;}
   .drop a:hover{background:var(--surface-2); color:var(--text);}
 
-  .wrap{max-width:1180px; margin:0 auto; padding:24px 20px 80px; display:grid; grid-template-columns:232px minmax(0,1fr); gap:16px; align-items:start;}
+  .wrap{max-width:1920px; margin:0 auto; padding:24px clamp(20px,3vw,56px) 80px; display:grid; grid-template-columns:clamp(232px,17vw,290px) minmax(0,1fr); gap:clamp(16px,1.6vw,28px); align-items:start;}   /* 화면 전체 사용(양옆 배너 자리 없앰) */
 
   .side, main{min-width:0;}
   /* 왼쪽: 소개 카드 + 분류 */
@@ -98,7 +98,7 @@
   .empty{padding:40px 0; text-align:center; color:var(--text-faint); font-size:15.5px;}
 
   /* 뉴스클리핑: 표지 격자 */
-  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px;}   /* 넓을수록 카드가 한 줄에 더 들어감 */
   .gcard{display:block; border-radius:16px; overflow:hidden; background:var(--surface); border:1px solid var(--border); transition:border-color .18s ease, transform .18s ease;}
   .gcard:hover{border-color:var(--purple-bright); transform:translateY(-2px);}
   .gcard .cv{aspect-ratio:4 / 5; background:var(--bg-alt);}
@@ -112,7 +112,7 @@
   h3.sub button:hover{text-decoration:underline;}
 
   /* 글 읽기 (커뮤니티 안에서 바로 열림) */
-  .read{border-radius:20px; background:var(--surface); border:1px solid var(--border); padding:20px 24px 26px;}
+  .read{border-radius:20px; background:var(--surface); border:1px solid var(--border); padding:20px 24px 26px; max-width:980px;}   /* 글 읽기는 줄이 너무 길어지지 않게 */
   .read-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;}
   .back, .copy{padding:9px 16px; border-radius:100px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); font-size:15px; font-weight:600; cursor:pointer;}
   .back:hover, .copy:hover{border-color:var(--purple-bright);}
