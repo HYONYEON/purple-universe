@@ -71,6 +71,7 @@
     .navlinks::-webkit-scrollbar{display:none;}
   }
   @media(max-width:560px){ .h-share{display:none;} }
+  @media(max-width:420px){ .navlinks{gap:9px; font-size:13.5px; letter-spacing:-.02em;} }   /* 휴대폰: 메뉴 5개가 한 줄에 */
   .h-share{white-space:nowrap; font-size:14px; font-weight:600; padding:9px 16px; border-radius:100px; cursor:pointer;
     background:var(--surface); border:1px solid var(--border-strong); color:var(--text);}
 
@@ -345,7 +346,8 @@ if(EMBED){
       <a href="/#universe">스토리</a>
       <a href="/#consult">무료 줌컨설팅</a>
       <span class="nav-sep" aria-hidden="true"></span>
-      <a href="/community" class="nav-here">커뮤니티</a>
+      <a href="/community">커뮤니티</a>
+      <a href="/brain" class="nav-here">콘텐츠 브레인</a>
     </nav>
     <div class="h-right">
       <button class="h-share" id="shareAll" type="button">이 페이지 공유하기</button>
