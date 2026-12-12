@@ -1,5 +1,5 @@
 /* 콘텐츠 브레인 (멤버 전용) — 생각(떠오른 단어 하나) → 4H 시냅스 → 콘텐츠 주제 문장
-   · 말 바꿈(2026-12-12): '씨앗 · 물결'을 버리고 '생각 → 시냅스 → 브레인'. 4H는 그대로 씀. 저장해 둔 문장은 '내 주제'라고 부름.
+   · 말 바꿈(2026-12-12): '씨앗 · 물결'을 버리고 '생각 → 시냅스 → 브레인'. 4H는 그대로 씀. 저장해 둔 문장은 '내 브레인'이라고 부름(대표님 결정).
    · 코드 안 이름(seeds 등)과 시트에 저장된 예전 상태값 '씨앗'은 그대로 — 화면에서는 '만들기 전'으로 보임.
    · 단어와 문장 틀은 brain-data.js (window.PU_BRAIN) 에 있습니다. 여기서는 고치지 않아요.
    · AI를 부르지 않습니다. 틀에 단어를 끼워 넣을 뿐이에요.
@@ -35,7 +35,7 @@
   function who(){ const m = member(); if(m && m.token) return { phone:m.phone, token:m.token }; const k2 = okey(); return k2 ? { key:k2 } : null; }
   function useLocal(){ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || !who(); }
   function ask(action, extra){ return memberPost(Object.assign({ action:action }, who(), extra || {})); }
-  const WHY = { login:'로그인이 풀렸어요. 다시 로그인해 주세요.', too_big:'저장한 주제가 너무 많아요. 올린 주제를 몇 개 지워 주세요.' };
+  const WHY = { login:'로그인이 풀렸어요. 다시 로그인해 주세요.', too_big:'저장한 브레인이 너무 많아요. 올린 것을 몇 개 지워 주세요.' };
   const LOCAL_KEY = 'pu_brain_local';
   function msg(text, ok){ const el = document.getElementById('brMsg'); if(el){ el.textContent = text || ''; el.className = 'br-msg' + (ok ? ' ok' : ''); } }
   function clean(d){
@@ -105,7 +105,7 @@
   function basketHTML(){
     const f = fitOf(S.basket);
     return '<div class="br-bhead"><b>문장 바구니</b>' + (f.text ? '<span class="br-fit">' + f.text + '</span>' : '') +
-      '<button type="button" class="br-btn pri" id="brKeep"' + (S.basket.length ? '' : ' disabled') + '>주제로 저장</button></div>' +
+      '<button type="button" class="br-btn pri" id="brKeep"' + (S.basket.length ? '' : ' disabled') + '>브레인으로 저장</button></div>' +
       (S.basket.length
         ? S.basket.map(function(b){
             return '<div class="br-brow"><input type="text" data-edit="' + b.id + '" value="' + esc(b.text) + '" aria-label="문장 고치기"><button type="button" class="br-x" data-drop="' + b.id + '" aria-label="빼기">✕</button></div>';
@@ -115,11 +115,11 @@
 
   function seedsHTML(){
     const list = S.seeds.filter(function(s){ return !k || s.k === k; });
-    const head = '<h3>내 주제 <small>' + (k ? '‘' + esc(k) + '’ 주제 ' + list.length + '개' : '모두 ' + S.seeds.length + '개') + '</small></h3>';
+    const head = '<h3>내 브레인 <small>' + (k ? '‘' + esc(k) + '’ 브레인 ' + list.length + '개' : '모두 ' + S.seeds.length + '개') + '</small></h3>';
     if(!list.length){
       return head + '<p class="br-empty">' + (S.seeds.length
-        ? '‘' + esc(k) + '’로 만든 주제는 아직 없어요.'
-        : '아직 저장한 주제가 없어요. 바구니에 담은 문장을 ‘주제로 저장’하면 여기에 쌓여요. 언제든 다시 와서 이어 가세요.') + '</p>';
+        ? '‘' + esc(k) + '’로 만든 브레인은 아직 없어요.'
+        : '아직 저장한 브레인이 없어요. 바구니에 담은 문장을 ‘브레인으로 저장’하면 여기에 쌓여요. 언제든 다시 와서 이어 가세요.') + '</p>';
     }
     return head + '<div class="br-seeds">' + list.map(function(s){
       const l = layerOf(s.layer), si = Math.max(0, STATUS.indexOf(s.status));
@@ -202,7 +202,7 @@
       save(); refresh();
     }
     else if(t.dataset.del){
-      if(confirm('이 주제를 지울까요?')){
+      if(confirm('이 브레인을 지울까요?')){
         S.seeds = S.seeds.filter(function(s){ return s.id !== t.dataset.del; });
         save(); part('brSeeds', seedsHTML());
       }
@@ -227,7 +227,7 @@
     try{
       S = await loadState(); loaded = true; shell();
     }catch(e){
-      root.innerHTML = '<p class="br-msg">내 주제를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요. (' + esc(e.message) + ')</p>';
+      root.innerHTML = '<p class="br-msg">내 브레인을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요. (' + esc(e.message) + ')</p>';
     }
   }
   window.addEventListener('pu-member', start);    // 이 화면에서 로그인했을 때
