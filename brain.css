@@ -20,7 +20,7 @@
 .br-past button:hover{border-color:var(--purple-bright);}
 .br-past span{font-size:14.5px; color:var(--text-faint);}
 
-/* 물결 지도 + 문장 */
+/* 시냅스(4H) 지도 + 문장 */
 .br-wave{display:grid; grid-template-columns:232px 1fr; gap:18px; margin-top:18px; align-items:start;}
 .br-map{position:relative; width:232px; height:232px; margin:0 auto;}
 .br-ring{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; border:1px solid var(--border-strong); background:rgba(124,77,255,.07); color:var(--text-dim); cursor:pointer; padding:0; font-family:inherit; transition:background .18s ease, border-color .18s ease;}
@@ -54,7 +54,7 @@
 .br-x:hover{color:var(--text); border-color:var(--border-strong);}
 .br-empty{font-size:15px; color:var(--text-faint); line-height:1.7;}
 
-/* 내 씨앗 */
+/* 내 주제(저장한 문장) */
 .br-seeds{display:flex; flex-direction:column; gap:8px; max-height:620px; overflow-y:auto; padding-right:2px;}
 .br-seed{display:grid; grid-template-columns:1fr auto; gap:6px 10px; align-items:start; padding:13px 14px; border-radius:14px; background:var(--bg-alt); border:1px solid var(--border);}
 .br-seed p{font-size:15.5px; line-height:1.5; margin:0; color:var(--text);}
