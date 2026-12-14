@@ -58,7 +58,14 @@
   .lead b{color:var(--text);}
   .lead, .hero p{text-wrap:balance;}
   br.m{display:none;}   /* 휴대폰에서만 줄바꿈 */
-  .soon{display:inline-block; margin-bottom:10px; padding:5px 14px; border-radius:999px; border:1px dashed var(--border-strong); font-size:14.5px; font-weight:600; color:var(--bright);}
+  /* 준비 중 안내 띠 · 한 줄 설명 상자 (탭 설명 글 아래) */
+  .soonbar{margin:22px auto 0; max-width:560px; display:flex; align-items:center; justify-content:center; gap:12px; padding:14px 20px; border-radius:16px; border:1px solid rgba(232,184,94,.65); background:linear-gradient(118deg, rgba(232,184,94,.20), rgba(232,184,94,.07)); box-shadow:0 8px 26px rgba(232,184,94,.12);}
+  .soonbar i{flex:none; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 5px rgba(232,184,94,.22);}
+  .soonbar b{font-size:18.5px; color:var(--gold-soft); white-space:nowrap;}
+  .soonbar span{font-size:16px; color:#E9DFC8;}
+  .tip{margin:16px auto 0; max-width:560px; display:flex; align-items:flex-start; gap:12px; padding:14px 20px; border-radius:16px; border:1px solid rgba(169,139,255,.35); background:rgba(124,77,255,.10); text-align:left;}
+  .tip b{flex:none; padding:3px 12px; border-radius:999px; background:var(--purple); color:#fff; font-size:15px; white-space:nowrap;}
+  .tip span{font-size:16.5px; line-height:1.5; color:#E4DAFF;}
   .cards{margin-top:28px; display:grid; gap:16px; grid-template-columns:repeat(var(--n,3),1fr); align-items:stretch;}
   .card{position:relative; display:flex; flex-direction:column; padding:26px 22px; border-radius:22px; border:1px solid rgba(169,139,255,.20);
     background:linear-gradient(158deg, rgba(124,77,255,.22) 0%, rgba(58,36,120,.30) 34%, rgba(22,15,44,.92) 72%, #100B1E 100%);
@@ -144,6 +151,8 @@
     .cards{grid-template-columns:1fr;}
     .card{padding:22px 20px;}
     .card.full .one{min-height:0;}
+    .soonbar{flex-wrap:wrap; gap:6px 10px; padding:14px 16px;} .soonbar span{flex-basis:100%; text-align:center;}
+    .tip{flex-direction:column; gap:8px; padding:14px 16px;}
     .cards.swipe{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:12px -20px 0; padding:18px 20px 20px; scroll-padding:0 20px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
     .cards.swipe::-webkit-scrollbar{display:none;}
     .cards.swipe .card{flex:0 0 82%; scroll-snap-align:start;}
@@ -196,15 +205,14 @@
 
 <script>
 /* ===== 서비스 내용 · 가격 — 여기만 고치면 화면이 바뀝니다 =====
-   soon: 준비 중 표시 / lead: 탭 아래 한 줄 / note: 카드 아래 작은 안내
+   soon: 준비 중 안내 띠 [큰 글, 작은 글] / tip: 한 줄 설명 상자 [제목, 설명] / lead: 탭 아래 한 줄 / note: 카드 아래 작은 안내
    card: name · one(한 줄) · price · small(가격 아래 작은 글) · items · pick(강조)
          badge(작은 딱지) · btn(버튼 글자) · href(버튼 주소, 없으면 눌리지 않는 버튼) · grp(기능 묶음 제목)
    swipe: 휴대폰에서 카드를 옆으로 넘겨 보기 / compare: 카드 아래 늘 펼쳐진 비교표 (true = 됨, false = 안 됨, 글자 = 그대로 표시)
    curve: 카드 아래 1년 커리큘럼 그래프 (title · sub · levels[이름, 설명]) */
 var PLANS = [
-  { id:'brain', tab:'콘텐츠 브레인 구독', soon:'준비 중이에요',
-    lead:'10분 강의를 보고 숙제를 하면<br class="m"> <b>오늘 올릴 콘텐츠가 손에 남는</b><br class="m"> 월 구독이에요.',
-    note:'출시 전이라 구성과 가격은 바뀔 수 있어요.',
+  { id:'brain', tab:'콘텐츠 브레인 구독', soon:['지금은 준비 중이에요', '곧 열려요 · 구성과 가격은 바뀔 수 있어요'],
+    tip:['브레인 부스트란?', '지금 떠오르는 키워드를 넣기만 하면, 내 콘텐츠에 맞는 연관된 주제, 스크립트 뼈대, 관련된 마케팅 전략까지 정리해 주는 기능이에요. 한 번 뽑을 때마다 1회씩 써요.'],
     swipe:true,
     cards:[
       { name:'무료', one:'처음 한번 써 보고 싶은 분', price:'0원', small:'', btn:'곧 열려요', grp:'써 볼 수 있는 것',
@@ -282,7 +290,9 @@ var PLANS = [
     }).join('');
     var n = p.cards.length;
     panel.innerHTML =
-      '<p class="lead">' + (p.soon ? '<span class="soon">' + esc(p.soon) + '</span><br>' : '') + p.lead + '</p>' +
+      (p.lead ? '<p class="lead">' + p.lead + '</p>' : '') +
+      (p.soon ? '<div class="soonbar"><i></i><b>' + esc(p.soon[0]) + '</b><span>' + esc(p.soon[1]) + '</span></div>' : '') +
+      (p.tip ? '<div class="tip"><b>' + esc(p.tip[0]) + '</b><span>' + esc(p.tip[1]) + '</span></div>' : '') +
       '<div class="cards' + (p.swipe ? ' swipe' : '') + '" style="--n:' + Math.min(n, 4) + (n === 1 ? '; max-width:520px; margin-left:auto; margin-right:auto' : '') + '">' +
       p.cards.map(function(c){
         return '<div class="card' + (c.pick ? ' pick' : '') + (c.btn ? ' full' : '') + '">' +
