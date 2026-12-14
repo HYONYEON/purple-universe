@@ -59,7 +59,7 @@
   .lead, .hero p{text-wrap:balance;}
   br.m{display:none;}   /* 휴대폰에서만 줄바꿈 */
   /* 준비 중 안내 띠 · 한 줄 설명 상자 (탭 설명 글 아래) */
-  .tip{margin:22px auto 0; display:flex; align-items:center; gap:12px; padding:14px 20px; border-radius:16px; border:1px solid rgba(169,139,255,.35); background:rgba(124,77,255,.10); text-align:left;}
+  .tip{margin:40px auto 0; display:flex; align-items:center; gap:12px; padding:14px 20px; border-radius:16px; border:1px solid rgba(169,139,255,.35); background:rgba(124,77,255,.10); text-align:left;}
   .tip b{flex:none; padding:3px 12px; border-radius:999px; background:var(--purple); color:#fff; font-size:15px; white-space:nowrap;}
   .tip span{font-size:16.5px; line-height:1.5; color:#E4DAFF;}
   .cards{margin-top:28px; display:grid; gap:16px; grid-template-columns:repeat(var(--n,3),1fr); align-items:stretch;}
@@ -99,7 +99,7 @@
   .dots{display:none; justify-content:center; gap:8px; margin-top:2px;}
   .dots i{width:8px; height:8px; border-radius:8px; background:rgba(255,255,255,.22); transition:width .2s ease, background .2s ease;}
   .dots i.on{width:22px; background:var(--bright);}
-  .cmp{margin-top:40px; overflow-x:auto; border-radius:18px; border:1px solid var(--border); background:var(--surface);}
+  .cmp{margin-top:16px; overflow-x:auto; border-radius:18px; border:1px solid var(--border); background:var(--surface);}
   .cmp table{width:100%; min-width:620px; border-collapse:collapse;}
   .cmp th, .cmp td{padding:13px 12px; text-align:center; font-size:15.5px; border-bottom:1px solid var(--border);}
   .cmp tr:last-child td{border-bottom:0;}
@@ -200,14 +200,14 @@
 
 <script>
 /* ===== 서비스 내용 · 가격 — 여기만 고치면 화면이 바뀝니다 =====
-   tip: 한 줄 설명 상자 [제목, 설명] / lead: 탭 아래 한 줄 / note: 카드 아래 작은 안내
+   tip: 카드 아래 설명 상자 [제목, 윗줄, 아랫줄] / lead: 탭 아래 한 줄 / note: 카드 아래 작은 안내
    card: name · one(한 줄) · price · small(가격 아래 작은 글) · items · pick(강조)
          badge(작은 딱지) · btn(버튼 글자) · href(버튼 주소, 없으면 눌리지 않는 버튼) · grp(기능 묶음 제목)
    swipe: 휴대폰에서 카드를 옆으로 넘겨 보기 / compare: 카드 아래 늘 펼쳐진 비교표 (true = 됨, false = 안 됨, 글자 = 그대로 표시)
    curve: 카드 아래 1년 커리큘럼 그래프 (title · sub · levels[이름, 설명]) */
 var PLANS = [
   { id:'brain', tab:'콘텐츠 브레인 구독',
-    tip:['브레인 부스트란?', '지금 떠오르는 키워드를 넣기만 하면, 내 콘텐츠에 맞는 연관된 주제, 스크립트 뼈대, 관련된 마케팅 전략까지 정리해 주는 기능이에요. 한 번 뽑을 때마다 1회씩 써요.'],
+    tip:['브레인 부스트란?', '*지금 떠오르는 키워드를 넣기만 하면, 내 콘텐츠에 맞는 연관된 주제, 스크립트 뼈대, 관련된 마케팅 전략까지 정리해 주는 기능', '*한 번 뽑을 때마다 1회씩 써요.'],
     swipe:true,
     note:'곧 열려요 · 구성과 가격은 바뀔 수 있어요.',
     cards:[
@@ -287,7 +287,6 @@ var PLANS = [
     var n = p.cards.length;
     panel.innerHTML =
       (p.lead ? '<p class="lead">' + p.lead + '</p>' : '') +
-      (p.tip ? '<div class="tip"><b>' + esc(p.tip[0]) + '</b><span>' + esc(p.tip[1]) + '</span></div>' : '') +
       '<div class="cards' + (p.swipe ? ' swipe' : '') + '" style="--n:' + Math.min(n, 4) + (n === 1 ? '; max-width:520px; margin-left:auto; margin-right:auto' : '') + '">' +
       p.cards.map(function(c){
         return '<div class="card' + (c.pick ? ' pick' : '') + (c.btn ? ' full' : '') + '">' +
@@ -302,6 +301,7 @@ var PLANS = [
         '</div>';
       }).join('') + '</div>' +
       (p.swipe ? '<div class="dots" aria-hidden="true">' + p.cards.map(function(c, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
+      (p.tip ? '<div class="tip"><b>' + esc(p.tip[0]) + '</b><span>' + p.tip.slice(1).map(esc).join('<br>') + '</span></div>' : '') +
       (p.compare ? 
         '<div class="cmp"><table><thead><tr><th></th>' + p.cards.map(function(c){ return '<th>' + esc(c.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         p.compare.map(function(r){ return '<tr>' + r.map(function(v, i){ return '<td>' + (v === true ? '<span class="ok" title="포함"></span>' : v === false ? '<span class="no">–</span>' : esc(v)) + '</td>'; }).join('') + '</tr>'; }).join('') +
