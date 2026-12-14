@@ -63,7 +63,7 @@
   .soonbar i{flex:none; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 5px rgba(232,184,94,.22);}
   .soonbar b{font-size:18.5px; color:var(--gold-soft); white-space:nowrap;}
   .soonbar span{font-size:16px; color:#E9DFC8;}
-  .tip{margin:16px auto 0; max-width:560px; display:flex; align-items:flex-start; gap:12px; padding:14px 20px; border-radius:16px; border:1px solid rgba(169,139,255,.35); background:rgba(124,77,255,.10); text-align:left;}
+  .tip{margin:16px auto 0; display:flex; align-items:center; gap:12px; padding:14px 20px; border-radius:16px; border:1px solid rgba(169,139,255,.35); background:rgba(124,77,255,.10); text-align:left;}
   .tip b{flex:none; padding:3px 12px; border-radius:999px; background:var(--purple); color:#fff; font-size:15px; white-space:nowrap;}
   .tip span{font-size:16.5px; line-height:1.5; color:#E4DAFF;}
   .cards{margin-top:28px; display:grid; gap:16px; grid-template-columns:repeat(var(--n,3),1fr); align-items:stretch;}
@@ -102,8 +102,7 @@
   .dots{display:none; justify-content:center; gap:8px; margin-top:2px;}
   .dots i{width:8px; height:8px; border-radius:8px; background:rgba(255,255,255,.22); transition:width .2s ease, background .2s ease;}
   .dots i.on{width:22px; background:var(--bright);}
-  .cmp-h{margin-top:56px; text-align:center; font-size:clamp(21px,3.6vw,26px); line-height:1.35;}
-  .cmp{margin-top:20px; overflow-x:auto; border-radius:18px; border:1px solid var(--border); background:var(--surface);}
+  .cmp{margin-top:40px; overflow-x:auto; border-radius:18px; border:1px solid var(--border); background:var(--surface);}
   .cmp table{width:100%; min-width:620px; border-collapse:collapse;}
   .cmp th, .cmp td{padding:13px 12px; text-align:center; font-size:15.5px; border-bottom:1px solid var(--border);}
   .cmp tr:last-child td{border-bottom:0;}
@@ -152,12 +151,11 @@
     .card{padding:22px 20px;}
     .card.full .one{min-height:0;}
     .soonbar{flex-wrap:wrap; gap:6px 10px; padding:14px 16px;} .soonbar span{flex-basis:100%; text-align:center;}
-    .tip{flex-direction:column; gap:8px; padding:14px 16px;}
+    .tip{flex-direction:column; align-items:flex-start; gap:8px; padding:14px 16px;}
     .cards.swipe{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:12px -20px 0; padding:18px 20px 20px; scroll-padding:0 20px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
     .cards.swipe::-webkit-scrollbar{display:none;}
     .cards.swipe .card{flex:0 0 82%; scroll-snap-align:start;}
     .dots{display:flex;}
-    .cmp-h{margin-top:40px;}
     .cmp table{min-width:500px;}
     .cmp th, .cmp td{padding:12px 6px;}
     .cmp td:first-child, .cmp th:first-child{position:sticky; left:0; z-index:1; width:138px; min-width:138px; padding-left:14px; background:var(--surface); box-shadow:1px 0 0 var(--border);}
@@ -307,7 +305,7 @@ var PLANS = [
         '</div>';
       }).join('') + '</div>' +
       (p.swipe ? '<div class="dots" aria-hidden="true">' + p.cards.map(function(c, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
-      (p.compare ? '<h3 class="cmp-h">한눈에 비교하기</h3>' +
+      (p.compare ? 
         '<div class="cmp"><table><thead><tr><th></th>' + p.cards.map(function(c){ return '<th>' + esc(c.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         p.compare.map(function(r){ return '<tr>' + r.map(function(v, i){ return '<td>' + (v === true ? '<span class="ok" title="포함"></span>' : v === false ? '<span class="no">–</span>' : esc(v)) + '</td>'; }).join('') + '</tr>'; }).join('') +
         '</tbody></table></div>' : '') +
