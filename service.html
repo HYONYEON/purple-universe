@@ -76,6 +76,10 @@
       background:conic-gradient(from var(--ang), #E8B85E 0deg, #FFF1C9 40deg, #E8B85E 90deg, rgba(232,184,94,.15) 170deg, rgba(124,77,255,.55) 230deg, rgba(232,184,94,.15) 290deg, #E8B85E 360deg);
       -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
       animation:spinb 3.5s linear infinite;}
+    /* 마우스 올린 카드: 기능 묶음 제목·체크·글자도 금색 */
+    .card:hover .grp{color:var(--gold); border-top-color:rgba(232,184,94,.35);}
+    .card:hover li{color:var(--gold-soft);}
+    .card:hover li::before{border-color:var(--gold);}
   }
   @property --ang{syntax:'<angle>'; inherits:false; initial-value:0deg;}
   @keyframes spinb{to{--ang:360deg;}}
@@ -88,6 +92,9 @@
       background:conic-gradient(from var(--ang), #E8B85E 0deg, #FFF1C9 40deg, #E8B85E 90deg, rgba(232,184,94,.15) 170deg, rgba(124,77,255,.55) 230deg, rgba(232,184,94,.15) 290deg, #E8B85E 360deg);
       -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
       animation:spinb 3.5s linear infinite;}
+    .card.live .grp{color:var(--gold); border-top-color:rgba(232,184,94,.35);}
+    .card.live li{color:var(--gold-soft);}
+    .card.live li::before{border-color:var(--gold);}
   }
   @media(prefers-reduced-motion:reduce){ .card{transition:none;} .card:hover{transform:none;} .card:hover::after, .card.live::after{animation:none;} }
   .card .who{font-size:14.5px; font-weight:600; color:var(--bright);}
