@@ -54,7 +54,7 @@
   .tabs{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
   .tabs button{padding:13px 24px; border-radius:999px; border:1px solid var(--border-strong); background:var(--surface); color:var(--dim); font-size:17px; font-weight:600;}
   .tabs button.on{background:var(--purple); border-color:var(--purple); color:#fff;}
-  .lead{margin:48px auto 0; max-width:640px; text-align:center; font-size:17.5px; color:var(--dim);}
+  .lead{margin:28px auto 0; max-width:640px; text-align:center; font-size:17.5px; color:var(--dim);}
   .lead b{color:var(--text);}
   .lead, .hero p{text-wrap:balance;}
   br.m{display:none;}   /* 휴대폰에서만 줄바꿈 */
@@ -62,7 +62,7 @@
   .tip{margin:40px auto 0; display:flex; align-items:center; gap:12px; padding:14px 20px; border-radius:16px; border:1px solid rgba(169,139,255,.35); background:rgba(124,77,255,.10); text-align:left;}
   .tip b{flex:none; padding:3px 12px; border-radius:999px; background:var(--purple); color:#fff; font-size:15px; white-space:nowrap;}
   .tip span{font-size:16.5px; line-height:1.5; color:#E4DAFF;}
-  .cards{margin-top:28px; display:grid; gap:16px; grid-template-columns:repeat(var(--n,3),1fr); align-items:stretch;}
+  .cards{margin-top:48px; display:grid; gap:16px; grid-template-columns:repeat(var(--n,3),1fr); align-items:stretch;}
   .card{position:relative; display:flex; flex-direction:column; padding:26px 22px; border-radius:22px; border:1px solid rgba(169,139,255,.20);
     background:linear-gradient(158deg, rgba(124,77,255,.22) 0%, rgba(58,36,120,.30) 34%, rgba(22,15,44,.92) 72%, #100B1E 100%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.45), 0 16px 36px rgba(0,0,0,.45);
@@ -172,7 +172,7 @@
     .cards{grid-template-columns:1fr;}
     .card{padding:22px 20px;}
     .card.full .one{min-height:0;}
-    .lead{margin-top:32px;}
+    .lead{margin-top:32px;} .cards{margin-top:28px;}
     .tip{flex-direction:column; align-items:flex-start; gap:8px; padding:14px 16px;}
     .cards.swipe{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:12px -20px 0; padding:18px 20px 20px; scroll-padding:0 20px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
     .cards.swipe::-webkit-scrollbar{display:none;}
