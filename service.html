@@ -63,7 +63,7 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.45), 0 16px 36px rgba(0,0,0,.45);
     transition:transform .28s ease, box-shadow .28s ease, opacity .28s ease, border-color .28s ease;}
   @media(hover:hover){
-    .cards:has(.card:hover) .card:not(:hover){opacity:.7;}
+    .cards:has(.card:hover) .card:not(:hover){opacity:.5;}
     .card:hover{transform:translateY(-10px) scale(1.04); z-index:2; border-color:var(--purple);
       background:linear-gradient(158deg, rgba(124,77,255,.46) 0%, rgba(76,46,160,.42) 34%, rgba(26,17,54,.95) 74%, #120C22 100%);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.45), 0 34px 64px rgba(0,0,0,.6), 0 14px 44px rgba(124,77,255,.38);}
@@ -80,6 +80,28 @@
   .card li::before{content:''; position:absolute; left:2px; top:7px; width:11px; height:6px; border-left:2px solid var(--bright); border-bottom:2px solid var(--bright); transform:rotate(-45deg);}
   .note{margin-top:20px; text-align:center; font-size:15px; color:var(--faint);}
 
+  /* 1년 커리큘럼 그래프 (연간 멤버쉽 탭) */
+  .curve{margin:64px auto 0; max-width:920px;}
+  .curve h3{text-align:center; font-size:clamp(23px,4vw,30px); line-height:1.35;}
+  .curve .sub{margin-top:8px; text-align:center; font-size:17px; color:var(--dim);}
+  .jc{position:relative; height:300px; margin-top:26px; padding:46px 44px 26px; border-radius:22px; border:1px solid rgba(169,139,255,.20); background:linear-gradient(180deg, rgba(40,24,90,.35), #0D091A 70%);}
+  .jc-plot{position:relative; width:100%; height:100%;}
+  .jc svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
+  .jc .line{fill:none; stroke-width:3; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; animation:jcDraw 1.6s cubic-bezier(.16,.8,.3,1) both;}
+  .jc .area{animation:jcFade 1.2s ease .7s both;}
+  @keyframes jcDraw{from{stroke-dashoffset:1;} to{stroke-dashoffset:0;}}
+  @keyframes jcFade{from{opacity:0;} to{opacity:1;}}
+  .jc-pt{position:absolute;}
+  .jc-pt i{position:absolute; left:0; top:0; transform:translate(-50%,-50%); width:15px; height:15px; border-radius:50%; background:var(--bg); border:4px solid var(--c); box-shadow:0 0 16px var(--c);}
+  .jc-pt b{position:absolute; left:0; top:0; transform:translate(-50%,-175%); font-size:18px; white-space:nowrap; color:var(--c);}
+  .jc-ax{position:absolute; left:44px; right:44px; bottom:8px; display:flex; justify-content:space-between; font-size:14.5px; color:var(--faint);}
+  .lv{margin-top:16px; display:grid; gap:14px; grid-template-columns:repeat(4,1fr);}
+  .lv div{padding:20px 18px 22px; border-radius:18px; border:1px solid var(--border); background:var(--surface);}
+  .lv em{display:block; font-style:normal; font-weight:700; font-size:21px; color:var(--c);}
+  .lv b{display:block; margin-top:8px; font-size:17px; line-height:1.4;}
+  .lv p{margin-top:8px; font-size:15.5px; line-height:1.55; color:var(--dim);}
+  @media(prefers-reduced-motion:reduce){ .jc .line, .jc .area{animation:none;} }
+
   .cta{padding:110px 0 80px; text-align:center;}
   .cta .box{padding:36px 22px; border-radius:24px; border:1px solid var(--border-strong); background:radial-gradient(ellipse 70% 120% at 50% 0, rgba(124,77,255,.3), var(--surface) 70%);}
   .cta h2{font-size:clamp(23px,4vw,30px); line-height:1.35;}
@@ -87,13 +109,17 @@
   .btn{display:inline-block; margin-top:20px; padding:15px 32px; border-radius:999px; font-size:17px; font-weight:700; color:#fff; background:linear-gradient(135deg,var(--purple),#9B6BFF); box-shadow:0 10px 30px rgba(124,77,255,.4);}
   footer{padding:26px 20px 40px; text-align:center; font-size:14.5px; color:var(--faint); border-top:1px solid var(--border);}
 
-  @media(max-width:900px){ .cards{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:900px){ .cards{grid-template-columns:repeat(2,1fr);} .lv{grid-template-columns:repeat(2,1fr);} }
   @media(max-width:620px){
     .hero{padding:40px 0 20px;} .hero p{font-size:16.5px;}
     .plans{padding:12px 0 76px;} .cta{padding:76px 0 64px;}
     .tabs{gap:8px;} .tabs button{padding:11px 16px; font-size:16px;}
     .cards{grid-template-columns:1fr;}
     .card{padding:22px 20px;}
+    .curve{margin-top:48px;} .curve .sub{font-size:16.5px;}
+    .jc{height:230px; padding:42px 26px 26px;} .jc-ax{left:26px; right:26px;}
+    .jc-pt b{font-size:16.5px;}
+    .lv{grid-template-columns:1fr; gap:10px;} .lv div{padding:16px 18px 18px;}
   }
 </style>
 </head>
@@ -135,7 +161,8 @@
 <script>
 /* ===== 서비스 내용 · 가격 — 여기만 고치면 화면이 바뀝니다 =====
    soon: 준비 중 표시 / lead: 탭 아래 한 줄 / note: 카드 아래 작은 안내
-   card: name · one(한 줄) · price · small(가격 아래 작은 글) · items · pick(강조) */
+   card: name · one(한 줄) · price · small(가격 아래 작은 글) · items · pick(강조)
+   curve: 카드 아래 1년 커리큘럼 그래프 (title · sub · levels[이름, 설명]) */
 var PLANS = [
   { id:'brain', tab:'콘텐츠 브레인 구독', soon:'준비 중이에요',
     lead:'10분 강의를 보고 숙제를 하면 <b>오늘 올릴 콘텐츠가 손에 남는</b> 월 구독이에요.',
@@ -155,7 +182,14 @@ var PLANS = [
     cards:[
       { name:'퍼플 유니버스 멤버쉽', price:'220만 원', small:'1년 · 부가세 포함 · 12개월 할부 시 월 약 18만 원', pick:true,
         items:['현재 13명의 사업가들이 트레이닝 받는 중','2027년 매출 성장 5배 이상을 꿈꾸는 사업가들의 모임','1:1 줌코칭 · 분기별 1회','매주 일요일 밤 9시 전체 줌미팅 (오프라인 일정에 따라 변동)','매월 오프라인 모임 2회 · 전문가 강의','AI · 콘텐츠 · 마케팅 · 브랜딩에 관한 모든 실습을 진행'] }
-    ] },
+    ],
+    curve:{ title:'1년간, 이렇게 성장해요', sub:'레벨을 하나씩 밟으며, 후반부에 가파르게 올라가요.',
+      levels:[
+        ['비즈니스 콘텐츠 이해하기','콘텐츠 원리를 배우고, 내 비즈니스와 연결하는 법을 익혀요'],
+        ['콘텐츠 기획 · 제작 훈련','기획 · 제작을 훈련하고, 콘텐츠로 실제 매출을 끌어올려요'],
+        ['콘텐츠 레버리지 · B2B 연결','제작은 퍼플 유니버스 제작팀에 맡기고, 사업 확장에 집중해요'],
+        ['비즈니스 확장','멤버들과 함께 매출을 2배~10배 이상 올릴 전략을 짜요']
+      ] } },
   { id:'agency', tab:'대행 서비스',
     lead:'기획부터 촬영 · 편집 · 운영까지 <b>필요한 만큼 맡기는</b> 서비스예요.',
     note:'광고비는 따로예요. 자세한 범위는 상담에서 함께 정해요.',
@@ -173,6 +207,21 @@ var PLANS = [
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   var tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
   function find(id){ for(var i = 0; i < PLANS.length; i++){ if(PLANS[i].id === id) return PLANS[i]; } return PLANS[0]; }
+  /* 1년 커리큘럼 그래프: 점 위치(pos)는 곡선 위 자리라 그대로 두세요 */
+  function curve(c){
+    var pos = [[7,82.6],[44,67.4],[73,39.1],[95,3.9]], col = ['#A98BFF','#B49BFF','#D9BC9C','#F2CF8C'];
+    var line = 'M70,380 C193.3,356.7 330,343.3 440,310 C550,276.7 645,228.7 730,180 C815,131.3 906.7,47.5 950,18 C971,4 985,3 990,3';
+    return '<div class="curve"><h3>' + esc(c.title) + '</h3><p class="sub">' + esc(c.sub) + '</p>' +
+      '<div class="jc"><div class="jc-plot">' +
+        '<svg viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+          '<linearGradient id="jcGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#E8B85E"/></linearGradient>' +
+          '<linearGradient id="jcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C4DFF" stop-opacity="0.26"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></linearGradient>' +
+        '</defs><path class="area" d="' + line + ' L990,460 L70,460 Z" fill="url(#jcArea)"/>' +
+        '<path class="line" pathLength="1" d="' + line + '" stroke="url(#jcGrad)"/></svg>' +
+        c.levels.map(function(l, i){ return '<div class="jc-pt" style="left:' + pos[i][0] + '%; top:' + pos[i][1] + '%; --c:' + col[i] + '"><b>Lv' + (i + 1) + '</b><i></i></div>'; }).join('') +
+      '</div><div class="jc-ax"><span>시작</span><span>1년</span></div></div>' +
+      '<div class="lv">' + c.levels.map(function(l, i){ return '<div style="--c:' + col[i] + '"><em>Lv' + (i + 1) + '</em><b>' + esc(l[0]) + '</b><p>' + esc(l[1]) + '</p></div>'; }).join('') + '</div></div>';
+  }
   function show(id, keepHash){
     var p = find(id);
     tabs.innerHTML = PLANS.map(function(x){
@@ -191,7 +240,8 @@ var PLANS = [
           '<ul>' + c.items.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '</div>';
       }).join('') + '</div>' +
-      (p.note ? '<p class="note">' + esc(p.note) + '</p>' : '');
+      (p.note ? '<p class="note">' + esc(p.note) + '</p>' : '') +
+      (p.curve ? curve(p.curve) : '');
     if(!keepHash){ try{ history.replaceState(null, '', '#' + p.id); }catch(e){} }
   }
   tabs.addEventListener('click', function(e){ var b = e.target.closest('button[data-id]'); if(b) show(b.dataset.id); });
