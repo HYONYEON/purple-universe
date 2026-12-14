@@ -79,6 +79,7 @@
   .card .one{margin-top:6px; font-size:16px; color:var(--dim);}
   .card .price{margin-top:16px; padding-bottom:16px; border-bottom:1px solid var(--border);}
   .card .price b{display:inline-block; padding:4px 12px; border-radius:999px; border:1px solid rgba(255,244,214,.55); background:linear-gradient(118deg, #C6A06A 0%, #DDBE86 22%, #F4E6BC 46%, #EAD5A2 60%, #C9A46E 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(120,84,30,.35), 0 4px 14px rgba(201,164,110,.18); font-size:15.5px; line-height:1.3; color:#2B1F0D;}
+  .card .price b.free{padding-left:0; padding-right:0; border-color:transparent; background:none; box-shadow:none; color:var(--bright); font-weight:600;}
   .card .price small{display:block; margin-top:8px; font-size:14.5px; color:var(--faint);}
   .card ul{list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:10px;}
   .card li{position:relative; padding-left:24px; font-size:16px; color:var(--dim);}
@@ -212,8 +213,8 @@ var PLANS = [
     swipe:true,
     note:'곧 열려요 · 구성과 가격은 바뀔 수 있어요.',
     cards:[
-      { name:'무료', one:'처음 한번 써 보고 싶은 분', price:'', small:'', btn:'지금은 준비 중이에요', grp:'써 볼 수 있는 것',
-        items:['회원가입 후 브레인 부스트 3회','내 사업에 맞는 벤치마킹 계정 추천','그 계정에서 꼭 봐야 할 콘텐츠','30일 동안 해 볼 액션리스트'] },
+      { name:'무료', one:'처음 한번 써 보고 싶은 분', price:'', free:'회원가입 후 이용 가능', small:'', btn:'지금은 준비 중이에요', grp:'써 볼 수 있는 것',
+        items:['브레인 부스트 3회','내 사업에 맞는 벤치마킹 계정 추천','그 계정에서 꼭 봐야 할 콘텐츠','30일 동안 해 볼 액션리스트'] },
       { name:'스탠다드', one:'혼자 꾸준히 올리고 싶은 분', price:'월 19,900원', small:'', btn:'지금은 준비 중이에요', grp:'무료의 모든 기능 +',
         items:['매월 브레인 부스트 10회','VOD 강의 20강','100% 완강 시 프라이빗 피드백 (텍스트)','레퍼런스 창고 게시판'] },
       { name:'Pro', one:'피드백 받으며 빨리 늘고 싶은 분', price:'월 99,000원', small:'', badge:'추천', btn:'지금은 준비 중이에요', grp:'스탠다드의 모든 기능 +',
@@ -295,7 +296,7 @@ var PLANS = [
           (c.who ? '<div class="who">' + esc(c.who) + '</div>' : '') +
           '<h3>' + esc(c.name) + '</h3>' +
           (c.one ? '<p class="one">' + esc(c.one) + '</p>' : '') +
-          '<div class="price">' + (c.price ? '<b>' + esc(c.price) + '</b>' : '<b style="visibility:hidden">&nbsp;</b>') + (c.small ? '<small>' + esc(c.small) + '</small>' : (c.btn ? '<small>&nbsp;</small>' : '')) + '</div>' +
+          '<div class="price">' + (c.price ? '<b>' + esc(c.price) + '</b>' : (c.free ? '<b class="free">' + esc(c.free) + '</b>' : '<b style="visibility:hidden">&nbsp;</b>')) + (c.small ? '<small>' + esc(c.small) + '</small>' : (c.btn ? '<small>&nbsp;</small>' : '')) + '</div>' +
           (c.btn ? (c.href ? '<a class="cbtn' + (c.badge ? ' main' : '') + '" href="' + esc(c.href) + '">' : '<span class="cbtn' + (c.badge ? ' main' : '') + '">') + esc(c.btn) + (c.href ? '</a>' : '</span>') : '') +
           (c.grp ? '<div class="grp">' + esc(c.grp) + '</div>' : '') +
           '<ul>' + c.items.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
