@@ -72,8 +72,8 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.45), 0 16px 36px rgba(0,0,0,.45);
     transition:transform .28s ease, box-shadow .28s ease, opacity .28s ease, border-color .28s ease;}
   @media(hover:hover){
-    .cards:has(.card:hover) .card:not(:hover){opacity:.5;}
-    .card:hover{transform:translateY(-10px) scale(1.04); z-index:2; border-color:var(--purple);
+    .cards:has(.card:hover) .card:not(:hover){opacity:.4;}
+    .card:not(:only-child):hover{transform:translateY(-10px) scale(1.04); z-index:2; border-color:var(--purple);
       background:linear-gradient(158deg, rgba(124,77,255,.46) 0%, rgba(76,46,160,.42) 34%, rgba(26,17,54,.95) 74%, #120C22 100%);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.45), 0 34px 64px rgba(0,0,0,.6), 0 14px 44px rgba(124,77,255,.38);}
   }
