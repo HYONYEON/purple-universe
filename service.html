@@ -79,7 +79,17 @@
   }
   @property --ang{syntax:'<angle>'; inherits:false; initial-value:0deg;}
   @keyframes spinb{to{--ang:360deg;}}
-  @media(prefers-reduced-motion:reduce){ .card{transition:none;} .card:hover{transform:none;} .card:hover::after{animation:none;} }
+  /* 휴대폰(마우스 없음): 지금 보고 있는 카드(.live — 아래 스크립트가 붙임)에 같은 금빛 테두리 */
+  @media(hover:none){
+    .card.live{border-color:transparent;
+      background:linear-gradient(158deg, rgba(124,77,255,.46) 0%, rgba(76,46,160,.42) 34%, rgba(26,17,54,.95) 74%, #120C22 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.45), 0 18px 40px rgba(0,0,0,.55), 0 10px 32px rgba(232,184,94,.22);}
+    .card.live::after{content:""; position:absolute; inset:-4px; border-radius:25px; padding:4px; pointer-events:none;
+      background:conic-gradient(from var(--ang), #E8B85E 0deg, #FFF1C9 40deg, #E8B85E 90deg, rgba(232,184,94,.15) 170deg, rgba(124,77,255,.55) 230deg, rgba(232,184,94,.15) 290deg, #E8B85E 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+      animation:spinb 3.5s linear infinite;}
+  }
+  @media(prefers-reduced-motion:reduce){ .card{transition:none;} .card:hover{transform:none;} .card:hover::after, .card.live::after{animation:none;} }
   .card .who{font-size:14.5px; font-weight:600; color:var(--bright);}
   .card h3{margin-top:4px; font-size:23px; line-height:1.3;}
   .card .one{margin-top:6px; font-size:16px; color:var(--dim);}
@@ -327,8 +337,29 @@ var PLANS = [
       if(sw.scrollLeft + sw.clientWidth >= sw.scrollWidth - 4) best = cs.length - 1;
       for(i = 0; i < ds.length; i++) ds[i].className = i === best ? 'on' : '';
     }, { passive:true }); }
+    if(sw) sw.addEventListener('scroll', live, { passive:true });
+    live();
     if(!keepHash){ try{ history.replaceState(null, '', '#' + p.id); }catch(e){} }
   }
+  /* 휴대폰: 지금 보고 있는 카드 하나에 .live(금빛 테두리) — 옆으로 넘기는 칸은 맨 앞 카드, 아니면 화면 가운데에 가장 가까운 카드 */
+  var touch = window.matchMedia && matchMedia('(hover: none)').matches, liveT = 0;
+  function live(){
+    if(!touch) return;
+    cancelAnimationFrame(liveT);
+    liveT = requestAnimationFrame(function(){
+      var cs = panel.querySelectorAll('.cards .card'), sw = panel.querySelector('.cards.swipe'), best = -1, min = 1e9, i, r, d, mid = innerHeight / 2;
+      for(i = 0; i < cs.length; i++){
+        r = cs[i].getBoundingClientRect();
+        if(r.bottom < 0 || r.top > innerHeight) continue;
+        d = sw ? Math.abs(r.left - sw.getBoundingClientRect().left - 20) : Math.abs((r.top + r.bottom) / 2 - mid);
+        if(d < min){ min = d; best = i; }
+      }
+      if(sw && best >= 0 && sw.scrollLeft + sw.clientWidth >= sw.scrollWidth - 4) best = cs.length - 1;
+      for(i = 0; i < cs.length; i++) cs[i].classList.toggle('live', i === best);
+    });
+  }
+  window.addEventListener('scroll', live, { passive:true });
+  window.addEventListener('resize', live);
   tabs.addEventListener('click', function(e){ var b = e.target.closest('button[data-id]'); if(b) show(b.dataset.id); });
   window.addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
   show(location.hash.slice(1) || PLANS[0].id, true);   // 주소 끝에 #member · #agency 를 붙이면 그 탭이 먼저 열려요
