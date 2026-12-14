@@ -95,7 +95,7 @@
   .card .one{margin-top:6px; font-size:16px; color:var(--dim);}
   .card .price{margin-top:16px; padding-bottom:16px; border-bottom:1px solid var(--border);}
   .card .price b{display:inline-block; padding:4px 12px; border-radius:999px; border:1px solid rgba(232,184,94,.8); background:none; font-size:15.5px; line-height:1.3; color:var(--gold-soft);}
-  .card .price b.free{padding-left:0; padding-right:0; border-color:transparent; background:none; box-shadow:none; color:var(--bright); font-weight:600;}
+  .card .price b.free{font-weight:600;} /* 무료 칸도 다른 가격표와 같은 금색 테두리 */
   .card .price small{display:block; margin-top:8px; font-size:14.5px; color:var(--faint);}
   .card ul{list-style:none; margin-top:16px; display:flex; flex-direction:column; gap:10px;}
   .card li{position:relative; padding-left:24px; font-size:16px; color:var(--dim);}
@@ -109,10 +109,8 @@
   .card.full .price small{min-height:0; margin-top:0; font-size:8px; line-height:1;}
   .cbtn{display:block; margin-top:16px; padding:9px 0; border-radius:999px; text-align:center; font-size:14px; font-weight:700; border:1px solid rgba(169,139,255,.5); color:#E4DAFF;}
   .cbtn.main{border-color:transparent; color:#fff; background:linear-gradient(135deg,var(--purple),#9B6BFF); box-shadow:0 10px 26px rgba(124,77,255,.4);}
-  span.cbtn{cursor:default; display:flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; letter-spacing:-.02em; border-color:rgba(232,184,94,.7); color:var(--gold-soft); background:linear-gradient(118deg, rgba(232,184,94,.20), rgba(232,184,94,.07)); box-shadow:none;}
-  span.cbtn::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(232,184,94,.22);}
-  span.cbtn.main{border-color:var(--purple); color:#C9B6FF; background:rgba(124,77,255,.08); box-shadow:none;} /* 추천 칸 준비 중: 보라 테두리만 */
-  span.cbtn.main::before{background:var(--bright); box-shadow:0 0 0 4px rgba(169,139,255,.22);}
+  span.cbtn, span.cbtn.main{cursor:default; display:flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; letter-spacing:-.02em; border-color:var(--purple); color:#C9B6FF; background:rgba(124,77,255,.08); box-shadow:none;} /* 준비 중 버튼: 네 칸 모두 보라 테두리 */
+  span.cbtn::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--bright); box-shadow:0 0 0 4px rgba(169,139,255,.22);}
   .grp{margin-top:20px; padding-top:18px; border-top:1px solid var(--border); font-size:15px; font-weight:700; color:var(--bright);}
   .card.full ul{margin-top:12px;}
   .dots{display:none; justify-content:center; gap:8px; margin-top:2px;}
