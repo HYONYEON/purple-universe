@@ -41,7 +41,7 @@
 
   .hero{padding:56px 0 28px; text-align:center; background:radial-gradient(ellipse 46% 62% at 50% 46%, rgba(124,77,255,.20), transparent 72%);}
   .hero h1{font-size:clamp(30px,5.4vw,48px); line-height:1.25; font-weight:700;}
-  .hero h1 em{font-style:normal; color:var(--bright); font-size:.64em;}
+  .hero h1 em{font-style:normal; color:var(--bright); font-size:.64em; display:block; line-height:1.3; margin-top:2px;}
   .hero p{margin-top:12px; font-size:17.5px; color:var(--dim);}
 
   /* 포트폴리오 띠 (consult 를 끼움) */
@@ -95,9 +95,7 @@
   .dots{display:none; justify-content:center; gap:8px; margin-top:2px;}
   .dots i{width:8px; height:8px; border-radius:8px; background:rgba(255,255,255,.22); transition:width .2s ease, background .2s ease;}
   .dots i.on{width:22px; background:var(--bright);}
-  .more{display:block; margin:28px auto 0; padding:12px 26px; border-radius:999px; border:1px solid var(--border-strong); background:var(--surface); font-size:16.5px; font-weight:600; color:var(--dim);}
-  .more::after{content:''; display:inline-block; margin-left:10px; width:9px; height:9px; border-right:2px solid var(--bright); border-bottom:2px solid var(--bright); transform:translateY(-3px) rotate(45deg); transition:transform .2s ease;}
-  .more[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg);}
+  .cmp-h{margin-top:56px; text-align:center; font-size:clamp(21px,3.6vw,26px); line-height:1.35;}
   .cmp{margin-top:20px; overflow-x:auto; border-radius:18px; border:1px solid var(--border); background:var(--surface);}
   .cmp table{width:100%; min-width:620px; border-collapse:collapse;}
   .cmp th, .cmp td{padding:13px 12px; text-align:center; font-size:15.5px; border-bottom:1px solid var(--border);}
@@ -150,7 +148,10 @@
     .cards.swipe::-webkit-scrollbar{display:none;}
     .cards.swipe .card{flex:0 0 82%; scroll-snap-align:start;}
     .dots{display:flex;}
-    .more{margin-top:22px;}
+    .cmp-h{margin-top:40px;}
+    .cmp table{min-width:500px;}
+    .cmp th, .cmp td{padding:12px 6px;}
+    .cmp td:first-child, .cmp th:first-child{position:sticky; left:0; z-index:1; width:138px; min-width:138px; padding-left:14px; background:var(--surface); box-shadow:1px 0 0 var(--border);}
     .curve{margin-top:48px;} .curve .sub{font-size:16.5px;}
     .jc{height:230px; padding:42px 26px 26px;} .jc-ax{left:26px; right:26px;}
     .jc-pt b{font-size:16.5px;}
@@ -167,7 +168,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1>퍼플 유니버스<br><em>&lt;유료서비스 안내&gt;</em></h1>
+    <h1>퍼플 유니버스 <em>&lt;유료서비스 안내&gt;</em></h1>
     <p>혼자 해 보기 · 다 함께 배우기 · 맡기기,<br class="m"> 세 가지 길이 있어요.</p>
   </div>
 </header>
@@ -198,7 +199,7 @@
    soon: 준비 중 표시 / lead: 탭 아래 한 줄 / note: 카드 아래 작은 안내
    card: name · one(한 줄) · price · small(가격 아래 작은 글) · items · pick(강조)
          badge(작은 딱지) · btn(버튼 글자) · href(버튼 주소, 없으면 눌리지 않는 버튼) · grp(기능 묶음 제목)
-   swipe: 휴대폰에서 카드를 옆으로 넘겨 보기 / compare: '자세히 비교하기' 표 (true = 됨, false = 안 됨, 글자 = 그대로 표시)
+   swipe: 휴대폰에서 카드를 옆으로 넘겨 보기 / compare: 카드 아래 늘 펼쳐진 비교표 (true = 됨, false = 안 됨, 글자 = 그대로 표시)
    curve: 카드 아래 1년 커리큘럼 그래프 (title · sub · levels[이름, 설명]) */
 var PLANS = [
   { id:'brain', tab:'콘텐츠 브레인 구독', soon:'준비 중이에요',
@@ -296,8 +297,8 @@ var PLANS = [
         '</div>';
       }).join('') + '</div>' +
       (p.swipe ? '<div class="dots" aria-hidden="true">' + p.cards.map(function(c, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
-      (p.compare ? '<button type="button" class="more" aria-expanded="false">자세히 비교하기</button>' +
-        '<div class="cmp" hidden><table><thead><tr><th></th>' + p.cards.map(function(c){ return '<th>' + esc(c.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (p.compare ? '<h3 class="cmp-h">한눈에 비교하기</h3>' +
+        '<div class="cmp"><table><thead><tr><th></th>' + p.cards.map(function(c){ return '<th>' + esc(c.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         p.compare.map(function(r){ return '<tr>' + r.map(function(v, i){ return '<td>' + (v === true ? '<span class="ok" title="포함"></span>' : v === false ? '<span class="no">–</span>' : esc(v)) + '</td>'; }).join('') + '</tr>'; }).join('') +
         '</tbody></table></div>' : '') +
       (p.note ? '<p class="note">' + esc(p.note) + '</p>' : '') +
@@ -311,11 +312,6 @@ var PLANS = [
     }, { passive:true }); }
     if(!keepHash){ try{ history.replaceState(null, '', '#' + p.id); }catch(e){} }
   }
-  panel.addEventListener('click', function(e){
-    var m = e.target.closest('.more'); if(!m) return;
-    var t = panel.querySelector('.cmp'), open = m.getAttribute('aria-expanded') === 'true';
-    m.setAttribute('aria-expanded', String(!open)); m.textContent = open ? '자세히 비교하기' : '비교표 접기'; t.hidden = open;
-  });
   tabs.addEventListener('click', function(e){ var b = e.target.closest('button[data-id]'); if(b) show(b.dataset.id); });
   window.addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
   show(location.hash.slice(1) || PLANS[0].id, true);   // 주소 끝에 #member · #agency 를 붙이면 그 탭이 먼저 열려요
