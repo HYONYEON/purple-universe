@@ -4,6 +4,326 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-14",
+    "title": "",
+    "desc": "광고 카피 대신 남의 입이 말했더니 신규 회원 +121%",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340097465_wo9mt_1214_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340097469_4nzji_1214_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340097473_era9t_1214_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340097477_a0ynz_1214_B_04_news3.png"
+      }
+    ],
+    "no": 61,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340097609_4yb54_og-61.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-12-12",
+    "title": "",
+    "desc": "이번 주 팔린 쪽은 광고 대신 찍을 이유를 샀습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340097198_hr1q6_1212_W_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340097202_5no81_1212_W_02_cases.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340097205_v0z78_1212_W_03_why.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340097209_m3kos_1212_W_04_check.png"
+      }
+    ],
+    "no": 60,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340097333_syz95_og-60.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-12-11",
+    "title": "",
+    "desc": "손님은 브랜드를 올리지 않습니다, 자기를 올립니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340096990_2rq4a_1211_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096994_6pies_1211_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096998_twdj6_1211_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340097002_a0zig_1211_B_04_news3.png"
+      }
+    ],
+    "no": 59,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340097101_qleb3_og-59.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-12-09",
+    "title": "",
+    "desc": "직원이 올린 영상이 1,598만 번 재생됐습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340096715_b0185_1209_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096719_os3xg_1209_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096723_3pauv_1209_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096727_jaxpi_1209_B_04_news3.png"
+      }
+    ],
+    "no": 58,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340096857_i3vbj_og-58.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-12-07",
+    "title": "",
+    "desc": "몬치치가 뜨기 전에 먼저 제안한 편집숍, 열흘 1만 8,000명",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340096464_oc5l6_1207_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096468_2b1yv_1207_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096472_hv5qo_1207_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096476_odsr5_1207_B_04_news3.png"
+      }
+    ],
+    "no": 57,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340096607_zjwwm_og-57.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-12-05",
+    "title": "",
+    "desc": "이번 주 팔린 브랜드는 계정이 아니라 사람이 대답했습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340096226_is0pk_1205_W_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096230_r2k56_1205_W_02_cases.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096234_v8qvb_1205_W_03_why.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096238_zk5t2_1205_W_04_check.png"
+      }
+    ],
+    "no": 56,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340096351_7qobg_og-56.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-12-04",
+    "title": "",
+    "desc": "댓글을 전부 읽었더니 신메뉴가 6주 만에 1위가 됐습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340095993_i48gd_1204_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095997_s1b8k_1204_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096001_lnxq7_1204_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340096005_7wd32_1204_B_04_news3.png"
+      }
+    ],
+    "no": 55,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340096103_snejn_og-55.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-12-02",
+    "title": "",
+    "desc": "팔 자리는 내 채널 밖에 이미 있었습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340095725_py2q2_1202_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095729_0pisu_1202_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095733_g1c3j_1202_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095738_pz770_1202_B_04_news3.png"
+      }
+    ],
+    "no": 54,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340095872_uaamv_og-54.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-11-30",
+    "title": "",
+    "desc": "고춧가루 대신 '고추언니'를 보여주자 연매출 3배",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340095468_tansd_1130_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095472_bbiox_1130_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095476_le5vn_1130_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095480_9h5ql_1130_B_04_news3.png"
+      }
+    ],
+    "no": 53,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340095609_xluu8_og-53.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
+    "date": "2026-11-28",
+    "title": "",
+    "desc": "이번 주 팔린 브랜드는 모두에게 열기 전에 누구부터를 정했습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797340095181_nw51f_1128_W_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095187_rndbx_1128_W_02_cases.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095193_c7odr_1128_W_03_why.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797340095197_3en9q_1128_W_04_check.png"
+      }
+    ],
+    "no": 52,
+    "imgtop": 0.106,
+    "ogimg": "images/1797340095332_eydfc_og-52.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-11-27",
     "title": "",
     "desc": "팔로워 안 따진 링크 500개가 신규 가입 13배",
