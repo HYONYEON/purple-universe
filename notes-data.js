@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-16",
+    "title": "",
+    "desc": "4달러 양동이 옆에서 13달러 양동이가 완판됐습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797375303490_4whsr_1216_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797375303498_mrr14_1216_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797375303503_221kf_1216_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797375303507_mwmgs_1216_B_04_news3.png"
+      }
+    ],
+    "no": 62,
+    "imgtop": 0.106,
+    "ogimg": "images/1797375303618_c0ann_og-62.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-14",
     "title": "",
     "desc": "광고 카피 대신 남의 입이 말했더니 신규 회원 +121%",
