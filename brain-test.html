@@ -359,6 +359,74 @@
   .soonpop .d{margin-top:12px; font-size:19px; font-weight:600; color:var(--gold); word-break:keep-all;}
   .embed body.soon{overflow:visible;} .embed .soonpop{position:absolute; inset:0 0 auto 0; padding-top:80px;}
   @media(max-width:600px){ .soonpop .box{padding:34px 20px 36px;} .soonpop .t{font-size:23px;} .soonpop .d{font-size:17px;} }
+
+  /* (3C) 세계관 구축 — 캐릭터 고르기 (시험용, 2026-12-17). 다른 칸과 안 겹치게 이름 앞에 wv- */
+  .wv{margin:0 0 34px; max-width:1180px;}
+  .wv-steps{display:flex; gap:8px; margin-bottom:26px;}
+  .wv-steps div{flex:1; font-size:15px; font-weight:600; color:var(--text-faint); padding-top:12px; border-top:4px solid rgba(184,155,255,.16);}
+  .wv-steps .now{color:var(--text); border-color:var(--purple);}
+  .wv-steps small{display:block; font-size:14px; font-weight:400; color:var(--text-faint);}
+  .wv h2{font-size:30px; font-weight:700; margin:0 0 8px;}
+  .wv-sub{font-size:18px; color:var(--purple-pale); margin:0 0 22px;}
+  .wv-ei{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 40px;}
+  .wv-ei button{font:inherit; font-size:19px; font-weight:500; color:var(--purple-pale); background:var(--bg); border:2px solid rgba(184,155,255,.2); border-radius:16px; padding:18px 12px; cursor:pointer;}
+  .wv-ei button.sel{color:#fff; background:#1D1338; border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,184,94,.18);}
+  .wv-ei button.sel::before{content:"✓ "; color:var(--gold);}
+  .wv-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding-top:10px;}
+  .wv-card{position:relative; border:1px solid rgba(169,139,255,.20); border-radius:22px; padding:16px 14px; text-align:center; cursor:pointer;
+    background:linear-gradient(158deg, rgba(124,77,255,.22) 0%, rgba(58,36,120,.30) 34%, rgba(22,15,44,.92) 72%, #100B1E 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.45), 0 16px 36px rgba(0,0,0,.45);
+    transition:transform .28s ease, box-shadow .28s ease, opacity .28s ease, border-color .28s ease;}
+  .wv-card img{width:100%; max-width:190px; aspect-ratio:1/1; display:block; margin:0 auto 10px; border-radius:14px; mix-blend-mode:lighten;}
+  .wv-card strong{display:block; font-size:20px; font-weight:700; margin-bottom:4px;}
+  .wv-card > span{font-size:16px; color:var(--purple-pale);}
+  .wv-tick{position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%; background:var(--gold); color:#08050F; font-style:normal; font-weight:700; line-height:30px; display:none;}
+  .wv-card.on .wv-tick{display:block;}
+  .wv-card.on, .wv-card.hot{transform:translateY(-10px) scale(1.04); z-index:2; border-color:transparent;
+    background:linear-gradient(158deg, rgba(124,77,255,.46) 0%, rgba(76,46,160,.42) 34%, rgba(26,17,54,.95) 74%, #120C22 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.45), 0 34px 64px rgba(0,0,0,.6), 0 14px 44px rgba(232,184,94,.22);}
+  .wv-card.on::after{content:""; position:absolute; inset:-4px; border-radius:25px; padding:4px; pointer-events:none;
+    background:conic-gradient(from var(--wvang), #E8B85E 0deg, #FFF1C9 40deg, #E8B85E 90deg, rgba(232,184,94,.15) 170deg, rgba(124,77,255,.55) 230deg, rgba(232,184,94,.15) 290deg, #E8B85E 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
+  .wv-card.on > span, .wv-card.on .wv-row b, .wv-card.on .wv-row.auto em{color:var(--gold-soft);}
+  .wv-card.on .wv-opts{border-top-color:rgba(232,184,94,.35);}
+  .wv-card.on .wv-row button.sel{border-color:var(--gold);} .wv-card.on .wv-row button.sel::before{color:var(--gold);}
+  .wv-grid.picked .wv-card:not(.on){opacity:.4;}
+  @media(hover:hover){
+    .wv-grid:has(.wv-card:hover) .wv-card:not(:hover):not(.on){opacity:.3;}
+    .wv-card:hover{transform:translateY(-10px) scale(1.04); z-index:3; border-color:transparent; opacity:1 !important;
+      background:linear-gradient(158deg, rgba(124,77,255,.46) 0%, rgba(76,46,160,.42) 34%, rgba(26,17,54,.95) 74%, #120C22 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.45), 0 34px 64px rgba(0,0,0,.6), 0 14px 44px rgba(232,184,94,.22);}
+    .wv-card:hover::after{content:""; position:absolute; inset:-4px; border-radius:25px; padding:4px; pointer-events:none;
+      background:conic-gradient(from var(--wvang), #E8B85E 0deg, #FFF1C9 40deg, #E8B85E 90deg, rgba(232,184,94,.15) 170deg, rgba(124,77,255,.55) 230deg, rgba(232,184,94,.15) 290deg, #E8B85E 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
+    .wv-card:hover > span, .wv-card:hover .wv-row b{color:var(--gold-soft);}
+  }
+  @property --wvang{syntax:'<angle>'; inherits:false; initial-value:0deg;}
+  @keyframes wvspin{to{--wvang:360deg;}}
+  @media(prefers-reduced-motion:reduce){ .wv-card{transition:none;} .wv-card:hover, .wv-card.on{transform:none;} .wv-card:hover::after, .wv-card.on::after{animation:none;} }
+  .wv-opts{margin-top:12px; padding-top:12px; border-top:1px solid rgba(184,155,255,.16); display:grid; gap:8px;}
+  .wv-row{display:grid; grid-template-columns:52px 1fr 1fr; gap:6px; align-items:center;}
+  .wv-row b{font-weight:400; font-size:14.5px; color:var(--text-dim); text-align:left;}
+  .wv-row button{font:inherit; font-weight:400; font-size:14.5px; color:var(--purple-pale); background:transparent; border:1px solid rgba(184,155,255,.2); border-radius:10px; padding:7px 2px; cursor:pointer; white-space:nowrap;}
+  .wv-row button.sel{color:#fff; font-weight:600; background:#2A1F4D; border-color:var(--purple);}
+  .wv-row button.sel::before{content:"✓ ";}
+  .wv-row.auto em{grid-column:2/4; font-style:normal; font-size:14.5px; color:var(--text-dim); padding:8px 2px;}
+  .wv-pick{margin-top:24px; background:var(--bg-alt2); border:1px solid var(--border-strong); border-radius:20px; padding:22px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;}
+  .wv-pick p{flex:1; min-width:240px; font-size:18px; color:var(--purple-pale);}
+  .wv-chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .wv-chips u{text-decoration:none; font-size:16px; color:var(--text); background:rgba(232,184,94,.10); border:1px solid var(--gold); border-radius:999px; padding:5px 14px;}
+  .wv-need{display:block; margin-top:10px; font-size:16px; color:var(--text-dim);}
+  .wv-go{background:var(--purple); color:#fff; border:0; border-radius:14px; font:inherit; font-size:19px; font-weight:700; padding:16px 28px; cursor:pointer;}
+  .wv-go:disabled{background:#2A2140; color:#8E86A8; cursor:default;}
+  @media(max-width:900px){ .wv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} }
+  @media(max-width:760px){
+    .wv h2{font-size:24px;} .wv-sub{font-size:17px;} .wv-ei{grid-template-columns:1fr; margin-bottom:30px;} .wv-ei button{font-size:17px;}
+    .wv-card{padding:12px 10px;} .wv-card strong{font-size:18px;} .wv-card > span{font-size:15px;}
+    .wv-card.on, .wv-card.hot{transform:none;}
+    .wv-row{grid-template-columns:1fr 1fr;} .wv-row b{grid-column:1/3;} .wv-row.auto em{grid-column:1/3;}
+    .wv-go{width:100%;} .wv-steps div{font-size:14px;}
+  }
 </style>
 <script>
 /* 커뮤니티 안에 끼워 보일 때 */
@@ -404,6 +472,17 @@ if(EMBED){
       <span class="chip pc">💻 <b>PC에서 보시는 걸 권장드립니다</b></span>
       <span class="chip" id="visitChip" style="display:none;"></span>
     </div>
+  </section>
+
+  <!-- (3C) 세계관 구축 — 캐릭터 고르기 (시험용). 그림: images/brain-char-c1~c8.png(처음 성별) · c1_b~c8_b.png(반대 성별), 스크립트는 맨 아래 -->
+  <section class="wv" id="wv">
+    <div class="wv-steps"><div class="now">Contents</div><div>Community <small>준비 중</small></div><div>Commerce <small>준비 중</small></div></div>
+    <h2>카메라 앞에서 어느 쪽이 편하세요?</h2>
+    <div class="wv-ei" id="wvEi"><button type="button" data-e="E">사람들 앞에서 말하는 게 편해요</button><button type="button" data-e="I">조용히 보여 주는 게 편해요</button></div>
+    <h2>어떤 모습으로 기억되고 싶나요?</h2>
+    <p class="wv-sub">내 채널의 캐릭터예요. 하나만 골라 주세요.</p>
+    <div class="wv-grid" id="wvGrid"></div>
+    <div class="wv-pick"><p>내가 고른 모습<span class="wv-chips" id="wvChips"></span><span class="wv-need" id="wvNeed"></span></p><button class="wv-go" id="wvGo" type="button">이 모습으로 할게요</button></div>
   </section>
 
   <div class="news" id="news"></div>
@@ -1161,6 +1240,56 @@ async function share(id, title){
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setOpen(false); });
   window.addEventListener('resize', function(){ if(window.innerWidth > 980) setOpen(false); });
+})();
+</script>
+<script>
+/* (3C) 세계관 구축 — 캐릭터 고르기 (시험용). 고른 값은 이 브라우저에만 저장(pu_brain_world_v1) */
+(function(){
+  var C=[["친근한 옆집 사장님","수다 떨듯 편하게","여"],["꼼꼼한 전문가","믿고 물어볼 수 있게","남"],["조용한 장인","말보다 손으로","남"],["유쾌한 예능형","일단 웃기게","남"],["솔직한 장사 일기","실패도 숨기지 않고","여"],["감성 큐레이터","분위기로 기억되게","여"],["동네 터줏대감","우리 동네 사람으로","남"],["손님이 주인공","나보다 손님을 앞에","여"]];
+  var KEY="pu_brain_world_v1", S=C.map(function(){return{g:null,f:null,v:null};}), cur=-1, EI="", saved=false;
+  var grid=document.getElementById("wvGrid"), ei=document.getElementById("wvEi"), go=document.getElementById("wvGo");
+  if(!grid||!ei||!go) return;
+  try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&o.c>=0&&o.c<C.length){ cur=o.c; EI=o.ei||""; S[cur]={g:o.g,f:o.f,v:o.v}; saved=true; } }catch(e){}
+  function img(i){ return "images/brain-char-c"+(i+1)+(S[i].g===null||S[i].g===C[i][2]?"":"_b")+".png"; }
+  function row(i,label,key,a,b){
+    var s=S[i][key];
+    function bt(val,txt){ return '<button type="button" data-k="'+key+'" data-v="'+val+'" class="'+(s!==null&&String(s)===String(val)?"sel":"")+'">'+txt+'</button>'; }
+    return '<div class="wv-row"><b>'+label+'</b>'+bt(a[0],a[1])+bt(b[0],b[1])+'</div>';
+  }
+  function draw(){
+    grid.className="wv-grid"+(cur>=0?" picked":"");
+    grid.innerHTML=C.map(function(c,i){
+      return '<div class="wv-card'+(i===cur?" on":"")+'" data-c="'+i+'"><i class="wv-tick">✓</i><img src="'+img(i)+'" alt="" width="200" height="200" loading="lazy"><strong>'+c[0]+'</strong><span>'+c[1]+'</span><div class="wv-opts">'+
+        row(i,"성별","g",["여","여자"],["남","남자"])+row(i,"얼굴","f",[1,"나와요"],[0,"안 나와요"])+
+        (EI==="E"?'<div class="wv-row auto"><b>목소리</b><em>내 목소리로 말해요</em></div>':row(i,"목소리","v",[1,"내 목소리"],[0,"AI 목소리"]))+'</div></div>';
+    }).join("");
+    [].forEach.call(ei.children,function(b){ b.className=b.getAttribute("data-e")===EI?"sel":""; });
+    var need=[];
+    if(!EI) need.push("편한 쪽");
+    if(cur<0) need.push("캐릭터");
+    else{ if(S[cur].g===null) need.push("성별"); if(S[cur].f===null) need.push("얼굴"); if(EI!=="E"&&S[cur].v===null) need.push("목소리"); }
+    go.disabled=need.length>0;
+    go.textContent=saved&&!need.length?"저장했어요 ✓":"이 모습으로 할게요";
+    document.getElementById("wvNeed").textContent=need.length?"아직 안 고른 것: "+need.join(", "):(saved?"이 브라우저에 저장했어요. 다음 단계(Community)는 준비 중이에요.":"");
+    var t=[];
+    if(cur>=0){ var s=S[cur]; t.push(C[cur][0]); if(EI) t.push(EI==="E"?"말하는 게 편해요":"조용히 보여 줘요"); if(s.g!==null) t.push(s.g==="여"?"여자":"남자"); if(s.f!==null) t.push(s.f?"얼굴 나와요":"얼굴 안 나와요"); if(EI==="E") t.push("내 목소리"); else if(s.v!==null) t.push(s.v?"내 목소리":"AI 목소리"); }
+    else t.push("아직 고르지 않았어요");
+    document.getElementById("wvChips").innerHTML=t.map(function(x){ return "<u>"+x+"</u>"; }).join("");
+  }
+  grid.addEventListener("click",function(e){
+    var b=e.target.closest("button"), c=e.target.closest(".wv-card"); if(!c) return;
+    cur=+c.getAttribute("data-c"); saved=false;
+    if(b){ var k=b.getAttribute("data-k"), v=b.getAttribute("data-v"); S[cur][k]=k==="g"?v:+v; }
+    draw();
+  });
+  ei.addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ EI=b.getAttribute("data-e"); saved=false; draw(); } });
+  go.addEventListener("click",function(){
+    if(go.disabled||cur<0) return;
+    var s=S[cur];
+    try{ localStorage.setItem(KEY,JSON.stringify({c:cur,name:C[cur][0],ei:EI,g:s.g,f:s.f,v:EI==="E"?1:s.v})); saved=true; }catch(e){}
+    draw();
+  });
+  draw();
 })();
 </script>
 </body>
