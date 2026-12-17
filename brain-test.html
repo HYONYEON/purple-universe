@@ -619,9 +619,9 @@ if(EMBED){
       <div class="wv-foot"><small id="wvCNeed"></small><button class="wv-go" id="wvCGo" type="button">다음 · Commerce →</button></div>
     </div>
 
-    <!-- 단계 4 · Commerce ④ 1년 내내 할 말 한 줄 — 큰 질문 하나 + 답변 칸 하나, '어디로 오면 좋겠나'만 버튼. 답은 이 브라우저에만 저장(pu_brain_message_v1) -->
+    <!-- 단계 4 · Commerce ④ 매출 목표와 키울 방향(2026-12-17 대표님: 돈 · 확장 · 매출 · 판매 · 마케팅). '1년 내내 할 말 한 줄'은 네 단계 답을 다 읽고 뽑는 결과로 둔다 — 큰 질문 하나 + 답변 칸 하나, '어디로 오면 좋겠나'만 버튼. 답은 이 브라우저에만 저장(pu_brain_message_v1) -->
     <div id="wvS4">
-      <div class="wv-q"><h3>1년 내내 할 말 한 줄</h3></div>
+      <div class="wv-q"><h3>매출 목표와 키울 방향</h3></div>
       <div class="wv-f wv-one"><label for="wvM">매출과 목표, 앞으로 키우고 싶은 것을 편하게 적어 주세요. <em>필수</em></label><small>이런 걸 적어 주시면 좋아요.</small>
         <ul class="wv-guide"><li>지금 매출과 손님 수 (대략이어도 돼요)</li><li>목표 숫자 (월 매출, 테이블 회전, 하루 예약 수)</li><li>손님 한 분이 보통 쓰는 금액</li><li>지금 하고 있는 홍보 (인스타그램, 플레이스, 광고)</li><li>앞으로 넓히고 싶은 것 (2호점, 온라인 판매, 새 메뉴)</li></ul>
         <textarea id="wvM" rows="7" maxlength="1500" placeholder="예: 지금 월 매출은 1,500만 원쯤이고 하루 40분 정도 오세요. 목표는 월 3천만 원, 하루 예약 20명이에요. 홍보는 인스타그램만 하고 있고, 내년엔 온라인 주문도 열고 싶어요."></textarea></div>
@@ -720,7 +720,7 @@ if(EMBED){
       <div class="dr-slot"><em>딱 하나의 강점</em><p id="wvStr">Contents에서 정해요</p></div>
       <div class="dr-slot now"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
       <div class="dr-slot"><em>뾰족하게 모을 고객</em><p id="wvCus">Community에서 정해요</p></div>
-      <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">Commerce에서 정해요</p></div>
+      <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">네 단계를 다 적으면 정해져요</p></div>
     </div>
     <div class="dr-box gold">
       <h3>세계관을 다 세우면</h3>
@@ -1512,8 +1512,8 @@ async function share(id, title){
     el("wvMNeed").textContent=x||(P.m.just?"이 브라우저에 저장했어요. 네 칸을 한 줄씩 정리해 주는 기능은 준비 중이에요.":tip(P.m,"좋아요. 버튼을 눌러 저장해 주세요."));
     el("wvStr").textContent=P.s.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Contents에서 정해요";
     el("wvCus").textContent=P.c.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
-    el("wvMsg").textContent=P.m.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Commerce에서 정해요";
     var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
+    el("wvMsg").textContent=dn===4?"다 적었어요. 한 줄 정리는 준비 중이에요.":"네 단계를 다 적으면 정해져요";
     el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.name,B.biz,B.area].join(" · "):"";
   }
   function top(){ el("p-world").scrollIntoView({behavior:"smooth",block:"start"}); }
