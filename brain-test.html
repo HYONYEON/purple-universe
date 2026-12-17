@@ -422,6 +422,9 @@
   .wv-cap img{height:64px; width:auto; border-radius:10px; border:1px solid var(--border-strong);}
   .wv-cap span{font-size:14.5px; color:var(--text-dim);}
   .wv-shop{font-size:15.5px; color:var(--text-dim); margin:-6px 0 12px;}
+  .wv-multi{display:flex; flex-wrap:wrap; gap:8px;}
+  .wv-multi button{font:inherit; font-size:16px; color:var(--purple-pale); background:var(--bg-alt); border:1.5px solid var(--border); border-radius:12px; padding:11px 16px; cursor:pointer;}
+  .wv-multi button.sel{border-color:var(--gold); background:#2A1F4D; color:#fff; font-weight:600;} .wv-multi button.sel::before{content:"✓ "; color:var(--gold);}
   .wv-back{margin-top:18px;} .wv-back button{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
   .wv-q{margin-top:22px;}
   .wv-q h3{font-size:20px; font-weight:700; margin:0 0 12px;}
@@ -556,7 +559,7 @@ if(EMBED){
   <section class="panel wv" id="p-world">
     <h2 class="wv-h">먼저 <em>내 세계관</em>부터 세워요</h2>
     <p class="wv-lead">한 번만 답하면, 주제와 스크립트가 모두 여기에 맞춰 나와요.</p>
-    <div class="wv-steps" id="wvSteps"><button type="button" data-s="1"><small>1</small><b>기본 정보</b></button><button type="button" data-s="2"><small>2</small><b>Contents</b></button><button type="button" data-s="3"><small>3</small><b>Community</b></button><div><small>4 · 준비 중</small><b>Commerce</b></div></div>
+    <div class="wv-steps" id="wvSteps"><button type="button" data-s="1"><small>1</small><b>기본 정보</b></button><button type="button" data-s="2"><small>2</small><b>Contents</b></button><button type="button" data-s="3"><small>3</small><b>Community</b></button><button type="button" data-s="4"><small>4</small><b>Commerce</b></button></div>
 
     <!-- 단계 1 · 기본 정보 (여섯 항목). 적은 글은 이 브라우저에만 저장(pu_brain_basic_v1), 캡처 그림은 미리보기만 -->
     <div id="wvS1">
@@ -612,7 +615,21 @@ if(EMBED){
         <div class="wv-f"><label for="wvC5">5. 이런 손님이 더 오면 좋겠다, 하는 분은요?</label><textarea id="wvC5" rows="2" maxlength="300" placeholder="예: 아이 간식을 챙기는 동네 엄마들"></textarea></div>
         <div class="wv-f"><label for="wvC6">6. 반대로 굳이 안 오셔도 되는 손님은요? <i>없으면 비워 두세요</i></label><textarea id="wvC6" rows="2" maxlength="300" placeholder="예: 무조건 싼 것만 찾는 분"></textarea></div>
       </div>
-      <div class="wv-foot"><small id="wvCNeed"></small><button class="wv-go" id="wvCGo" type="button">이대로 저장할게요</button></div>
+      <div class="wv-foot"><small id="wvCNeed"></small><button class="wv-go" id="wvCGo" type="button">다음 · Commerce →</button></div>
+    </div>
+
+    <!-- 단계 4 · Commerce ④ 1년 내내 할 말 한 줄 — 질문 여섯 개(문장은 초안, 5번은 버튼). 답은 이 브라우저에만 저장(pu_brain_message_v1) -->
+    <div id="wvS4">
+      <div class="wv-q"><h3>1년 내내 할 말 한 줄 <span>여섯 가지만 답해 주세요</span></h3></div>
+      <div class="wv-form" style="margin-top:6px;">
+        <div class="wv-f"><label for="wvM1">1. 이 일을 왜 시작하셨나요? 실제로 있었던 일로 적어 주세요.</label><textarea id="wvM1" rows="2" maxlength="300" placeholder="예: 아이가 먹을 빵을 직접 굽다가 가게까지 열었어요"></textarea></div>
+        <div class="wv-f"><label for="wvM2">2. 손님이 가게를 나설 때 무엇을 얻어 가면 좋겠나요?</label><textarea id="wvM2" rows="2" maxlength="300" placeholder="예: 내일 아침이 기다려지는 마음"></textarea></div>
+        <div class="wv-f"><label for="wvM3">3. 손님에게 딱 한마디만 할 수 있다면 뭐라고 하시겠어요?</label><textarea id="wvM3" rows="2" maxlength="300" placeholder="예: 빵은 구운 날 드세요"></textarea></div>
+        <div class="wv-f"><label for="wvM4">4. 지금 가장 밀고 싶은 메뉴(상품) 하나는요?</label><textarea id="wvM4" rows="2" maxlength="300" placeholder="예: 소금빵"></textarea></div>
+        <div class="wv-f"><b>5. 콘텐츠를 본 손님이 어디로 오면 좋겠나요? <i>여러 개 골라도 돼요</i></b><div class="wv-multi" id="wvM5"><button type="button" data-v="매장 방문">매장 방문</button><button type="button" data-v="예약">예약</button><button type="button" data-v="네이버 플레이스">네이버 플레이스</button><button type="button" data-v="문의">문의</button></div></div>
+        <div class="wv-f"><label for="wvM6">6. 1년 뒤 가게가 어떤 모습이면 좋겠나요? 숫자나 장면으로 적어 주세요.</label><textarea id="wvM6" rows="2" maxlength="300" placeholder="예: 단골 300명, 주말마다 줄 서는 가게"></textarea></div>
+      </div>
+      <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button></div>
     </div>
   </section>
 
@@ -697,7 +714,7 @@ if(EMBED){
       <div class="dr-slot"><em>딱 하나의 강점</em><p id="wvStr">Contents에서 정해요</p></div>
       <div class="dr-slot now"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
       <div class="dr-slot"><em>뾰족하게 모을 고객</em><p id="wvCus">Community에서 정해요</p></div>
-      <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p>Commerce에서 정해요</p></div>
+      <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">Commerce에서 정해요</p></div>
     </div>
     <div class="dr-box gold">
       <h3>세계관을 다 세우면</h3>
@@ -1453,25 +1470,34 @@ async function share(id, title){
   var BKEY="pu_brain_basic_v1", FLD=["name","biz","area","links","posts"], B={}, bSaved=false, step=1;
   function el(id){ return document.getElementById(id); }
   /* 단계 번호: 1 기본 정보 · 2 강점 질문 · 3 캐릭터 고르기(2와 3이 화면의 '2 · Contents') · 4 Community 질문(화면의 '3 · Community') */
-  var CKEY="pu_brain_customer_v1", CN=["단골 한 사람","오게 된 계기","자주 묻는 질문","망설이는 것","더 왔으면 하는 손님",null], D={}, cSaved=false, cJust=false;
+  var CKEY="pu_brain_customer_v1", CN=["단골 한 사람","오게 된 계기","자주 묻는 질문","망설이는 것","더 왔으면 하는 손님",null], D={}, cSaved=false;
   try{ var co=JSON.parse(localStorage.getItem(CKEY)||"null"); if(co&&co.q1){ D=co; cSaved=true; } }catch(e){}
   function cv(i){ return el("wvC"+i).value.replace(/^\s+|\s+$/g,""); }
+  /* 5 Commerce 질문(화면의 '4 · Commerce'). 5번은 버튼 여러 개 → " · "로 이어 저장 */
+  var MKEY="pu_brain_message_v1", MN=["시작한 이유","얻어 갈 것","한마디","밀고 싶은 것","오면 좋은 곳","1년 뒤 모습"], M={}, mSaved=false, mJust=false;
+  try{ var mo=JSON.parse(localStorage.getItem(MKEY)||"null"); if(mo&&mo.q1){ M=mo; mSaved=true; } }catch(e){}
+  function mv(i){ if(i===5) return [].filter.call(el("wvM5").children,function(b){ return b.className==="sel"; }).map(function(b){ return b.getAttribute("data-v"); }).join(" · "); return el("wvM"+i).value.replace(/^\s+|\s+$/g,""); }
   var QKEY="pu_brain_strength_v1", QN=["많이 팔리는 것","고르는 이유","단골 칭찬",null,"해 온 햇수",null], A={}, sSaved=false;
   try{ var so=JSON.parse(localStorage.getItem(QKEY)||"null"); if(so&&so.q1){ A=so; sSaved=true; } }catch(e){}
-  try{ var bo=JSON.parse(localStorage.getItem(BKEY)||"null"); if(bo&&bo.name){ B=bo; bSaved=true; step=!sSaved?2:(!saved?3:4); } }catch(e){}
+  try{ var bo=JSON.parse(localStorage.getItem(BKEY)||"null"); if(bo&&bo.name){ B=bo; bSaved=true; step=!sSaved?2:(!saved?3:(!cSaved?4:5)); } }catch(e){}
   function qv(i){ return el("wvQ"+i).value.replace(/^\s+|\s+$/g,""); }
   function val(k){ return el("wvB_"+k).value.replace(/^\s+|\s+$/g,""); }
   function drawStep(){
-    el("wvS1").hidden=step!==1; el("wvS2a").hidden=step!==2; el("wvS2").hidden=step!==3; el("wvS3").hidden=step!==4;
+    el("wvS1").hidden=step!==1; el("wvS2a").hidden=step!==2; el("wvS2").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
     var t=el("wvSteps").children;
     t[0].className=step===1?"now":(bSaved?"done":""); t[0].firstChild.textContent=step===1?"1 · 지금 차례":(bSaved?"1 · 적었어요":"1");
     var c2=step===2||step===3, d2=sSaved&&saved;
     t[2].className=step===4?"now":(cSaved?"done":""); t[2].firstChild.textContent=step===4?"3 · 지금 차례":(cSaved?"3 · 적었어요":"3");
     var w=[]; CN.forEach(function(x,i){ if(x&&!cv(i+1)) w.push(x); });
-    el("wvCGo").disabled=w.length>0; el("wvCGo").textContent=cJust&&!w.length?"저장했어요 ✓":"이대로 저장할게요";
-    el("wvCNeed").textContent=w.length?"아직 안 적은 것: "+w.join(", "):(cJust?"이 브라우저에 저장했어요. 다음 단계(Commerce)는 준비 중이에요.":"다 적었어요. 버튼을 눌러 저장해 주세요.");
+    el("wvCGo").disabled=w.length>0;
+    el("wvCNeed").textContent=w.length?"아직 안 적은 것: "+w.join(", "):"다 적었어요. 다음으로 넘어가요.";
+    t[3].className=step===5?"now":(mSaved?"done":""); t[3].firstChild.textContent=step===5?"4 · 지금 차례":(mSaved?"4 · 적었어요":"4");
+    var u=[]; MN.forEach(function(x,i){ if(!mv(i+1)) u.push(x); });
+    el("wvMGo").disabled=u.length>0; el("wvMGo").textContent=mJust&&!u.length?"저장했어요 ✓":"세계관 다 적었어요";
+    el("wvMNeed").textContent=u.length?"아직 안 적은 것: "+u.join(", "):(mJust?"이 브라우저에 저장했어요. 네 칸을 한 줄씩 정리해 주는 기능은 준비 중이에요.":"다 적었어요. 버튼을 눌러 저장해 주세요.");
+    el("wvMsg").textContent=mSaved?"질문에 답했어요. 한 줄 정리는 준비 중이에요.":"Commerce에서 정해요";
     el("wvCus").textContent=cSaved?"질문에 답했어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
-    el("wvState").textContent="세우는 중 · "+((bSaved?1:0)+(d2?1:0)+(cSaved?1:0))+" / 4";
+    var dn=(bSaved?1:0)+(d2?1:0)+(cSaved?1:0)+(mSaved?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
     t[1].className=c2?"now":(d2?"done":""); t[1].firstChild.textContent=c2?"2 · 지금 차례":(d2?"2 · 적었어요":"2");
     var m=[]; QN.forEach(function(x,i){ if(x&&!qv(i+1)) m.push(x); });
     el("wvQGo").disabled=m.length>0;
@@ -1487,14 +1513,25 @@ async function share(id, title){
   el("wvS1").addEventListener("input",drawStep);
   el("wvS2a").addEventListener("input",drawStep);
   for(var ci=1;ci<=6;ci++) el("wvC"+ci).value=D["q"+ci]||"";
-  el("wvS3").addEventListener("input",function(){ cJust=false; drawStep(); });
+  el("wvS3").addEventListener("input",drawStep);
   el("wvCGo").addEventListener("click",function(){
     if(this.disabled) return;
     for(var i=1;i<=6;i++) D["q"+i]=cv(i);
     try{ localStorage.setItem(CKEY,JSON.stringify(D)); }catch(e){}
-    cSaved=true; cJust=true; drawStep();
+    cSaved=true; step=5; drawStep();
+    el("p-world").scrollIntoView({behavior:"smooth",block:"start"});
   });
-  el("wvSteps").addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b){ var n=b.getAttribute("data-s"); step=n==="1"?1:(n==="3"?4:(sSaved?3:2)); drawStep(); } });
+  for(var mi=1;mi<=6;mi++){ if(mi!==5) el("wvM"+mi).value=M["q"+mi]||""; }
+  (M.q5||"").split(" · ").forEach(function(v){ [].forEach.call(el("wvM5").children,function(b){ if(b.getAttribute("data-v")===v) b.className="sel"; }); });
+  el("wvS4").addEventListener("input",function(){ mJust=false; drawStep(); });
+  el("wvM5").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ b.className=b.className==="sel"?"":"sel"; mJust=false; drawStep(); } });
+  el("wvMGo").addEventListener("click",function(){
+    if(this.disabled) return;
+    for(var i=1;i<=6;i++) M["q"+i]=mv(i);
+    try{ localStorage.setItem(MKEY,JSON.stringify(M)); }catch(e){}
+    mSaved=true; mJust=true; drawStep();
+  });
+  el("wvSteps").addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b){ var n=b.getAttribute("data-s"); step=n==="1"?1:(n==="3"?4:(n==="4"?5:(sSaved?3:2))); drawStep(); } });
   el("wvToS").addEventListener("click",function(){ step=2; drawStep(); });
   el("wvQGo").addEventListener("click",function(){
     if(this.disabled) return;
