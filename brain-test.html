@@ -360,73 +360,126 @@
   .embed body.soon{overflow:visible;} .embed .soonpop{position:absolute; inset:0 0 auto 0; padding-top:80px;}
   @media(max-width:600px){ .soonpop .box{padding:34px 20px 36px;} .soonpop .t{font-size:23px;} .soonpop .d{font-size:17px;} }
 
-  /* (3C) 세계관 구축 — 캐릭터 고르기 (시험용, 2026-12-17). 다른 칸과 안 겹치게 이름 앞에 wv- */
-  .wv{margin:0 0 34px;}
-  .wv-steps{display:flex; gap:8px; margin-bottom:26px;}
-  .wv-steps div{flex:1; font-size:15px; font-weight:600; color:var(--text-faint); padding-top:12px; border-top:4px solid rgba(184,155,255,.16);}
-  .wv-steps .now{color:var(--text); border-color:var(--purple);}
-  .wv-steps small{display:block; font-size:14px; font-weight:400; color:var(--text-faint);}
-  .wv h2{font-size:30px; font-weight:700; margin:0 0 8px;}
-  .wv-sub{font-size:18px; color:var(--purple-pale); margin:0 0 22px;}
-  .wv-ei{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 40px;}
-  .wv-ei button{font:inherit; font-size:19px; font-weight:500; color:var(--purple-pale); background:var(--bg); border:2px solid rgba(184,155,255,.2); border-radius:16px; padding:18px 12px; cursor:pointer;}
-  .wv-ei button.sel{color:#fff; background:#1D1338; border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,184,94,.18);}
+  /* 대시보드 배치 (시험용, 2026-12-17): 왼쪽 메뉴 · 가운데 · 오른쪽 '내 세계관'. 이름 앞에 d- / dr- / wv- */
+  .dtop{display:flex; align-items:center; justify-content:space-between; gap:14px 20px; flex-wrap:wrap; padding:30px 0 24px;}
+  .dlogo{font-size:30px; font-weight:700; display:flex; align-items:center; gap:12px; margin:0; line-height:1.3;}
+  .dlogo em{font-style:normal; background:linear-gradient(90deg,var(--purple-bright),var(--gold-soft)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .dlogo span{font-size:14px; font-weight:600; color:var(--purple-pale); border:1px solid var(--border-strong); border-radius:999px; padding:3px 12px;}
+  .dtop-r{display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+  .dmeter{display:flex; align-items:center; gap:12px; border:1px solid rgba(232,184,94,.45); border-radius:999px; padding:9px 18px; font-size:16px; color:var(--text-dim);}
+  .dmeter i{display:block; width:100px; height:6px; border-radius:9px; background:var(--gold);}
+  .dmeter b{color:var(--gold-soft); font-size:18px;}
+  .dcta{background:var(--purple); border:0; border-radius:999px; padding:11px 20px; font:inherit; font-size:16px; font-weight:700; color:#fff; cursor:pointer;}
+  .dcols{display:grid; grid-template-columns:222px minmax(0,1fr) 330px; gap:26px; align-items:start; margin-bottom:44px;}
+  .dleft, .dright{position:sticky; top:88px;}
+  .dside button{display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; padding:13px 18px; border-radius:14px; border:0; background:none;
+    font:inherit; font-size:17px; font-weight:600; color:var(--text); text-align:left; cursor:pointer; position:relative;}
+  .dside button small{font-size:13.5px; font-weight:600; color:var(--text-faint); flex:none;}
+  .dside button.dlock{color:var(--text-dim);} .dside button.dlock small{color:var(--gold);}
+  .dside button.on{background:var(--purple); color:#fff;} .dside button.on small{color:#E6DCFF;}
+  @media(hover:hover){ .dside button:not(.on):hover{background:var(--surface-2);} }
+  .dside .new{position:absolute; top:10px; right:10px; width:9px; height:9px; border-radius:50%; background:var(--gold);}
+  .dside h4{font-size:14px; font-weight:500; color:var(--text-faint); padding:20px 18px 6px; border-top:1px solid var(--border); margin-top:12px;}
+  .dleft .news{display:block; margin:28px 0 0; padding:14px 16px; border-radius:16px; font-size:14.5px;}
+  .dleft .news .tag{display:inline-block; margin-bottom:8px;}
+  .dleft .news-one{display:block; line-height:1.55;} .dleft .news-one b{display:block; margin:0 0 2px;}
+  .d-soon{border:1px dashed var(--border-strong); border-radius:22px; padding:56px 24px; text-align:center; background:rgba(124,77,255,.06);}
+  .d-soon b{display:block; font-size:24px; font-weight:700; margin-bottom:8px;} .d-soon p{font-size:17px; color:var(--text-dim);}
+  .dr-box{background:var(--bg-alt); border:1px solid var(--border); border-radius:20px; padding:20px 20px 18px; margin-bottom:16px;}
+  .dr-box h3{font-size:19px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;}
+  .dr-box h3 small{font-size:14px; font-weight:600; color:var(--purple-bright);}
+  .dr-slot{padding:10px 0; border-top:1px solid var(--border);}
+  .dr-slot:first-of-type{border-top:0; padding-top:0;}
+  .dr-slot em{display:block; font-style:normal; font-size:14px; font-weight:700; color:var(--purple-bright);}
+  .dr-slot.now em{color:var(--gold-soft);}
+  .dr-slot p{font-size:16px; color:var(--text-faint); margin-top:2px;}
+  .wv-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+  .wv-chips u{text-decoration:none; font-size:14.5px; color:var(--text); border:1px solid var(--gold); background:rgba(232,184,94,.1); border-radius:999px; padding:3px 11px;}
+  .dr-box.gold{border-color:rgba(232,184,94,.4); background:linear-gradient(160deg,rgba(232,184,94,.08),var(--bg-alt) 60%);}
+  .dr-box.gold p{font-size:15.5px; color:var(--text-dim);}
+  /* (3C) 세계관 구축 — 캐릭터 고르기 */
+  .wv{background:linear-gradient(160deg,rgba(124,77,255,.16),rgba(16,11,30,.9) 60%); border:1px solid var(--border-strong); border-radius:22px; padding:24px 24px 22px;}
+  .wv-h{font-size:25px; font-weight:700; margin:0 0 4px;} .wv-h em{font-style:normal; color:var(--purple-bright);}
+  .wv-lead{font-size:16px; color:var(--text-dim); margin:0 0 18px;}
+  .wv-steps{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  .wv-steps div{border:1px solid var(--border); border-radius:16px; padding:13px 16px; background:rgba(255,255,255,.02);}
+  .wv-steps small{display:block; font-size:14px; font-weight:600; color:var(--text-faint);}
+  .wv-steps b{font-size:17px; color:var(--text-dim);}
+  .wv-steps .now{border-color:var(--purple); background:rgba(124,77,255,.16);} .wv-steps .now small{color:var(--purple-bright);} .wv-steps .now b{color:#fff;}
+  .wv-q{margin-top:22px;}
+  .wv-q h3{font-size:20px; font-weight:700; margin:0 0 12px;}
+  .wv-q h3 span{font-size:15px; font-weight:400; color:var(--text-dim); margin-left:8px;}
+  .wv-ei{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .wv-ei button{font:inherit; font-size:17px; font-weight:500; color:var(--purple-pale); background:var(--bg-alt); border:1.5px solid var(--border); border-radius:14px; padding:14px 10px; cursor:pointer;}
+  .wv-ei button.sel{border-color:var(--gold); color:#fff; background:#1D1338; box-shadow:0 0 0 3px rgba(232,184,94,.16);}
   .wv-ei button.sel::before{content:"✓ "; color:var(--gold);}
-  .wv-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding-top:10px;}
-  .wv-card{position:relative; border:1px solid rgba(169,139,255,.20); border-radius:22px; padding:16px 14px; text-align:center; cursor:pointer;
-    background:linear-gradient(158deg, rgba(124,77,255,.22) 0%, rgba(58,36,120,.30) 34%, rgba(22,15,44,.92) 72%, #100B1E 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.45), 0 16px 36px rgba(0,0,0,.45);
-    transition:transform .28s ease, box-shadow .28s ease, opacity .28s ease, border-color .28s ease;}
-  .wv-card img{width:100%; max-width:190px; aspect-ratio:1/1; display:block; margin:0 auto 10px; border-radius:14px; mix-blend-mode:lighten;}
-  .wv-card strong{display:block; font-size:20px; font-weight:700; margin-bottom:4px;}
-  .wv-card > span{display:block; font-size:16px; line-height:1.65; color:var(--purple-pale);}
-  .wv-tick{position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%; background:var(--gold); color:#08050F; font-style:normal; font-weight:700; line-height:30px; display:none;}
+  .wv-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding-top:8px;}
+  .wv-card{position:relative; border:1px solid rgba(169,139,255,.2); border-radius:18px; padding:12px 8px 14px; text-align:center; cursor:pointer;
+    background:linear-gradient(158deg,rgba(124,77,255,.22),rgba(58,36,120,.3) 34%,rgba(22,15,44,.92) 72%,#100B1E);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 28px rgba(0,0,0,.4); transition:transform .28s,opacity .28s,box-shadow .28s,border-color .28s;}
+  .wv-card img{width:100%; max-width:150px; height:auto; aspect-ratio:1/1; display:block; margin:0 auto 6px; mix-blend-mode:lighten; border-radius:12px;}
+  .wv-card strong{display:block; font-size:17px; font-weight:700; line-height:1.3;}
+  .wv-card > span{display:block; font-size:14.5px; color:var(--purple-pale); margin-top:7px; line-height:1.65;}
+  .wv-tick{position:absolute; top:8px; right:8px; width:26px; height:26px; border-radius:50%; background:var(--gold); color:#08050F; font-style:normal; font-weight:700; line-height:26px; display:none;}
   .wv-card.on .wv-tick{display:block;}
-  .wv-card.on, .wv-card.hot{transform:translateY(-10px) scale(1.04); z-index:2; border-color:transparent;
-    background:linear-gradient(158deg, rgba(124,77,255,.46) 0%, rgba(76,46,160,.42) 34%, rgba(26,17,54,.95) 74%, #120C22 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.45), 0 34px 64px rgba(0,0,0,.6), 0 14px 44px rgba(232,184,94,.22);}
-  .wv-card.on::after{content:""; position:absolute; inset:-4px; border-radius:25px; padding:4px; pointer-events:none;
-    background:conic-gradient(from var(--wvang), #E8B85E 0deg, #FFF1C9 40deg, #E8B85E 90deg, rgba(232,184,94,.15) 170deg, rgba(124,77,255,.55) 230deg, rgba(232,184,94,.15) 290deg, #E8B85E 360deg);
-    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
-  .wv-card.on > span, .wv-card.on .wv-row b, .wv-card.on .wv-row.auto em{color:var(--gold-soft);}
-  .wv-card.on .wv-opts{border-top-color:rgba(232,184,94,.35);}
-  .wv-card.on .wv-row button.sel{border-color:var(--gold);} .wv-card.on .wv-row button.sel::before{color:var(--gold);}
+  .wv-card.on{transform:translateY(-8px) scale(1.04); z-index:2; border-color:transparent;
+    background:linear-gradient(158deg,rgba(124,77,255,.46),rgba(76,46,160,.42) 34%,rgba(26,17,54,.95) 74%,#120C22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 28px 52px rgba(0,0,0,.6),0 12px 36px rgba(232,184,94,.22);}
+  .wv-card.on::after{content:""; position:absolute; inset:-3px; border-radius:20px; padding:3px; pointer-events:none;
+    background:conic-gradient(from var(--wvang),#E8B85E 0deg,#FFF1C9 40deg,#E8B85E 90deg,rgba(232,184,94,.15) 170deg,rgba(124,77,255,.55) 230deg,rgba(232,184,94,.15) 290deg,#E8B85E 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
+  .wv-card.on > span{color:var(--gold-soft);}
   .wv-grid.picked .wv-card:not(.on){opacity:.4;}
   @media(hover:hover){
     .wv-grid:has(.wv-card:hover) .wv-card:not(:hover):not(.on){opacity:.3;}
-    .wv-card:hover{transform:translateY(-10px) scale(1.04); z-index:3; border-color:transparent; opacity:1 !important;
-      background:linear-gradient(158deg, rgba(124,77,255,.46) 0%, rgba(76,46,160,.42) 34%, rgba(26,17,54,.95) 74%, #120C22 100%);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.45), 0 34px 64px rgba(0,0,0,.6), 0 14px 44px rgba(232,184,94,.22);}
-    .wv-card:hover::after{content:""; position:absolute; inset:-4px; border-radius:25px; padding:4px; pointer-events:none;
-      background:conic-gradient(from var(--wvang), #E8B85E 0deg, #FFF1C9 40deg, #E8B85E 90deg, rgba(232,184,94,.15) 170deg, rgba(124,77,255,.55) 230deg, rgba(232,184,94,.15) 290deg, #E8B85E 360deg);
-      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
-    .wv-card:hover > span, .wv-card:hover .wv-row b{color:var(--gold-soft);}
+    .wv-card:hover{transform:translateY(-8px) scale(1.04); z-index:3; border-color:transparent; opacity:1 !important;
+      background:linear-gradient(158deg,rgba(124,77,255,.46),rgba(76,46,160,.42) 34%,rgba(26,17,54,.95) 74%,#120C22);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 28px 52px rgba(0,0,0,.6),0 12px 36px rgba(232,184,94,.22);}
+    .wv-card:hover::after{content:""; position:absolute; inset:-3px; border-radius:20px; padding:3px; pointer-events:none;
+      background:conic-gradient(from var(--wvang),#E8B85E 0deg,#FFF1C9 40deg,#E8B85E 90deg,rgba(232,184,94,.15) 170deg,rgba(124,77,255,.55) 230deg,rgba(232,184,94,.15) 290deg,#E8B85E 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
+    .wv-card:hover > span{color:var(--gold-soft);}
   }
   @property --wvang{syntax:'<angle>'; inherits:false; initial-value:0deg;}
   @keyframes wvspin{to{--wvang:360deg;}}
   @media(prefers-reduced-motion:reduce){ .wv-card{transition:none;} .wv-card:hover, .wv-card.on{transform:none;} .wv-card:hover::after, .wv-card.on::after{animation:none;} }
-  .wv-opts{margin-top:12px; padding-top:12px; border-top:1px solid rgba(184,155,255,.16); display:grid; gap:8px;}
-  .wv-row{display:grid; grid-template-columns:52px 1fr 1fr; gap:6px; align-items:center;}
-  .wv-row b{font-weight:400; font-size:14.5px; color:var(--text-dim); text-align:left;}
-  .wv-row button{font:inherit; font-weight:400; font-size:14.5px; color:var(--purple-pale); background:transparent; border:1px solid rgba(184,155,255,.2); border-radius:10px; padding:7px 2px; cursor:pointer; white-space:nowrap;}
-  .wv-row button.sel{color:#fff; font-weight:600; background:#2A1F4D; border-color:var(--purple);}
-  .wv-row button.sel::before{content:"✓ ";}
-  .wv-row.auto em{grid-column:2/4; font-style:normal; font-size:14.5px; color:var(--text-dim); padding:8px 2px;}
-  .wv-pick{margin-top:24px; background:var(--bg-alt2); border:1px solid var(--border-strong); border-radius:20px; padding:22px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;}
-  .wv-pick p{flex:1; min-width:240px; font-size:18px; color:var(--purple-pale);}
-  .wv-chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
-  .wv-chips u{text-decoration:none; font-size:16px; color:var(--text); background:rgba(232,184,94,.10); border:1px solid var(--gold); border-radius:999px; padding:5px 14px;}
-  .wv-need{display:block; margin-top:10px; font-size:16px; color:var(--text-dim);}
-  .wv-go{background:var(--purple); color:#fff; border:0; border-radius:14px; font:inherit; font-size:19px; font-weight:700; padding:16px 28px; cursor:pointer;}
+  .wv-detail{margin-top:16px; border:1px solid rgba(232,184,94,.4); background:rgba(232,184,94,.05); border-radius:18px; padding:16px 18px; display:none;}
+  .wv-detail.show{display:block;}
+  .wv-detail h4{font-size:17px; font-weight:700; margin:0 0 12px;} .wv-detail h4 em{font-style:normal; color:var(--gold-soft);}
+  .wv-rows{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .wv-row b{display:block; font-size:15px; font-weight:500; color:var(--text-dim); margin-bottom:6px;}
+  .wv-row div{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .wv-row button{font:inherit; font-size:15.5px; color:var(--purple-pale); background:transparent; border:1px solid var(--border-strong); border-radius:11px; padding:9px 2px; cursor:pointer; white-space:nowrap;}
+  .wv-row button.sel{border-color:var(--gold); background:#2A1F4D; color:#fff; font-weight:600;}
+  .wv-row button.sel::before{content:"✓ "; color:var(--gold);}
+  .wv-row p{font-size:15.5px; color:var(--gold-soft); padding:9px 2px;}
+  .wv-foot{display:flex; justify-content:space-between; align-items:center; margin-top:20px; gap:14px;}
+  .wv-foot small{font-size:15px; color:var(--text-dim);}
+  .wv-go{flex:none; background:var(--purple); color:#fff; border:0; border-radius:14px; font:inherit; font-size:17px; font-weight:700; padding:14px 24px; cursor:pointer;}
   .wv-go:disabled{background:#2A2140; color:#8E86A8; cursor:default;}
-  @media(max-width:900px){ .wv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} }
-  @media(max-width:760px){
-    .wv h2{font-size:24px;} .wv-sub{font-size:17px;} .wv-ei{grid-template-columns:1fr; margin-bottom:30px;} .wv-ei button{font-size:17px;}
-    .wv-card{padding:12px 10px;} .wv-card strong{font-size:18px;} .wv-card > span{font-size:15px;}
-    .wv-card.on, .wv-card.hot{transform:none;}
-    .wv-row{grid-template-columns:1fr 1fr;} .wv-row b{grid-column:1/3;} .wv-row.auto em{grid-column:1/3;}
-    .wv-go{width:100%;} .wv-steps div{font-size:14px;}
+  /* 화면이 좁아지면: 오른쪽 칸이 가운데 아래로 → 왼쪽 메뉴가 위쪽 한 줄로 */
+  @media(max-width:1500px){
+    .dcols{grid-template-columns:222px minmax(0,1fr);}
+    .dright{grid-column:2; position:static; display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start;} .dr-box{margin-bottom:0;}
   }
+  @media(max-width:980px){
+    .dtop{padding:22px 0 14px;} .dlogo{font-size:25px;} .dmeter{font-size:15px; padding:8px 14px;} .dmeter i{width:56px;} .dmeter b{font-size:16px;}
+    .dcols{grid-template-columns:minmax(0,1fr); gap:16px;}
+    .dleft{top:70px; z-index:40; background:var(--bg); padding:10px 0; margin:0 -18px; min-width:0;}
+    .dside{display:flex; gap:8px; overflow-x:auto; padding:0 18px; scrollbar-width:none;} .dside::-webkit-scrollbar{display:none;}
+    .dside button{flex:none; width:auto; padding:10px 16px; border-radius:100px; border:1px solid var(--border); background:var(--surface); font-size:15.5px; white-space:nowrap;}
+    .dside button.on{border-color:var(--purple);}
+    .dside h4, .dleft .news{display:none;} .dside .new{top:-2px; right:0;}
+    .dright{grid-column:1; grid-template-columns:minmax(0,1fr);}
+  }
+  @media(max-width:760px){
+    .wv{padding:18px 14px;} .wv-h{font-size:22px;} .wv-steps{grid-template-columns:1fr 1fr;} .wv-ei{grid-template-columns:1fr;}
+    .wv-q h3 span{display:block; margin:4px 0 0;}
+    .wv-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .wv-card.on{transform:none;}
+    .wv-rows{grid-template-columns:1fr;} .wv-foot{flex-direction:column; align-items:stretch;} .wv-go{width:100%;}
+    .dcta{font-size:15px; padding:9px 16px;}
+  }
+  .embed .dtop{display:none;} .embed .dleft, .embed .dright{top:10px;}
 </style>
 <script>
 /* 커뮤니티 안에 끼워 보일 때 */
@@ -465,29 +518,40 @@ if(EMBED){
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <h1>한 단어에서 시작하는 <em>콘텐츠 브레인</em></h1>
-    <p>오늘 올릴 주제 뽑기부터 3C · 4H 전략, 체크리스트까지 한곳에 모았어요.</p>
-    <div class="pc-top">
-      <span class="chip pc">💻 <b>PC에서 보시는 걸 권장드립니다</b></span>
+  <section class="dtop">
+    <h1 class="dlogo">콘텐츠 <em>브레인</em><span>무료</span></h1>
+    <div class="dtop-r">
       <span class="chip" id="visitChip" style="display:none;"></span>
+      <div class="dmeter">무료 브레인 부스트 <i></i><b>3 / 3회 남음</b></div>
+      <button class="dcta" id="dCta" type="button">스탠다드 시작하기</button>
     </div>
   </section>
 
-  <!-- (3C) 세계관 구축 — 캐릭터 고르기 (시험용). 그림: images/brain-char-c1~c8.png(처음 성별) · c1_b~c8_b.png(반대 성별), 스크립트는 맨 아래 -->
-  <section class="wv" id="wv">
-    <div class="wv-steps"><div class="now">Contents</div><div>Community <small>준비 중</small></div><div>Commerce <small>준비 중</small></div></div>
-    <h2>카메라 앞에서 어느 쪽이 편하세요?</h2>
-    <div class="wv-ei" id="wvEi"><button type="button" data-e="E">사람들 앞에서 말하는 게 편해요</button><button type="button" data-e="I">조용히 보여 주는 게 편해요</button></div>
-    <h2>어떤 모습으로 기억되고 싶나요?</h2>
-    <p class="wv-sub">손님이 나를 두고 하는 한마디예요. 하나만 골라 주세요.</p>
-    <div class="wv-grid" id="wvGrid"></div>
-    <div class="wv-pick"><p>내가 고른 모습<span class="wv-chips" id="wvChips"></span><span class="wv-need" id="wvNeed"></span></p><button class="wv-go" id="wvGo" type="button">이 모습으로 할게요</button></div>
+  <!-- 대시보드: 왼쪽 메뉴(#tabs, 스크립트가 그림) · 가운데(칸들) · 오른쪽(내 세계관) -->
+  <div class="dcols">
+  <div class="dleft">
+    <nav class="dside" id="tabs" aria-label="콘텐츠 브레인 메뉴"></nav>
+    <div class="news" id="news"></div>
+  </div>
+  <div class="dmain">
+
+  <!-- (3C) 세계관 구축 — 캐릭터 고르기 (시험용). 그림: images/brain-char-c1 · c3 · c4 · c6.png(처음 성별)과 각 _b.png(반대 성별), 스크립트는 맨 아래 -->
+  <section class="panel wv" id="p-world">
+    <h2 class="wv-h">먼저 <em>내 세계관</em>부터 세워요</h2>
+    <p class="wv-lead">한 번만 답하면, 주제와 스크립트가 모두 여기에 맞춰 나와요.</p>
+    <div class="wv-steps"><div><small>1 · 준비 중</small><b>기본 정보</b></div><div class="now"><small>2 · 지금 차례</small><b>Contents</b></div><div><small>3 · 준비 중</small><b>Community</b></div><div><small>4 · 준비 중</small><b>Commerce</b></div></div>
+    <div class="wv-q">
+      <h3>카메라 앞에서 어느 쪽이 편하세요?</h3>
+      <div class="wv-ei" id="wvEi"><button type="button" data-e="E">사람들 앞에서 말하는 게 편해요</button><button type="button" data-e="I">조용히 보여 주는 게 편해요</button></div>
+    </div>
+    <div class="wv-q">
+      <h3>어떤 모습으로 기억되고 싶나요? <span>손님이 나를 두고 하는 한마디예요</span></h3>
+      <div class="wv-grid" id="wvGrid"></div>
+      <div class="wv-detail" id="wvDetail"></div>
+    </div>
+    <div class="wv-foot"><small id="wvNeed"></small><button class="wv-go" id="wvGo" type="button">이 모습으로 할게요</button></div>
   </section>
 
-  <div class="news" id="news"></div>
-
-  <nav class="tabs" id="tabs"></nav>
 
   <!-- 내 정보 -->
   <section class="me" id="me">
@@ -557,6 +621,25 @@ if(EMBED){
     <p class="rec-foot"><b style="color:var(--hero)">Hero</b>는 처음 만나게 하는 관심 역할, <b style="color:var(--hub)">Hub</b>는 다시 오게 하는 구독 역할, <b style="color:var(--help)">Help</b>는 검색으로 찾아오는 SEO 및 문의∙전환 역할, <b style="color:var(--human)">Human</b>은 내 찐팬들과의 진솔한 소통 역할을 합니다.<br>
       내 업종이 없나요? <span class="linkish" data-go="prompt" data-open="k-4h">4H 전략 프롬프트</span>로 내 것만 뽑아보세요.</p>
   </section>
+
+  <!-- 아직 없는 메뉴(보관함 · 강의 · 레퍼런스 창고 · 라이브 피드백)를 누르면 보이는 칸 -->
+  <section class="panel" id="p-soon"><div class="d-soon"><b id="soonT"></b><p>준비 중이에요. 열리면 여기서 바로 쓸 수 있어요.</p></div></section>
+
+  </div>
+  <aside class="dright" aria-label="내 세계관">
+    <div class="dr-box">
+      <h3>내 세계관 <small id="wvState">세우는 중</small></h3>
+      <div class="dr-slot"><em>딱 하나의 강점</em><p>기본 정보에서 정해요</p></div>
+      <div class="dr-slot now"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
+      <div class="dr-slot"><em>뾰족하게 모을 고객</em><p>Community에서 정해요</p></div>
+      <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p>Commerce에서 정해요</p></div>
+    </div>
+    <div class="dr-box gold">
+      <h3>세계관을 다 세우면</h3>
+      <p>무료 브레인 부스트 세 번이 열려요. 벤치마킹 계정 추천부터 같이 가요.</p>
+    </div>
+  </aside>
+  </div>
 
   <!-- 다음 웨비나 -->
   <section class="sec" id="nextSec" style="display:none;">
@@ -1145,20 +1228,32 @@ $('inds').addEventListener('click', e => {
 renderMonth();
 
 /* ---------- 탭 ---------- */
-const TABS = [
-  { k:'topic',  t:'주제 뽑기' },
+const TABS = [   // 왼쪽 메뉴. soon = 아직 없는 메뉴(준비 중 칸을 보여 줌), h = 묶음 이름
+  { k:'topic',  t:'브레인 부스트' },
+  { k:'world',  t:'내 세계관', tag:'3C' },
+  { k:'keep',   t:'보관함', soon:1 },
+  { h:'배우기' },
+  { k:'vod',    t:'강의', tag:'스탠다드', soon:1, lock:1 },
+  { k:'ref',    t:'레퍼런스 창고', tag:'스탠다드', soon:1, lock:1 },
+  { k:'live',   t:'라이브 피드백', tag:'Pro', soon:1, lock:1 },
+  { h:'도구함' },
   { k:'prompt', t:'프롬프트 · 템플릿', newd: KIT.prompts.map(p => p.added).sort().pop() },
   { k:'check',  t:'콘텐츠 체크리스트' },
   { k:'month',  t:'이번 달 추천' }
 ];
-$('tabs').innerHTML = TABS.map(t => '<button class="tab" data-tab="' + t.k + '" type="button">' + t.t +
-  (isNew(t.newd) ? '<span class="new"></span>' : '') + '</button>').join('');
+$('tabs').innerHTML = TABS.map(t => t.h ? '<h4>' + t.h + '</h4>' :
+  '<button class="' + (t.lock ? 'dlock' : '') + '" data-tab="' + t.k + '" type="button"><span>' + t.t + '</span>' +
+  (t.tag ? '<small>' + t.tag + '</small>' : '') + (isNew(t.newd) ? '<i class="new"></i>' : '') + '</button>').join('');
 function go(k, openId){
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + k));
+  const tb = TABS.find(t => t.k === k) || TABS[1]; k = tb.k;
+  const pid = tb.soon ? 'p-soon' : 'p-' + k;
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === pid));
+  if(tb.soon) $('soonT').textContent = tb.t;
   $('me').style.display = k === 'prompt' ? '' : 'none';
   if(openId && $(openId)){ openSet.add(openId); $(openId).classList.add('open'); setTimeout(() => $(openId).scrollIntoView({ behavior:'smooth' }), 60); }
 }
+$('dCta').addEventListener('click', () => toast('스탠다드는 준비 중이에요'));
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b){ go(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); } });
 document.addEventListener('click', e => { const l = e.target.closest('.linkish[data-go]'); if(l) go(l.dataset.go, l.dataset.open); });
 
@@ -1166,7 +1261,7 @@ document.addEventListener('click', e => { const l = e.target.closest('.linkish[d
 (function(){
   const h = location.hash.slice(1);
   if(KIT.prompts.some(p => p.id === h) || h === 'k-tpl') go('prompt', h);
-  else go(TABS.some(t => t.k === h) ? h : 'topic');
+  else go(TABS.some(t => t.k === h) ? h : 'world');
 })();
 
 /* ---------- 공유 ---------- */
@@ -1251,37 +1346,38 @@ async function share(id, title){
   if(!grid||!ei||!go) return;
   try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&o.c>=0&&o.c<C.length){ cur=o.c; EI=o.ei||""; S[cur]={g:o.g,f:o.f,v:o.v}; saved=true; } }catch(e){}
   function img(i){ return "images/brain-char-c"+C[i][3]+(S[i].g===null||S[i].g===C[i][2]?"":"_b")+".png"; }
-  function row(i,label,key,a,b){
-    var s=S[i][key];
-    function bt(val,txt){ return '<button type="button" data-k="'+key+'" data-v="'+val+'" class="'+(s!==null&&String(s)===String(val)?"sel":"")+'">'+txt+'</button>'; }
-    return '<div class="wv-row"><b>'+label+'</b>'+bt(a[0],a[1])+bt(b[0],b[1])+'</div>';
-  }
+  var det=document.getElementById("wvDetail");
+  function bt(k,val,txt){ var s=S[cur][k]; return '<button type="button" data-k="'+k+'" data-v="'+val+'" class="'+(s!==null&&String(s)===String(val)?"sel":"")+'">'+txt+'</button>'; }
   function draw(){
     grid.className="wv-grid"+(cur>=0?" picked":"");
     grid.innerHTML=C.map(function(c,i){
-      return '<div class="wv-card'+(i===cur?" on":"")+'" data-c="'+i+'"><i class="wv-tick">✓</i><img src="'+img(i)+'" alt="" width="200" height="200" loading="lazy"><strong>'+c[0]+'</strong><span>'+c[1]+'</span><div class="wv-opts">'+
-        row(i,"성별","g",["여","여자"],["남","남자"])+row(i,"얼굴","f",[1,"나와요"],[0,"안 나와요"])+
-        (EI==="E"?'<div class="wv-row auto"><b>목소리</b><em>내 목소리로 말해요</em></div>':row(i,"목소리","v",[1,"내 목소리"],[0,"AI 목소리"]))+'</div></div>';
+      return '<div class="wv-card'+(i===cur?" on":"")+'" data-c="'+i+'"><i class="wv-tick">✓</i><img src="'+img(i)+'" alt="" width="200" height="200" loading="lazy"><strong>'+c[0]+'</strong><span>'+c[1]+'</span></div>';
     }).join("");
     [].forEach.call(ei.children,function(b){ b.className=b.getAttribute("data-e")===EI?"sel":""; });
+    if(cur>=0){
+      det.className="wv-detail show";
+      det.innerHTML='<h4><em>'+C[cur][0]+'</em> — 세 가지만 더 골라 주세요</h4><div class="wv-rows">'+
+        '<div class="wv-row"><b>성별</b><div>'+bt("g","여","여자")+bt("g","남","남자")+'</div></div>'+
+        '<div class="wv-row"><b>얼굴</b><div>'+bt("f",1,"나와요")+bt("f",0,"안 나와요")+'</div></div>'+
+        '<div class="wv-row"><b>목소리</b>'+(EI==="E"?'<p>내 목소리로 말해요</p>':'<div>'+bt("v",1,"내 목소리")+bt("v",0,"AI 목소리")+'</div>')+'</div></div>';
+    }else{ det.className="wv-detail"; det.innerHTML=""; }
     var need=[];
     if(!EI) need.push("편한 쪽");
     if(cur<0) need.push("캐릭터");
     else{ if(S[cur].g===null) need.push("성별"); if(S[cur].f===null) need.push("얼굴"); if(EI!=="E"&&S[cur].v===null) need.push("목소리"); }
     go.disabled=need.length>0;
     go.textContent=saved&&!need.length?"저장했어요 ✓":"이 모습으로 할게요";
-    document.getElementById("wvNeed").textContent=need.length?"아직 안 고른 것: "+need.join(", "):(saved?"이 브라우저에 저장했어요. 다음 단계(Community)는 준비 중이에요.":"");
-    var t=[];
-    if(cur>=0){ var s=S[cur]; t.push(C[cur][0]); if(EI) t.push(EI==="E"?"말하는 게 편해요":"조용히 보여 줘요"); if(s.g!==null) t.push(s.g==="여"?"여자":"남자"); if(s.f!==null) t.push(s.f?"얼굴 나와요":"얼굴 안 나와요"); if(EI==="E") t.push("내 목소리"); else if(s.v!==null) t.push(s.v?"내 목소리":"AI 목소리"); }
-    else t.push("아직 고르지 않았어요");
+    document.getElementById("wvNeed").textContent=need.length?"아직 안 고른 것: "+need.join(", "):(saved?"이 브라우저에 저장했어요. 다음 단계(Community)는 준비 중이에요.":"다 골랐어요. 버튼을 눌러 저장해 주세요.");
+    var t=[], s=cur>=0?S[cur]:null;
+    if(s) t.push(C[cur][0]);
+    if(EI) t.push(EI==="E"?"말하는 게 편해요":"조용히 보여 줘요");
+    if(s){ if(s.g!==null) t.push(s.g==="여"?"여자":"남자"); if(s.f!==null) t.push(s.f?"얼굴 나와요":"얼굴 안 나와요"); if(EI==="E") t.push("내 목소리"); else if(s.v!==null) t.push(s.v?"내 목소리":"AI 목소리"); }
+    if(!t.length) t.push("아직 고르지 않았어요");
     document.getElementById("wvChips").innerHTML=t.map(function(x){ return "<u>"+x+"</u>"; }).join("");
+    document.getElementById("wvState").textContent=saved&&!need.length?"모습을 정했어요":"세우는 중";
   }
-  grid.addEventListener("click",function(e){
-    var b=e.target.closest("button"), c=e.target.closest(".wv-card"); if(!c) return;
-    cur=+c.getAttribute("data-c"); saved=false;
-    if(b){ var k=b.getAttribute("data-k"), v=b.getAttribute("data-v"); S[cur][k]=k==="g"?v:+v; }
-    draw();
-  });
+  grid.addEventListener("click",function(e){ var c=e.target.closest(".wv-card"); if(!c) return; var n=+c.getAttribute("data-c"); if(n!==cur){ cur=n; saved=false; } draw(); });
+  det.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||cur<0) return; var k=b.getAttribute("data-k"), v=b.getAttribute("data-v"); S[cur][k]=k==="g"?v:+v; saved=false; draw(); });
   ei.addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ EI=b.getAttribute("data-e"); saved=false; draw(); } });
   go.addEventListener("click",function(){
     if(go.disabled||cur<0) return;
