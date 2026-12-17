@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-18",
+    "title": "",
+    "desc": "온라인 매출은 오프라인 한 번에서 시작됐습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797543284600_cfhgd_1218_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797543284604_ecki6_1218_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797543284608_x1vml_1218_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797543284613_j1dfn_1218_B_04_news3.png"
+      }
+    ],
+    "no": 63,
+    "imgtop": 0.106,
+    "ogimg": "images/1797543284717_2xvfm_og-63.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-16",
     "title": "",
     "desc": "4달러 양동이 옆에서 13달러 양동이가 완판됐습니다",
