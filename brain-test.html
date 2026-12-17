@@ -402,7 +402,10 @@
   .wv{scroll-margin-top:150px;}
   .wv-h{font-size:25px; font-weight:700; margin:0 0 4px;} .wv-h em{font-style:normal; color:var(--purple-bright);}
   .wv-lead{font-size:16px; color:var(--text-dim); margin:0 0 18px;}
-  .wv-steps{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  .wv-steps{display:grid; grid-template-columns:repeat(4,1fr); gap:10px 28px;}
+  /* 칸 사이 화살표 — 순서대로 가는 단계라는 표시(2026-12-17 대표님). 휴대폰(두 줄)에서는 줄이 바뀌는 2→3 사이는 뺀다 */
+  .wv-steps > *{position:relative;}
+  .wv-steps > *:not(:last-child)::after{content:"›"; position:absolute; right:-28px; top:50%; width:28px; transform:translateY(-54%); text-align:center; font-size:26px; font-weight:700; line-height:1; color:var(--purple-bright); pointer-events:none;}
   .wv-steps > *{border:1px solid var(--border); border-radius:16px; padding:13px 16px; background:rgba(255,255,255,.02); font:inherit; text-align:left; color:inherit;}
   .wv-steps button{cursor:pointer;}
   .wv-steps .done{border-color:rgba(232,184,94,.5); background:rgba(232,184,94,.06);} .wv-steps .done small, .wv-steps .done b{color:var(--gold-soft);}
@@ -504,7 +507,7 @@
     .dright{grid-column:1; grid-template-columns:minmax(0,1fr);}
   }
   @media(max-width:760px){
-    .wv{padding:18px 14px;} .wv-h{font-size:22px;} .wv-steps{grid-template-columns:1fr 1fr;} .wv-ei{grid-template-columns:1fr;} .wv-form{grid-template-columns:minmax(0,1fr);} .wv-f.wide{grid-column:auto;} .wv-guide{grid-template-columns:minmax(0,1fr);}
+    .wv{padding:18px 14px;} .wv-h{font-size:22px;} .wv-steps{grid-template-columns:1fr 1fr; gap:10px 24px;} .wv-steps > *:not(:last-child)::after{right:-24px; width:24px;} .wv-steps > *:nth-child(2)::after{content:none;} .wv-ei{grid-template-columns:1fr;} .wv-form{grid-template-columns:minmax(0,1fr);} .wv-f.wide{grid-column:auto;} .wv-guide{grid-template-columns:minmax(0,1fr);}
     .wv-q h3 span{display:block; margin:4px 0 0;}
     .wv-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .wv-card.on{transform:none;}
     .wv-rows{grid-template-columns:1fr;} .wv-foot{flex-direction:column; align-items:stretch;} .wv-go{width:100%;}
