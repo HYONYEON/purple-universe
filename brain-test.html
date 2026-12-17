@@ -578,9 +578,11 @@ if(EMBED){
     <!-- 단계 1 · 기본 정보 (여섯 항목). 적은 글은 이 브라우저에만 저장(pu_brain_basic_v1), 캡처 그림은 미리보기만 -->
     <div id="wvS1">
       <div class="wv-form">
+        <!-- 맨 처음 고르는 것(2026-12-17 대표님): 자영업자 / 셀러 / 프리랜서. 고른 값에 따라 위치 필수 여부와 Commerce 안내 글이 달라진다 -->
+        <div class="wv-f wide"><b>어떤 일을 하세요? <em>필수</em></b><small>자영업자는 매장 운영, 셀러는 온라인 판매, 프리랜서는 내 기술로 일하는 분이에요.</small><div class="wv-multi" id="wvB_kind"><button type="button" data-v="자영업자">자영업자</button><button type="button" data-v="셀러">셀러</button><button type="button" data-v="프리랜서">프리랜서</button></div></div>
         <div class="wv-f"><label for="wvB_name">가게 이름 <em>필수</em></label><input type="text" id="wvB_name" maxlength="40" placeholder="예: 달빛 베이커리" autocomplete="off"></div>
         <div class="wv-f"><label for="wvB_biz">업종, 파는 것 <em>필수</em></label><input type="text" id="wvB_biz" maxlength="60" placeholder="예: 동네 빵집, 소금빵과 케이크" autocomplete="off"></div>
-        <div class="wv-f"><label for="wvB_area">위치 <em>필수</em> <i>동까지 적어 주세요</i></label><input type="text" id="wvB_area" maxlength="60" placeholder="예: 서울 마포구 망원동" autocomplete="off"></div>
+        <div class="wv-f"><label for="wvB_area">위치 <em id="wvB_areaReq">필수</em> <i id="wvB_areaTip">동까지 적어 주세요</i></label><input type="text" id="wvB_area" maxlength="60" placeholder="예: 서울 마포구 망원동" autocomplete="off"></div>
         <div class="wv-f"><b>인스타그램 프로필 캡처 <i>선택</i></b>
           <div class="wv-cap"><label for="wvB_cap">캡처 화면 올리기</label><input type="file" id="wvB_cap" accept="image/*" hidden><button type="button" id="wvB_capPaste">붙여넣기</button><img id="wvB_capImg" alt="" hidden><span id="wvB_capNote">캡처해서 올리거나, 복사한 뒤 붙여넣어 주세요</span></div></div>
         <div class="wv-f wide"><label for="wvB_links">홈페이지와 그 밖의 링크 <i>선택</i></label><small>네이버 플레이스, 스마트스토어, 블로그 등을 한 줄에 하나씩 적어 주세요.</small><textarea id="wvB_links" rows="2" maxlength="600" placeholder="https://"></textarea></div>
@@ -626,7 +628,7 @@ if(EMBED){
     <div id="wvS4">
       <div class="wv-q"><h3>매출 목표와 키울 방향</h3></div>
       <div class="wv-f wv-one"><label for="wvM">매출과 목표, 앞으로 키우고 싶은 것을 편하게 적어 주세요. <em>필수</em></label><small>이런 걸 적어 주시면 좋아요.</small>
-        <ul class="wv-guide"><li>지금 매출과 손님 수 (대략이어도 돼요)</li><li>목표 숫자 (월 매출, 테이블 회전, 하루 예약 수)</li><li>손님 한 분이 보통 쓰는 금액</li><li>지금 하고 있는 홍보 (인스타그램, 플레이스, 광고)</li><li>앞으로 넓히고 싶은 것 (2호점, 온라인 판매, 새 메뉴)</li></ul>
+        <ul class="wv-guide"><li>지금 매출과 손님 수 (대략이어도 돼요)</li><li id="wvMGoal">목표 숫자 (월 매출, 테이블 회전, 하루 예약 수)</li><li>손님 한 분이 보통 쓰는 금액</li><li>지금 하고 있는 홍보 (인스타그램, 플레이스, 광고)</li><li id="wvMGrow">앞으로 넓히고 싶은 것 (2호점, 온라인 판매, 새 메뉴)</li></ul>
         <textarea id="wvM" rows="7" maxlength="1500" placeholder="예: 지금 월 매출은 1,500만 원쯤이고 하루 40분 정도 오세요. 목표는 월 3천만 원, 하루 예약 20명이에요. 홍보는 인스타그램만 하고 있고, 내년엔 온라인 주문도 열고 싶어요."></textarea></div>
       <div class="wv-f" style="margin-top:18px;"><b>콘텐츠를 본 손님이 어디로 오면 좋겠나요? <em>필수</em> <i>여러 개 골라도 돼요</i></b><div class="wv-multi" id="wvM5"><button type="button" data-v="매장 방문">매장 방문</button><button type="button" data-v="예약">예약</button><button type="button" data-v="네이버 플레이스">네이버 플레이스</button><button type="button" data-v="문의">문의</button></div></div>
       <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button></div>
@@ -1480,6 +1482,12 @@ async function share(id, title){
   function el(id){ return document.getElementById(id); }
   function trim(v){ return String(v==null?"":v).replace(/^\s+|\s+$/g,""); }
   function val(k){ return trim(el("wvB_"+k).value); }
+  /* 하는 일(자영업자 / 셀러 / 프리랜서): 하나만 고른다. 매장이 있는 자영업자만 위치가 필수 */
+  var KIND={ "자영업자":["목표 숫자 (월 매출, 테이블 회전, 하루 예약 수)","앞으로 넓히고 싶은 것 (2호점, 온라인 판매, 새 메뉴)"],
+             "셀러":["목표 숫자 (월 매출, 하루 주문 수, 재구매율)","앞으로 넓히고 싶은 것 (새 상품, 입점할 곳, 자사몰)"],
+             "프리랜서":["목표 숫자 (월 수입, 한 달 문의 수, 건당 단가)","앞으로 넓히고 싶은 것 (새 서비스, 강의, 팀 꾸리기)"] };
+  function kind(){ var b=el("wvB_kind").querySelector(".sel"); return b?b.getAttribute("data-v"):""; }
+  function areaNeed(){ return kind()!=="셀러"&&kind()!=="프리랜서"; }
   /* 단계 번호: 1 기본 정보 · 2 강점 · 3 캐릭터 고르기(2와 3이 화면의 '2 · Contents') · 4 Community · 5 Commerce.
      질문 단계(2 · 4 · 5)는 답변 칸 하나(text)이고 MIN자 넘게 적어야 넘어간다. 예전에 여섯 칸(q1~q6)으로 저장된 답은 한 칸으로 이어 붙여 불러온다 */
   var P={ s:{key:"pu_brain_strength_v1", box:"wvQ", need:"wvQNeed", go:"wvQGo", ok:false},
@@ -1505,7 +1513,9 @@ async function share(id, title){
     var t=el("wvSteps").children, c2=step===2||step===3, d2=P.s.ok&&saved;
     function tile(i,on,done){ t[i].className=on?"now":(done?"done":""); t[i].firstChild.textContent=(i+1)+(on?" · 지금 차례":(done?" · 적었어요":"")); }
     tile(0,step===1,bSaved); tile(1,c2,d2); tile(2,step===4,P.c.ok); tile(3,step===5,P.m.ok);
-    var n=[]; if(!val("name")) n.push("가게 이름"); if(!val("biz")) n.push("업종"); if(!val("area")) n.push("위치");
+    var n=[]; if(!kind()) n.push("하는 일"); if(!val("name")) n.push("가게 이름"); if(!val("biz")) n.push("업종"); if(areaNeed()&&!val("area")) n.push("위치");
+    el("wvB_areaReq").hidden=!areaNeed(); el("wvB_areaTip").textContent=areaNeed()?"동까지 적어 주세요":"선택";
+    var kg=KIND[kind()]||KIND["자영업자"]; el("wvMGoal").textContent=kg[0]; el("wvMGrow").textContent=kg[1];
     el("wvBGo").disabled=n.length>0;
     el("wvBNeed").textContent=n.length?"아직 안 적은 것: "+n.join(", "):"다 적었어요. 다음으로 넘어가요.";
     ["s","c"].forEach(function(k){ var o=P[k], x=lack(o); el(o.go).disabled=!!x; el(o.need).textContent=x||tip(o,"좋아요. 다음으로 넘어가요."); });
@@ -1517,7 +1527,7 @@ async function share(id, title){
     el("wvCus").textContent=P.c.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
     var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
     el("wvMsg").textContent=dn===4?"다 적었어요. 한 줄 정리는 준비 중이에요.":"네 단계를 다 적으면 정해져요";
-    el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.name,B.biz,B.area].join(" · "):"";
+    el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.kind,B.name,B.biz,B.area].filter(Boolean).join(" · "):"";
   }
   function top(){ el("p-world").scrollIntoView({behavior:"smooth",block:"start"}); }
   function keep(k,next){
@@ -1527,6 +1537,8 @@ async function share(id, title){
     drawStep();
   }
   FLD.forEach(function(k){ el("wvB_"+k).value=B[k]||""; });
+  [].forEach.call(el("wvB_kind").children,function(b){ if(b.getAttribute("data-v")===B.kind) b.className="sel"; });
+  el("wvB_kind").addEventListener("click",function(e){ var t=e.target.closest("button"); if(!t) return; [].forEach.call(this.children,function(b){ b.className=b===t?"sel":""; }); drawStep(); });
   ["wvS1","wvS2a","wvS3"].forEach(function(id){ el(id).addEventListener("input",drawStep); });
   el("wvS4").addEventListener("input",function(){ P.m.just=false; drawStep(); });
   el("wvM5").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ b.className=b.className==="sel"?"":"sel"; P.m.just=false; drawStep(); } });
@@ -1559,7 +1571,7 @@ async function share(id, title){
   });
   el("wvBGo").addEventListener("click",function(){
     if(this.disabled) return;
-    FLD.forEach(function(k){ B[k]=val(k); });
+    FLD.forEach(function(k){ B[k]=val(k); }); B.kind=kind();
     try{ localStorage.setItem(BKEY,JSON.stringify(B)); }catch(e){}
     bSaved=true; step=P.s.ok?3:2; drawStep(); top();
   });
