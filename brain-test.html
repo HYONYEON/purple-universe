@@ -439,6 +439,14 @@
   .wv-pop h3{font-size:23px; line-height:1.4; margin:0 0 12px; word-break:keep-all;}
   .wv-pop p{font-size:17px; line-height:1.7; color:var(--purple-pale); margin:0 0 22px; word-break:keep-all;}
   .wv-pop .wv-go{width:100%;}
+  /* 맨 처음 고르는 대분류 카드(자영업자 / 셀러 / 프리랜서). 그림: images/brain-kind-shop · seller · free.png(캔바, 작은 미리보기) */
+  .wv-kind{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:640px; margin-top:6px;}
+  .wv-kind button{font:inherit; color:var(--text); background:#08050F; border:2px solid var(--border); border-radius:18px; padding:10px 8px 14px; cursor:pointer; text-align:center; position:relative;}
+  .wv-kind img{display:block; width:100%; max-width:150px; height:auto; margin:0 auto 6px; border-radius:12px; pointer-events:none;}
+  .wv-kind strong{display:block; font-size:18px; font-weight:700;}
+  .wv-kind span{display:block; font-size:14.5px; color:var(--text-dim); margin-top:2px; word-break:keep-all;}
+  .wv-kind button.sel{border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,184,94,.18);}
+  .wv-kind button.sel::after{content:"✓"; position:absolute; top:8px; right:10px; width:26px; height:26px; line-height:26px; border-radius:50%; background:var(--gold); color:#1A1206; font-weight:700; font-size:15px;}
   .wv-back{margin-top:18px;} .wv-back button{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
   .wv-q{margin-top:22px;}
   .wv-q h3{font-size:20px; font-weight:700; margin:0 0 12px;}
@@ -579,7 +587,7 @@ if(EMBED){
     <div id="wvS1">
       <div class="wv-form">
         <!-- 맨 처음 고르는 것(2026-12-17 대표님): 자영업자 / 셀러 / 프리랜서. 고른 값에 따라 위치 필수 여부, 질문 · 안내 · 예시의 말(가게/손님 ↔ 상품/고객 ↔ 내 일/고객), 캐릭터 이름과 한마디가 달라진다(스크립트의 T) -->
-        <div class="wv-f wide"><b>어떤 일을 하세요? <em>필수</em></b><small>자영업자는 매장 운영, 셀러는 온라인 판매, 프리랜서는 내 기술로 일하는 분이에요.</small><div class="wv-multi" id="wvB_kind"><button type="button" data-v="자영업자">자영업자</button><button type="button" data-v="셀러">셀러</button><button type="button" data-v="프리랜서">프리랜서</button></div></div>
+        <div class="wv-f wide"><b>어떤 일을 하세요? <em>필수</em></b><div class="wv-kind" id="wvB_kind"><button type="button" data-v="자영업자"><img src="images/brain-kind-shop.png" alt="" width="200" height="200"><strong>자영업자</strong><span>매장을 운영해요</span></button><button type="button" data-v="셀러"><img src="images/brain-kind-seller.png" alt="" width="200" height="200"><strong>셀러</strong><span>온라인으로 팔아요</span></button><button type="button" data-v="프리랜서"><img src="images/brain-kind-free.png" alt="" width="200" height="200"><strong>프리랜서</strong><span>내 기술로 일해요</span></button></div></div>
         <div class="wv-f"><label for="wvB_name"><span id="wvT_nameL">가게 이름</span> <em>필수</em></label><input type="text" id="wvB_name" maxlength="40" placeholder="예: 달빛 베이커리" autocomplete="off"></div>
         <div class="wv-f"><label for="wvB_biz"><span id="wvT_bizL">업종, 파는 것</span> <em>필수</em></label><input type="text" id="wvB_biz" maxlength="60" placeholder="예: 동네 빵집, 소금빵과 케이크" autocomplete="off"></div>
         <div class="wv-f"><label for="wvB_area">위치 <em id="wvB_areaReq">필수</em> <i id="wvB_areaTip">동까지 적어 주세요</i></label><input type="text" id="wvB_area" maxlength="60" placeholder="예: 서울 마포구 망원동" autocomplete="off"></div>
