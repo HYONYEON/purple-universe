@@ -418,7 +418,7 @@
   .wv-f input[type=text]::placeholder, .wv-f textarea::placeholder{color:var(--text-faint);}
   .wv-f input[type=text]:focus, .wv-f textarea:focus{border-color:var(--purple-bright); box-shadow:0 0 0 3px rgba(124,77,255,.18);}
   .wv-cap{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
-  .wv-cap label{display:inline-block; margin:0; font-size:16px; font-weight:600; color:var(--purple-pale); border:1.5px dashed var(--border-strong); border-radius:14px; padding:12px 18px; cursor:pointer;}
+  .wv-cap label, .wv-cap button{font-family:inherit; background:none; display:inline-block; margin:0; font-size:16px; font-weight:600; color:var(--purple-pale); border:1.5px dashed var(--border-strong); border-radius:14px; padding:12px 18px; cursor:pointer;}
   .wv-cap img{height:64px; width:auto; border-radius:10px; border:1px solid var(--border-strong);}
   .wv-cap span{font-size:14.5px; color:var(--text-dim);}
   .wv-shop{font-size:15.5px; color:var(--text-dim); margin:-6px 0 12px;}
@@ -577,7 +577,7 @@ if(EMBED){
         <div class="wv-f"><label for="wvB_biz">업종, 파는 것</label><input type="text" id="wvB_biz" maxlength="60" placeholder="예: 동네 빵집, 소금빵과 케이크" autocomplete="off"></div>
         <div class="wv-f"><label for="wvB_area">위치 <i>동까지 적어 주세요</i></label><input type="text" id="wvB_area" maxlength="60" placeholder="예: 서울 마포구 망원동" autocomplete="off"></div>
         <div class="wv-f"><b>인스타그램 프로필 캡처 <i>선택</i></b>
-          <div class="wv-cap"><label for="wvB_cap">캡처 화면 올리기</label><input type="file" id="wvB_cap" accept="image/*" hidden><img id="wvB_capImg" alt="" hidden><span id="wvB_capNote">내 프로필 화면을 캡처해서 올려 주세요</span></div></div>
+          <div class="wv-cap"><label for="wvB_cap">캡처 화면 올리기</label><input type="file" id="wvB_cap" accept="image/*" hidden><button type="button" id="wvB_capPaste">붙여넣기</button><img id="wvB_capImg" alt="" hidden><span id="wvB_capNote">캡처해서 올리거나, 복사한 뒤 붙여넣어 주세요</span></div></div>
         <div class="wv-f wide"><label for="wvB_links">홈페이지와 그 밖의 링크 <i>없으면 비워 두세요</i></label><small>네이버 플레이스, 스마트스토어, 블로그 등을 한 줄에 하나씩 적어 주세요.</small><textarea id="wvB_links" rows="2" maxlength="600" placeholder="https://"></textarea></div>
         <div class="wv-f wide"><label for="wvB_posts">게시물 · 영상 링크 <i>선택</i></label><small>잘 나온 게시물이나 영상 2~3개를 한 줄에 하나씩 적어 주세요.</small><textarea id="wvB_posts" rows="2" maxlength="600" placeholder="https://"></textarea></div>
       </div>
@@ -1533,10 +1533,24 @@ async function share(id, title){
   el("wvPopOk").addEventListener("click",popOff);
   el("wvPop").addEventListener("click",function(e){ if(e.target===this) popOff(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") popOff(); });
-  el("wvB_cap").addEventListener("change",function(){
-    var f=this.files&&this.files[0], im=el("wvB_capImg"); if(!f) return;
-    im.src=URL.createObjectURL(f); im.hidden=false;
+  function capShow(f){
+    var im=el("wvB_capImg"); im.src=URL.createObjectURL(f); im.hidden=false;
     el("wvB_capNote").textContent="미리보기만 돼요. 아직 저장되지는 않아요.";
+  }
+  el("wvB_cap").addEventListener("change",function(){ var f=this.files&&this.files[0]; if(f) capShow(f); });
+  /* 캡처 붙여넣기(2026-12-17 대표님): 기본 정보 화면이 보일 때 Ctrl+V(⌘V)로 그림을 붙이면 미리보기. 글 붙여넣기는 건드리지 않는다 */
+  document.addEventListener("paste",function(e){
+    if(step!==1||!el("p-world").offsetParent) return;
+    var it=(e.clipboardData&&e.clipboardData.items)||[];
+    for(var i=0;i<it.length;i++){ if(it[i].kind==="file"&&it[i].type.indexOf("image/")===0){ var f=it[i].getAsFile(); if(f){ e.preventDefault(); capShow(f); } return; } }
+  });
+  el("wvB_capPaste").addEventListener("click",function(){
+    var note=el("wvB_capNote"), no=function(){ note.textContent="복사한 그림을 찾지 못했어요. 캡처를 복사한 뒤 Ctrl+V(맥은 ⌘V)를 눌러 주세요."; };
+    if(!(navigator.clipboard&&navigator.clipboard.read)) return no();
+    navigator.clipboard.read().then(function(list){
+      for(var i=0;i<list.length;i++){ var ty=list[i].types.filter(function(x){ return x.indexOf("image/")===0; })[0]; if(ty) return list[i].getType(ty).then(capShow); }
+      no();
+    }).catch(no);
   });
   el("wvBGo").addEventListener("click",function(){
     if(this.disabled) return;
