@@ -413,6 +413,8 @@
   .wv-f.wide{grid-column:1/3;}
   .wv-f label, .wv-f > b{display:block; font-size:17px; font-weight:700; margin-bottom:4px;}
   .wv-f label i, .wv-f > b i{font-style:normal; font-size:14px; font-weight:500; color:var(--text-faint); margin-left:6px;}
+  /* 필수 = 밝은 보라 알약, 선택 = 흐린 글씨(2026-12-17 대표님). 빨강(오류처럼 보임) · 금색(확정 전용)은 쓰지 않는다 */
+  .wv-f label em, .wv-f > b em{font-style:normal; font-size:14px; font-weight:700; color:#A98BFF; border:1.5px solid #A98BFF; border-radius:999px; padding:1px 9px; margin-left:8px; white-space:nowrap; vertical-align:2px;}
   .wv-f small{display:block; font-size:14.5px; color:var(--text-dim); margin-bottom:8px;}
   .wv-f input[type=text], .wv-f textarea{width:100%; font:inherit; font-size:17px; color:var(--text); background:var(--bg-alt); border:1.5px solid var(--border); border-radius:14px; padding:13px 16px; outline:none; resize:vertical;}
   .wv-f input[type=text]::placeholder, .wv-f textarea::placeholder{color:var(--text-faint);}
@@ -573,12 +575,12 @@ if(EMBED){
     <!-- 단계 1 · 기본 정보 (여섯 항목). 적은 글은 이 브라우저에만 저장(pu_brain_basic_v1), 캡처 그림은 미리보기만 -->
     <div id="wvS1">
       <div class="wv-form">
-        <div class="wv-f"><label for="wvB_name">가게 이름</label><input type="text" id="wvB_name" maxlength="40" placeholder="예: 달빛 베이커리" autocomplete="off"></div>
-        <div class="wv-f"><label for="wvB_biz">업종, 파는 것</label><input type="text" id="wvB_biz" maxlength="60" placeholder="예: 동네 빵집, 소금빵과 케이크" autocomplete="off"></div>
-        <div class="wv-f"><label for="wvB_area">위치 <i>동까지 적어 주세요</i></label><input type="text" id="wvB_area" maxlength="60" placeholder="예: 서울 마포구 망원동" autocomplete="off"></div>
+        <div class="wv-f"><label for="wvB_name">가게 이름 <em>필수</em></label><input type="text" id="wvB_name" maxlength="40" placeholder="예: 달빛 베이커리" autocomplete="off"></div>
+        <div class="wv-f"><label for="wvB_biz">업종, 파는 것 <em>필수</em></label><input type="text" id="wvB_biz" maxlength="60" placeholder="예: 동네 빵집, 소금빵과 케이크" autocomplete="off"></div>
+        <div class="wv-f"><label for="wvB_area">위치 <em>필수</em> <i>동까지 적어 주세요</i></label><input type="text" id="wvB_area" maxlength="60" placeholder="예: 서울 마포구 망원동" autocomplete="off"></div>
         <div class="wv-f"><b>인스타그램 프로필 캡처 <i>선택</i></b>
           <div class="wv-cap"><label for="wvB_cap">캡처 화면 올리기</label><input type="file" id="wvB_cap" accept="image/*" hidden><button type="button" id="wvB_capPaste">붙여넣기</button><img id="wvB_capImg" alt="" hidden><span id="wvB_capNote">캡처해서 올리거나, 복사한 뒤 붙여넣어 주세요</span></div></div>
-        <div class="wv-f wide"><label for="wvB_links">홈페이지와 그 밖의 링크 <i>없으면 비워 두세요</i></label><small>네이버 플레이스, 스마트스토어, 블로그 등을 한 줄에 하나씩 적어 주세요.</small><textarea id="wvB_links" rows="2" maxlength="600" placeholder="https://"></textarea></div>
+        <div class="wv-f wide"><label for="wvB_links">홈페이지와 그 밖의 링크 <i>선택</i></label><small>네이버 플레이스, 스마트스토어, 블로그 등을 한 줄에 하나씩 적어 주세요.</small><textarea id="wvB_links" rows="2" maxlength="600" placeholder="https://"></textarea></div>
         <div class="wv-f wide"><label for="wvB_posts">게시물 · 영상 링크 <i>선택</i></label><small>잘 나온 게시물이나 영상 2~3개를 한 줄에 하나씩 적어 주세요.</small><textarea id="wvB_posts" rows="2" maxlength="600" placeholder="https://"></textarea></div>
       </div>
       <div class="wv-foot"><small id="wvBNeed"></small><button class="wv-go" id="wvBGo" type="button">다음 · Contents →</button></div>
@@ -587,7 +589,7 @@ if(EMBED){
     <!-- 단계 2 · Contents ① 딱 하나의 강점 — 큰 질문 하나 + 답변 칸 하나, 여섯 질문은 안내 글로(2026-12-17 대표님). 답은 이 브라우저에만 저장(pu_brain_strength_v1) -->
     <div id="wvS2a">
       <div class="wv-q"><h3>내가 남들보다 잘하는 딱 하나의 강점</h3></div>
-      <div class="wv-f wv-one"><label for="wvQ">사장님 가게가 남들보다 잘하는 걸 편하게 적어 주세요.</label><small>이런 걸 적어 주시면 좋아요.</small>
+      <div class="wv-f wv-one"><label for="wvQ">사장님 가게가 남들보다 잘하는 걸 편하게 적어 주세요. <em>필수</em></label><small>이런 걸 적어 주시면 좋아요.</small>
         <ul class="wv-guide"><li>가장 많이 팔리는 것</li><li>손님이 우리 가게를 고르는 이유</li><li>단골이 자주 하는 칭찬</li><li>남들은 귀찮아서 안 하는데 꼭 하는 것</li><li>몇 년 했고 얼마나 해 봤는지 (숫자로)</li><li>돈이 돼도 절대 하지 않는 것</li></ul>
         <textarea id="wvQ" rows="7" maxlength="1500" placeholder="예: 소금빵이 제일 많이 나가요. 아침 7시에 갓 구운 빵이 나와서 출근길 손님이 많아요. 8년 동안 반죽을 하루 숙성하는 건 한 번도 거른 적이 없어요."></textarea></div>
       <div class="wv-foot"><small id="wvQNeed"></small><button class="wv-go" id="wvQGo" type="button">다음 · 비춰지고 싶은 모습 →</button></div>
@@ -611,7 +613,7 @@ if(EMBED){
     <!-- 단계 3 · Community ③ 뾰족하게 모을 고객 — 큰 질문 하나 + 답변 칸 하나. 답은 이 브라우저에만 저장(pu_brain_customer_v1) -->
     <div id="wvS3">
       <div class="wv-q"><h3>정말 뾰족하게 모을 고객</h3></div>
-      <div class="wv-f wv-one"><label for="wvC">지금 오는 손님과, 더 왔으면 하는 손님을 편하게 적어 주세요.</label><small>이런 걸 적어 주시면 좋아요.</small>
+      <div class="wv-f wv-one"><label for="wvC">지금 오는 손님과, 더 왔으면 하는 손님을 편하게 적어 주세요. <em>필수</em></label><small>이런 걸 적어 주시면 좋아요.</small>
         <ul class="wv-guide"><li>단골 한 사람 (나이대, 하는 일, 오는 때)</li><li>그분이 처음 오게 된 계기</li><li>손님들이 자꾸 묻는 질문</li><li>오기 전에 망설이는 것</li><li>더 왔으면 하는 손님</li><li>굳이 안 오셔도 되는 손님</li></ul>
         <textarea id="wvC" rows="7" maxlength="1500" placeholder="예: 30대 직장인이 출근길 8시쯤 가장 많이 와요. 인스타그램에서 소금빵 영상을 보고 처음 오신 분이 많고, 주차 되냐는 질문을 제일 많이 받아요."></textarea></div>
       <div class="wv-foot"><small id="wvCNeed"></small><button class="wv-go" id="wvCGo" type="button">다음 · Commerce →</button></div>
@@ -620,10 +622,10 @@ if(EMBED){
     <!-- 단계 4 · Commerce ④ 1년 내내 할 말 한 줄 — 큰 질문 하나 + 답변 칸 하나, '어디로 오면 좋겠나'만 버튼. 답은 이 브라우저에만 저장(pu_brain_message_v1) -->
     <div id="wvS4">
       <div class="wv-q"><h3>1년 내내 할 말 한 줄</h3></div>
-      <div class="wv-f wv-one"><label for="wvM">손님에게 1년 내내 하고 싶은 말을 편하게 적어 주세요.</label><small>이런 걸 적어 주시면 좋아요.</small>
-        <ul class="wv-guide"><li>이 일을 시작한 이유 (실제 있었던 일)</li><li>손님이 얻어 갔으면 하는 것</li><li>손님에게 딱 한마디</li><li>지금 가장 밀고 싶은 메뉴</li><li>1년 뒤 가게 모습 (숫자나 장면)</li></ul>
-        <textarea id="wvM" rows="7" maxlength="1500" placeholder="예: 아이가 먹을 빵을 굽다가 가게까지 열었어요. 손님이 내일 아침을 기다리게 되면 좋겠어요. 지금은 소금빵을 가장 알리고 싶어요."></textarea></div>
-      <div class="wv-f" style="margin-top:18px;"><b>콘텐츠를 본 손님이 어디로 오면 좋겠나요? <i>여러 개 골라도 돼요</i></b><div class="wv-multi" id="wvM5"><button type="button" data-v="매장 방문">매장 방문</button><button type="button" data-v="예약">예약</button><button type="button" data-v="네이버 플레이스">네이버 플레이스</button><button type="button" data-v="문의">문의</button></div></div>
+      <div class="wv-f wv-one"><label for="wvM">손님에게 하고 싶은 말과 가게의 목표를 편하게 적어 주세요. <em>필수</em></label><small>이런 걸 적어 주시면 좋아요.</small>
+        <ul class="wv-guide"><li>이 일을 시작한 이유 (실제 있었던 일)</li><li>손님이 얻어 갔으면 하는 것</li><li>손님에게 딱 한마디</li><li>지금 가장 밀고 싶은 메뉴</li><li>1년 뒤 가게 모습</li><li>목표 숫자 (월 매출, 테이블 회전, 하루 예약 수)</li></ul>
+        <textarea id="wvM" rows="7" maxlength="1500" placeholder="예: 아이가 먹을 빵을 굽다가 가게까지 열었어요. 손님이 내일 아침을 기다리게 되면 좋겠어요. 지금은 소금빵을 가장 알리고 싶어요. 목표는 월 매출 3천만 원, 하루 예약 20명이에요."></textarea></div>
+      <div class="wv-f" style="margin-top:18px;"><b>콘텐츠를 본 손님이 어디로 오면 좋겠나요? <em>필수</em> <i>여러 개 골라도 돼요</i></b><div class="wv-multi" id="wvM5"><button type="button" data-v="매장 방문">매장 방문</button><button type="button" data-v="예약">예약</button><button type="button" data-v="네이버 플레이스">네이버 플레이스</button><button type="button" data-v="문의">문의</button></div></div>
       <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button></div>
     </div>
 
