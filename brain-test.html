@@ -379,7 +379,7 @@
     transition:transform .28s ease, box-shadow .28s ease, opacity .28s ease, border-color .28s ease;}
   .wv-card img{width:100%; max-width:190px; aspect-ratio:1/1; display:block; margin:0 auto 10px; border-radius:14px; mix-blend-mode:lighten;}
   .wv-card strong{display:block; font-size:20px; font-weight:700; margin-bottom:4px;}
-  .wv-card > span{font-size:16px; color:var(--purple-pale);}
+  .wv-card > span{display:block; font-size:16px; line-height:1.65; color:var(--purple-pale);}
   .wv-tick{position:absolute; top:12px; right:12px; width:30px; height:30px; border-radius:50%; background:var(--gold); color:#08050F; font-style:normal; font-weight:700; line-height:30px; display:none;}
   .wv-card.on .wv-tick{display:block;}
   .wv-card.on, .wv-card.hot{transform:translateY(-10px) scale(1.04); z-index:2; border-color:transparent;
@@ -419,12 +419,6 @@
   .wv-need{display:block; margin-top:10px; font-size:16px; color:var(--text-dim);}
   .wv-go{background:var(--purple); color:#fff; border:0; border-radius:14px; font:inherit; font-size:19px; font-weight:700; padding:16px 28px; cursor:pointer;}
   .wv-go:disabled{background:#2A2140; color:#8E86A8; cursor:default;}
-  /* 넓은 화면: 여덟 장을 한 줄에 */
-  @media(min-width:1600px){
-    .wv-grid{grid-template-columns:repeat(8,minmax(0,1fr)); gap:12px;}
-    .wv-card{padding:14px 12px;} .wv-card strong{font-size:18px;} .wv-card > span{font-size:15px;}
-    .wv-row{grid-template-columns:1fr 1fr;} .wv-row b{grid-column:1/3;} .wv-row.auto em{grid-column:1/3;}
-  }
   @media(max-width:900px){ .wv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} }
   @media(max-width:760px){
     .wv h2{font-size:24px;} .wv-sub{font-size:17px;} .wv-ei{grid-template-columns:1fr; margin-bottom:30px;} .wv-ei button{font-size:17px;}
@@ -486,7 +480,7 @@ if(EMBED){
     <h2>카메라 앞에서 어느 쪽이 편하세요?</h2>
     <div class="wv-ei" id="wvEi"><button type="button" data-e="E">사람들 앞에서 말하는 게 편해요</button><button type="button" data-e="I">조용히 보여 주는 게 편해요</button></div>
     <h2>어떤 모습으로 기억되고 싶나요?</h2>
-    <p class="wv-sub">내 채널의 캐릭터예요. 하나만 골라 주세요.</p>
+    <p class="wv-sub">손님이 나를 두고 하는 한마디예요. 하나만 골라 주세요.</p>
     <div class="wv-grid" id="wvGrid"></div>
     <div class="wv-pick"><p>내가 고른 모습<span class="wv-chips" id="wvChips"></span><span class="wv-need" id="wvNeed"></span></p><button class="wv-go" id="wvGo" type="button">이 모습으로 할게요</button></div>
   </section>
@@ -1249,14 +1243,14 @@ async function share(id, title){
 })();
 </script>
 <script>
-/* (3C) 세계관 구축 — 캐릭터 고르기 (시험용). 고른 값은 이 브라우저에만 저장(pu_brain_world_v1) */
+/* (3C) 세계관 구축 — 캐릭터 고르기 (시험용). 고른 값은 이 브라우저에만 저장(pu_brain_world_v2) */
 (function(){
-  var C=[["친근한 옆집 사장님","수다 떨듯 편하게","여"],["꼼꼼한 전문가","믿고 물어볼 수 있게","남"],["조용한 장인","말보다 손으로","남"],["유쾌한 예능형","일단 웃기게","남"],["솔직한 장사 일기","실패도 숨기지 않고","여"],["감성 큐레이터","분위기로 기억되게","여"],["동네 터줏대감","우리 동네 사람으로","남"],["손님이 주인공","나보다 손님을 앞에","여"]];
-  var KEY="pu_brain_world_v1", S=C.map(function(){return{g:null,f:null,v:null};}), cur=-1, EI="", saved=false;
+  var C=[["이 분야의 찐 고수","“그 집은 믿고 맡겨”<br>“설명 들으면 바로 이해돼”<br>“손놀림부터 달라”","남",3],["정 많은 동네 사장님","“거기 사장님 참 좋아”<br>“갈 때마다 날 기억해 줘”<br>“속 얘기까지 다 해 줘”","여",1],["유쾌한 분위기 메이커","“거기 영상은 웃겨서 봐”<br>“사장님 보러 가는 집이야”<br>“보고 나면 기분이 좋아져”","남",4],["감각 있는 취향가","“거긴 감성이 미쳤어”<br>“사진 찍으러 또 가”<br>“고르는 눈이 남달라”","여",6]];
+  var KEY="pu_brain_world_v2", S=C.map(function(){return{g:null,f:null,v:null};}), cur=-1, EI="", saved=false;
   var grid=document.getElementById("wvGrid"), ei=document.getElementById("wvEi"), go=document.getElementById("wvGo");
   if(!grid||!ei||!go) return;
   try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&o.c>=0&&o.c<C.length){ cur=o.c; EI=o.ei||""; S[cur]={g:o.g,f:o.f,v:o.v}; saved=true; } }catch(e){}
-  function img(i){ return "images/brain-char-c"+(i+1)+(S[i].g===null||S[i].g===C[i][2]?"":"_b")+".png"; }
+  function img(i){ return "images/brain-char-c"+C[i][3]+(S[i].g===null||S[i].g===C[i][2]?"":"_b")+".png"; }
   function row(i,label,key,a,b){
     var s=S[i][key];
     function bt(val,txt){ return '<button type="button" data-k="'+key+'" data-v="'+val+'" class="'+(s!==null&&String(s)===String(val)?"sel":"")+'">'+txt+'</button>'; }
