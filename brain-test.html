@@ -694,16 +694,16 @@ if(EMBED){
 
     <!-- 단계 2 · Contents ① 딱 하나의 강점 — 큰 질문 하나 + 답변 칸 하나, 여섯 질문은 안내 글로(2026-12-17 대표님). 답은 이 브라우저에만 저장(pu_brain_strength_v1) -->
     <div id="wvS2a">
+    <p class="wv-back"><button type="button" id="wvToS">← 비춰지고 싶은 모습 다시 고르기</button></p>
       <div class="wv-q"><h3>내가 남들보다 잘하는 딱 하나의 강점</h3></div>
       <div class="wv-f wv-one"><label for="wvQ"><span id="wvT_qL">사장님 가게가 남들보다 잘하는 걸 적어 주세요.</span> <em>필수</em></label><small class="wv-more">구체적으로 적어 주실수록 더 정확한 답변이 나와요.</small><small>이런 걸 적어 주시면 좋아요.</small>
         <ul class="wv-guide" id="wvQG"><li>가장 많이 팔리는 것</li><li>손님이 우리 가게를 고르는 이유</li><li>단골이 자주 하는 칭찬</li><li>남들은 귀찮아서 안 하는데 꼭 하는 것</li><li>몇 년 했고 얼마나 해 봤는지 (숫자로)</li><li>돈이 돼도 절대 하지 않는 것</li></ul>
         <textarea id="wvQ" rows="7" maxlength="1500" placeholder="예: 소금빵이 제일 많이 나가요. 아침 7시에 갓 구운 빵이 나와서 출근길 손님이 많아요. 8년 동안 반죽을 하루 숙성하는 건 한 번도 거른 적이 없어요."></textarea></div>
-      <div class="wv-foot"><small id="wvQNeed"></small><button class="wv-go" id="wvQGo" type="button">다음 · 비춰지고 싶은 모습 →</button></div>
+      <div class="wv-foot"><small id="wvQNeed"></small><button class="wv-go" id="wvQGo" type="button">다음 · Community →</button></div>
     </div>
 
     <!-- 단계 2 · Contents ② 비춰지고 싶은 모습 — 캐릭터 고르기 -->
     <div id="wvS2">
-    <p class="wv-back"><button type="button" id="wvToS">← 강점 질문 다시 보기</button></p>
     <div class="wv-q">
       <h3>카메라 앞에서 어느 쪽이 편하세요?</h3>
       <div class="wv-ei" id="wvEi"><button type="button" data-e="E">사람들 앞에서 말하는 게 편해요</button><button type="button" data-e="I">조용히 보여 주는 게 편해요</button></div>
@@ -713,7 +713,7 @@ if(EMBED){
       <div class="wv-grid" id="wvGrid"></div>
       <div class="wv-detail" id="wvDetail"></div>
     </div>
-    <div class="wv-foot"><small id="wvNeed"></small><button class="wv-go" id="wvGo" type="button">다음 · Community →</button></div>
+    <div class="wv-foot"><small id="wvNeed"></small><button class="wv-go" id="wvGo" type="button">다음 · 딱 하나의 강점 →</button></div>
     </div>
 
     <!-- 단계 3 · Community ③ 뾰족하게 모을 고객 — 큰 질문 하나 + 답변 칸 하나. 답은 이 브라우저에만 저장(pu_brain_customer_v1) -->
@@ -1592,7 +1592,7 @@ async function share(id, title){
     if(go.disabled||cur<0) return;
     var s=S[cur];
     try{ localStorage.setItem(KEY,JSON.stringify({c:cur,name:C[cur][0],ei:EI,g:s.g,f:s.f,v:EI==="E"?1:s.v})); saved=true; }catch(e){}
-    draw(); step=4; drawStep();
+    draw(); step=3; drawStep();
     el("p-world").scrollIntoView({behavior:"smooth",block:"start"});
   });
   /* 단계 1 · 기본 정보 — 글은 이 브라우저에만 저장(pu_brain_basic_v1). 캡처 그림은 저장하지 않고 미리보기만 */
@@ -1617,8 +1617,8 @@ async function share(id, title){
   }
   function kind(){ var b=el("wvB_kind").querySelector(".sel"); return b?b.getAttribute("data-v"):""; }
   function areaNeed(){ return kind()!=="셀러"&&kind()!=="프리랜서"; }
-  /* 단계 번호: 1 기본 정보 · 2 강점 · 3 캐릭터 고르기(2와 3이 화면의 '2 · Contents') · 4 Community · 5 Commerce.
-     질문 단계(2 · 4 · 5)는 답변 칸 하나(text)이고 MIN자 넘게 적어야 넘어간다. 예전에 여섯 칸(q1~q6)으로 저장된 답은 한 칸으로 이어 붙여 불러온다 */
+  /* 단계 번호: 1 기본 정보 · 2 캐릭터 고르기 · 3 강점(2와 3이 화면의 '2 · Contents'. 2026-12-18 대표님: 캐릭터를 먼저 고르고 강점을 적는다) · 4 Community · 5 Commerce.
+     질문 단계(3 · 4 · 5)는 답변 칸 하나(text)이고 MIN자 넘게 적어야 넘어간다. 예전에 여섯 칸(q1~q6)으로 저장된 답은 한 칸으로 이어 붙여 불러온다 */
   var P={ s:{key:"pu_brain_strength_v1", box:"wvQ", need:"wvQNeed", go:"wvQGo", ok:false},
           c:{key:"pu_brain_customer_v1", box:"wvC", need:"wvCNeed", go:"wvCGo", ok:false},
           m:{key:"pu_brain_message_v1",  box:"wvM", need:"wvMNeed", go:"wvMGo", ok:false, just:false} };
@@ -1630,7 +1630,7 @@ async function share(id, title){
     el(o.box).value=t||""; o.ok=!!trim(t);
     if(k==="m") o.to0=to;
   });
-  try{ var bo=JSON.parse(localStorage.getItem(BKEY)||"null"); if(bo&&bo.name){ B=bo; bSaved=true; step=!P.s.ok?2:(!saved?3:(!P.c.ok?4:5)); } }catch(e){}
+  try{ var bo=JSON.parse(localStorage.getItem(BKEY)||"null"); if(bo&&bo.name){ B=bo; bSaved=true; step=!saved?2:(!P.s.ok?3:(!P.c.ok?4:5)); } }catch(e){}
   function mTo(){ return [].filter.call(el("wvM5").children,function(b){ return b.className==="sel"; }).map(function(b){ return b.getAttribute("data-v"); }).join(" · "); }
   function lack(o){ var n=trim(el(o.box).value).length; return n?"":"구체적으로 적어 주세요."; }
   function tip(o,ok){ return trim(el(o.box).value).length<MIN?"길게 적을수록 더 잘 맞아요. 이대로 넘어가도 돼요.":ok; }
@@ -1638,7 +1638,7 @@ async function share(id, title){
   var GKEY="pu_brain_guide_seen_v1", gSeen=false; try{ gSeen=!!localStorage.getItem(GKEY); }catch(e){}
   function popOff(){ if(el("wvPop").hidden) return; el("wvPop").hidden=true; gSeen=true; try{ localStorage.setItem(GKEY,"1"); }catch(e){} }
   function drawStep(){
-    el("wvS1").hidden=step!==1; el("wvS2a").hidden=step!==2; el("wvS2").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
+    el("wvS1").hidden=step!==1; el("wvS2").hidden=step!==2; el("wvS2a").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
     var t=el("wvSteps").children, c2=step===2||step===3, d2=P.s.ok&&saved;
     function tile(i,on,done){ t[i].className=on?"now":(done?"done":""); t[i].firstChild.textContent=(i+1)+(on?" · 지금 차례":(done?" · 적었어요":"")); }
     tile(0,step===1,bSaved); tile(1,c2,d2); tile(2,step===4,P.c.ok); tile(3,step===5,P.m.ok);
@@ -1647,7 +1647,7 @@ async function share(id, title){
     el("wvBGo").disabled=n.length>0;
     el("wvBNeed").textContent=n.length?"아직 안 적은 것: "+n.join(", "):"다 적었어요. 다음으로 넘어가요.";
     ["s","c"].forEach(function(k){ var o=P[k], x=lack(o); el(o.go).disabled=!!x; el(o.need).textContent=x||tip(o,"좋아요. 다음으로 넘어가요."); });
-    if(!gSeen&&(step===2||step===4||step===5)&&el("wvPop").hidden){ el("wvPop").hidden=false; el("wvPopOk").focus(); }
+    if(!gSeen&&(step===3||step===4||step===5)&&el("wvPop").hidden){ el("wvPop").hidden=false; el("wvPopOk").focus(); }
     var x=lack(P.m)||(mTo()?"":tk().who+"이 어디로 오면 좋을지도 골라 주세요.");
     el("wvMGo").disabled=!!x; el("wvMGo").textContent=P.m.just&&!x?"저장했어요 ✓":"세계관 다 적었어요";
     el("wvMNeed").textContent=x||(P.m.just?"이 브라우저에 저장했어요. 네 칸을 한 줄씩 정리해 주는 기능은 준비 중이에요.":tip(P.m,"좋아요. 버튼을 눌러 저장해 주세요."));
@@ -1655,7 +1655,7 @@ async function share(id, title){
     el("wvCus").textContent=P.c.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
     var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
     el("wvMsg").textContent=dn===4?"다 적었어요. 한 줄 정리는 준비 중이에요.":"네 단계를 다 적으면 정해져요";
-    var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:[-1,-1,1,0,2,3][step], bx=sl[0]&&sl[0].parentNode;
+    var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:[-1,-1,0,1,2,3][step], bx=sl[0]&&sl[0].parentNode;
     [].forEach.call(sl,function(e,i){ e.classList.toggle("cur",i===ci); }); if(bx) bx.classList.toggle("foc",ci>=0);
     el("wvDoneGo").hidden=dn!==4; el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
     el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.kind,B.name,B.biz,B.area].filter(Boolean).join(" · "):"";
@@ -1691,10 +1691,10 @@ async function share(id, title){
   ["wvS1","wvS2a","wvS3"].forEach(function(id){ el(id).addEventListener("input",drawStep); });
   el("wvS4").addEventListener("input",function(){ P.m.just=false; drawStep(); });
   el("wvM5").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ b.className=b.className==="sel"?"":"sel"; P.m.just=false; drawStep(); } });
-  el("wvQGo").addEventListener("click",function(){ if(!this.disabled) keep("s",3); });
+  el("wvQGo").addEventListener("click",function(){ if(!this.disabled) keep("s",4); });
   el("wvCGo").addEventListener("click",function(){ if(!this.disabled) keep("c",5); });
   el("wvMGo").addEventListener("click",function(){ if(!this.disabled) keep("m",0); });
-  el("wvSteps").addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b){ var n=b.getAttribute("data-s"); step=n==="1"?1:(n==="3"?4:(n==="4"?5:(P.s.ok?3:2))); drawStep(); } });
+  el("wvSteps").addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b){ var n=b.getAttribute("data-s"); step=n==="1"?1:(n==="3"?4:(n==="4"?5:(saved?3:2))); drawStep(); } });
   el("wvToS").addEventListener("click",function(){ step=2; drawStep(); });
   el("wvPopOk").addEventListener("click",popOff);
   el("wvPop").addEventListener("click",function(e){ if(e.target===this) popOff(); });
@@ -1722,7 +1722,7 @@ async function share(id, title){
     if(this.disabled) return;
     FLD.forEach(function(k){ B[k]=val(k); }); B.kind=kind();
     try{ localStorage.setItem(BKEY,JSON.stringify(B)); }catch(e){}
-    bSaved=true; step=P.s.ok?3:2; drawStep(); top();
+    bSaved=true; step=saved?3:2; drawStep(); top();
   });
   applyKind();
   drawStep();
