@@ -485,6 +485,16 @@
   .pl-card li{position:relative; padding-left:22px; font-size:15.5px; line-height:1.5; color:var(--purple-pale); word-break:keep-all;}
   .pl-card li::before{content:""; position:absolute; left:2px; top:7px; width:10px; height:5px; border-left:2px solid #A98BFF; border-bottom:2px solid #A98BFF; transform:rotate(-45deg);}
   .pl-badge{position:absolute; top:20px; right:16px; padding:2px 12px; border-radius:999px; background:linear-gradient(118deg,#C6A06A,#F4E6BC 46%,#C9A46E); color:#2B1F0D; font-size:14px; font-weight:700; font-style:normal;}
+  .pl-cmpT{margin:26px 0 0; text-align:center; font-size:20px;}
+  .pl-cmp{margin:12px 4px 0; overflow-x:auto; border-radius:18px; border:1px solid rgba(169,139,255,.22); background:#100B1E;}
+  .pl-cmp table{width:100%; border-collapse:collapse;}
+  .pl-cmp th, .pl-cmp td{padding:12px 10px; text-align:center; font-size:15.5px; border-bottom:1px solid rgba(169,139,255,.14); white-space:nowrap;}
+  .pl-cmp tr:last-child td{border-bottom:0;}
+  .pl-cmp thead th{font-size:16.5px; color:var(--text);}
+  .pl-cmp td{color:var(--text);} .pl-cmp td:first-child, .pl-cmp th:first-child{text-align:left; padding-left:20px; color:var(--purple-pale);}
+  .pl-cmp .ok{display:inline-block; width:12px; height:7px; border-left:2px solid #A98BFF; border-bottom:2px solid #A98BFF; transform:translateY(-3px) rotate(-45deg);}
+  .pl-cmp .no{color:rgba(169,139,255,.35);}
+  .pl-cmp tbody tr:first-child td:not(:first-child){color:var(--gold-soft); font-weight:700;}
   .pl-note{margin:16px 0 0; text-align:center; font-size:15px; color:var(--purple-pale); opacity:.7;}
   @media(hover:hover){
     .pl-cards:has(.pl-card:hover) .pl-card:not(:hover){opacity:.45;}
@@ -501,6 +511,8 @@
     .pl-pop{padding:12px;} .pl-box{padding:26px 0 18px; max-height:calc(100vh - 24px);} .pl-box h3{font-size:21px; padding:0 44px; margin-bottom:14px;}
     .pl-cards{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding:6px 18px 10px; -webkit-overflow-scrolling:touch;}
     .pl-card{flex:0 0 78%; scroll-snap-align:center;}
+    .pl-cmpT{font-size:19px; margin-top:20px;} .pl-cmp{margin:10px 14px 0;} .pl-cmp th, .pl-cmp td{padding:11px 8px; font-size:15px;}
+    .pl-cmp td:first-child, .pl-cmp th:first-child{position:sticky; left:0; z-index:1; padding-left:12px; background:#100B1E; box-shadow:1px 0 0 rgba(169,139,255,.2); white-space:normal; min-width:128px; max-width:128px; word-break:keep-all;}
   }
   .wv .wv-f .wv-warn{font-size:17px; line-height:1.6; color:var(--text); background:rgba(124,77,255,.14); border:1.5px solid var(--purple); border-radius:14px; padding:12px 16px; margin:8px 0 14px; word-break:keep-all;}
   .wv-warn strong{color:#fff; font-weight:700; text-decoration:underline; text-underline-offset:4px;}
@@ -1713,6 +1725,8 @@ async function share(id, title){
     <button class="pl-x" id="plX" type="button" aria-label="닫기">×</button>
     <h3 id="plPopT">플랜을 골라 보세요</h3>
     <div class="pl-cards"><div class="pl-card"><h4>무료</h4><p class="pl-one">처음 한번 써 보고 싶은 분</p><b class="pl-price">회원가입 후 이용</b><span class="pl-btn now">지금 이용 중</span><p class="pl-grp">써 볼 수 있는 것</p><ul><li>브레인 부스트 3회</li><li>벤치마킹 계정 추천</li><li>꼭 봐야 할 콘텐츠</li><li>30일 액션리스트</li></ul></div><div class="pl-card"><h4>스탠다드</h4><p class="pl-one">혼자 꾸준히 올리고 싶은 분</p><b class="pl-price">월 19,900원</b><span class="pl-btn">준비 중이에요</span><p class="pl-grp">무료의 모든 기능 +</p><ul><li>매월 브레인 부스트 10회</li><li>VOD 강의 20강</li><li>완강 시 프라이빗 피드백</li><li>레퍼런스 창고 게시판</li></ul></div><div class="pl-card"><i class="pl-badge">추천</i><h4>Pro</h4><p class="pl-one">피드백 받으며 빨리 늘고 싶은 분</p><b class="pl-price">월 99,000원</b><span class="pl-btn">준비 중이에요</span><p class="pl-grp">스탠다드의 모든 기능 +</p><ul><li>매월 브레인 부스트 30회</li><li>Pro 전용 강의</li><li>유튜브 라이브 피드백</li><li>Pro 전용 게시판</li></ul></div><div class="pl-card"><h4>Elite</h4><p class="pl-one">옆에서 챙겨 주길 원하는 분</p><b class="pl-price">월 349,000원</b><span class="pl-btn">준비 중이에요</span><p class="pl-grp">Pro의 모든 기능 +</p><ul><li>브레인 부스트 무제한</li><li>전담 매니저 피드백</li><li>두 리더의 1:1 줌코칭</li><li>최신 자료 최우선 공유</li><li>Elite 전용 게시판</li></ul></div></div>
+    <h4 class="pl-cmpT">한눈에 비교하기</h4>
+    <div class="pl-cmp"><table><thead><tr><th></th><th>무료</th><th>스탠다드</th><th>Pro</th><th>Elite</th></tr></thead><tbody><tr><td>가격</td><td>무료</td><td>월 19,900원</td><td>월 99,000원</td><td>월 349,000원</td></tr><tr><td>브레인 부스트</td><td>3회</td><td>매월 10회</td><td>매월 30회</td><td>무제한</td></tr><tr><td>벤치마킹 계정 추천 · 액션리스트</td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>VOD 강의 20강</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>완강 시 프라이빗 피드백</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>레퍼런스 창고 게시판</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>Pro 전용 강의</td><td class="no">–</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>유튜브 라이브 피드백</td><td class="no">–</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>Pro 전용 게시판</td><td class="no">–</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>전담 매니저 피드백</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>두 리더의 1:1 줌코칭</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>최신 자료 최우선 공유</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td></tr><tr><td>Elite 전용 게시판</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td><i class="ok" aria-label="있음"></i></td></tr></tbody></table></div>
     <p class="pl-note">곧 열려요 · 구성과 가격은 바뀔 수 있어요.</p>
   </div>
 </div>
