@@ -561,6 +561,8 @@
   .wv-det ul{list-style:none; margin:10px 0 0; padding:0;}
   .wv-det li{display:flex; gap:10px; font-size:16px; line-height:1.6; color:var(--text-dim); padding:6px 0; word-break:keep-all;}
   .wv-det li b{flex:none; min-width:46px; font-weight:700; color:var(--purple-bright);}
+  .wv-det li.wv-acc{display:block; padding:10px 0;} .wv-acc .wv-chips{margin:0 0 6px;} .wv-acc .wv-chips u{font-size:14.5px;}
+  .wv-det > small{display:block; font-size:14.5px; color:var(--text-faint); margin-top:8px;}
   @media(max-width:720px){ .wv-lrow{flex-direction:column;} .wv-lrow textarea{flex:none; width:100%;} .wv-re{align-self:flex-start; padding:9px 14px;} }
   .wv-q h3{font-size:20px; font-weight:700; margin:0 0 12px;}
   .wv-q h3 span{font-size:15px; font-weight:400; color:var(--text-dim); margin-left:8px;}
@@ -678,7 +680,7 @@ if(EMBED){
     <h1 class="dlogo"><em>콘텐츠 브레인</em><span>무료</span></h1>
     <div class="dtop-r">
       <span class="chip" id="visitChip" style="display:none;"></span>
-      <div class="dmeter">무료 브레인 부스트 <i></i><b>3 / 3회 남음</b></div>
+      <div class="dmeter">무료 브레인 부스트 <i id="dMeterI"></i><b id="dMeterB">3 / 3회 남음</b></div>
       <button class="dcta" id="dCta" type="button">요금제 보기</button>
     </div>
   </section>
@@ -698,7 +700,7 @@ if(EMBED){
     <div class="wv-steps" id="wvSteps"><button type="button" data-s="1"><small>1</small><b>기본 정보</b></button><button type="button" data-s="2"><small>2</small><b>Contents</b></button><button type="button" data-s="3"><small>3</small><b>Community</b></button><button type="button" data-s="4"><small>4</small><b>Commerce</b></button></div>
 
     <!-- 단계 1 · 기본 정보 (여섯 항목). 적은 글은 이 브라우저에만 저장(pu_brain_basic_v1), 캡처 그림은 미리보기만 -->
-    <p class="wv-back" id="wvToLP" hidden style="margin:0 0 4px;"><button type="button" id="wvToL">결과지 보기 →</button></p>
+    <p class="wv-back" id="wvToLP" hidden style="margin:14px 0 4px;"><button type="button" id="wvToL">결과지 보기 →</button></p>
     <div id="wvS1">
       <div class="wv-form">
         <!-- 맨 처음 고르는 것(2026-12-17 대표님): 자영업자 / 셀러 / 프리랜서. 고른 값에 따라 위치 필수 여부, 질문 · 안내 · 예시의 말(가게/손님 ↔ 상품/고객 ↔ 내 일/고객), 캐릭터 이름과 한마디가 달라진다(스크립트의 T) -->
@@ -775,8 +777,25 @@ if(EMBED){
       <details class="wv-det" open><summary>끌어낸 강점</summary><ul id="wvLStr"></ul></details>
       <details class="wv-det"><summary>찐팬 1000명은 이런 분들</summary><ul id="wvLFan"></ul></details>
       <details class="wv-det"><summary>불편해하는 것 · 원하는 것<i>추정</i></summary><ul id="wvLPain"></ul></details>
-      <div class="wv-foot"><small id="wvLNeed"></small><button class="wv-go" id="wvLGo" type="button">이대로 확정</button><button class="wv-go" id="wvDoneGo" type="button" hidden>브레인 부스트로 가기 →</button></div>
+      <div class="wv-foot"><small id="wvLNeed"></small><button class="wv-go" id="wvLGo" type="button">이대로 확정</button><button class="wv-go" id="wvDoneGo" type="button" hidden>2단계 부스트로 가기 →</button></div>
       <p class="wv-back"><button type="button" id="wvLFix" hidden>다시 고치기</button></p>
+      </div>
+    </div>
+    <!-- 단계 7 · 2단계 부스트(2026-12-18 대표님 '2단계 만들어'): 마케팅·브랜딩 전략 · 벤치마킹할 계정(이름 없이 태그만 — 대표님이 분류한 목록이 생기면 채움) · 참고할 콘텐츠 · 30일 액션리스트. 전부 예시 글. 받았다는 표시는 pu_brain_boost2_v1 -->
+    <div id="wvS6" hidden>
+      <div id="wvB2">
+        <div class="wv-q"><h3>2단계 부스트 · 내 마케팅 전략</h3></div>
+        <p class="wv-lnote">결과지를 바탕으로 전략, 볼 계정과 콘텐츠, 30일 동안 할 일을 정리해 드려요.</p>
+        <div class="wv-foot"><small>무료 부스트 3회 중 두 번째예요.</small><button class="wv-go" id="wvB2Go" type="button">2단계 부스트 받기</button></div>
+      </div>
+      <div id="wvPlan" hidden>
+      <div class="wv-q"><h3>내 마케팅 전략</h3></div>
+      <p class="wv-lnote">지금은 예시 글이에요. 곧 내 결과지로 만들어 드려요.</p>
+      <details class="wv-det" open><summary>마케팅 · 브랜딩 전략</summary><ul id="wvPSt"></ul></details>
+      <details class="wv-det"><summary>벤치마킹할 계정<i>준비 중</i></summary><small>추천 계정은 준비 중이에요. 지금은 어떤 계정을 보여 드릴지만 나와요.</small><ul id="wvPAc"></ul></details>
+      <details class="wv-det"><summary>참고할 콘텐츠</summary><ul id="wvPCt"></ul></details>
+      <details class="wv-det"><summary>30일 액션리스트</summary><ul id="wvPD30"></ul></details>
+      <div class="wv-foot"><small>무료 부스트가 한 번 남았어요.</small><button class="wv-go" id="wvP3Go" type="button">3단계 부스트로 가기 →</button></div>
       </div>
     </div>
 
@@ -884,7 +903,7 @@ if(EMBED){
     </div>
     <div class="dr-box gold">
       <h3>세계관을 다 세우면</h3>
-      <p>무료 브레인 부스트 세 번이 열려요. 벤치마킹 계정 추천부터 같이 가요.</p>
+      <p>무료 브레인 부스트 세 번이 열려요. 1단계 결과지부터 같이 가요.</p>
     </div>
   </aside>
   </div>
@@ -1684,13 +1703,24 @@ async function share(id, title){
   function popOff(){ if(el("wvPop").hidden) return; el("wvPop").hidden=true; gSeen=true; try{ localStorage.setItem(GKEY,"1"); }catch(e){} }
   /* 한 줄 정리(단계 6): 지금은 예시 글(자영업자 것은 2026-12-18 지시문 초안으로 오퍼스가 낸 결과 그대로, 셀러 · 프리랜서는 클로드가 지은 것). 줄마다 다시 뽑기 LMAX번, 확정하면 금색. AI를 붙이면 EX 자리에 받아 온 글을 넣는다 */
   var LKEY="pu_brain_lines_v1", L=null, LMAX=2; try{ L=JSON.parse(localStorage.getItem(LKEY)||"null"); }catch(e){}
-  var EX={"자영업자":{who:["8년 단골", "옆 동네 빵집 사장", "마포 상권 마케터", "사기 전 망설이는 손님", "깐깐한 빵 비평가"],str:[["4.9", "전날 저녁 반죽을 하루 냉장 숙성하는 일을 8년 동안 한 번도 거르지 않았어요. 고수라는 말을 숫자로 보여 줄 수 있어요."], ["4.8", "남은 빵은 다음 날 팔지 않고 저녁에 근처 복지관에 보내요. 여기 빵은 늘 오늘 구운 빵이라는 믿음이 생겨요."], ["4.7", "단골들이 속이 편하고 다음 날 먹어도 안 질기다고 해요. 개량제를 안 쓴다는 점과 함께 말할 수 있어요."], ["4.7", "손님 얼굴 보면 뭐 사 가시는지 거의 기억해요. 매일 오는 동네 가게가 되고 싶은 마음과 딱 맞아요."]],fan:["아침 7시 반, 망원역으로 출근하기 전에 아침거리를 빨리 사 가야 하는 사람", "혼자 살면서 빵을 사 두고 이틀에 걸쳐 먹는데, 다음 날 질겨질까 걱정인 사람", "주말 아침 아이 먹일 식빵을 고르며 뭐가 들어갔는지 신경 쓰는 동네 부모"],pain:[["불편", "오후에 가면 소금빵이 다 팔리고 없어서 허탕 칠 때가 있어요."], ["불편", "빵 먹고 속이 더부룩한 날이 있어서 아무 빵이나 사기 망설여져요."], ["불편", "출근길이라 줄이 길면 그냥 지나칠 수밖에 없어요."], ["원해요", "내 몫 소금빵을 미리 맡아 두고 아침에 바로 받아 가고 싶어요."], ["원해요", "주말 식빵을 정해진 날에 집에서 받아 보고 싶어요."], ["원해요", "오늘 몇 시에 무슨 빵이 나오는지 미리 알고 싶어요."]],s:["8년 동안 하루도 안 거른 하루 숙성 소금빵", "전날 반죽해 하루 재운 소금빵, 오후 3시면 끝나요", "다음 날 먹어도 안 질기고 속이 편한 소금빵"],c:["망원역 가는 길에 아침을 사 가는 출근 직장인", "매일 아침 같은 빵을 사 가는 망원동 혼자 사는 분", "주말 아침 아이와 식빵 사러 오는 동네 부모님"],m:["오늘 구운 빵은 오늘만 팔아요", "8년째 하루도 안 거른 하루 숙성, 그래서 속이 편해요", "어제 반죽해 오늘 굽고, 남으면 복지관으로 보내요"]},
-          "셀러":{who:["살림 10년 차 주부", "같은 물건을 파는 경쟁 셀러", "쇼핑몰 MD", "첫 자취 대학생", "깐깐한 리뷰어"],str:[["4.9", "팔기 전에 석 달을 직접 써 봐요. 후기가 아니라 경험으로 말할 수 있어요."], ["4.8", "안 좋았던 물건은 왜 안 파는지까지 말해요. 그게 믿음이 돼요."], ["4.7", "사용법을 손글씨로 적어 보내요. 물건보다 사람이 기억에 남아요."]],fan:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부", "싼 것 여러 번보다 좋은 것 한 번을 사고 싶은 사람", "광고 같은 후기에 지쳐 진짜 써 본 사람의 말을 찾는 사람"],pain:[["불편", "후기가 다 좋다고만 해서 뭘 믿어야 할지 모르겠어요."], ["불편", "사 놓고 안 쓰는 살림 도구가 서랍에 쌓여요."], ["원해요", "내 주방 크기에 맞는지 미리 알고 싶어요."], ["원해요", "오래 쓰면 어떻게 되는지 보고 싶어요."]],s:["직접 석 달 써 보고 버틴 살림 도구만 파는 가게","10년 차 주부가 고른, 설거지가 쉬운 그릇","하나를 팔아도 사용법을 손글씨로 적어 보내는 곳"],c:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부","첫 자취 살림을 제대로 고르고 싶은 사회 초년생","선물할 살림 도구를 찾는 꼼꼼한 사람"],m:["써 보고 좋았던 것만 팔아요","살림이 쉬워지는 도구만 골라요","오래 쓸 물건만 권해요"]},
-          "프리랜서":{who:["가게를 막 연 사장님", "같은 일을 하는 디자이너", "간판 가게 사장", "지나가던 손님", "브랜드 컨설턴트"],str:[["4.9", "동네 가게 로고만 200건 넘게 했어요. 작은 가게 사정을 누구보다 잘 알아요."], ["4.8", "첫 상담부터 시안까지 3일. 개업 날짜에 쫓기는 사장님께 가장 큰 장점이에요."], ["4.7", "간판, 메뉴판, 명함까지 한 번에 맞춰요. 따로 맡기는 번거로움이 없어요."]],fan:["개업을 한두 달 앞둔 동네 가게 사장님", "디자인은 잘 모르지만 대충 하고 싶지는 않은 1인 사업자", "큰 회사에 맡기기엔 부담스럽고 말이 통하는 사람을 찾는 사람"],pain:[["불편", "얼마가 드는지, 며칠이 걸리는지 물어봐도 답이 제각각이에요."], ["불편", "시안이 마음에 안 들어도 뭐라고 말해야 할지 모르겠어요."], ["원해요", "우리 가게와 비슷한 곳을 어떻게 했는지 보고 싶어요."], ["원해요", "개업 날까지 다 끝난다는 약속을 받고 싶어요."]],s:["동네 가게 로고만 200건 넘게 만든 디자이너","첫 상담부터 시안까지 3일 안에 드리는 디자이너","간판, 메뉴판, 명함을 한 번에 맞춰 주는 디자이너"],c:["가게를 처음 열어 로고가 급한 동네 사장님","오래된 가게 얼굴을 새로 바꾸고 싶은 사장님","디자인은 몰라도 제대로 하고 싶은 1인 사업자"],m:["작은 가게도 얼굴이 있어야 해요","간판만 봐도 어떤 가게인지 알게 해 드려요","3일이면 가게 얼굴이 생겨요"]}};
+  var EX={"자영업자":{plan:{"st": [["브랜딩", "'오늘 구운 빵은 오늘만 팔아요'를 모든 영상의 끝 문장으로 써요. 한 문장이 가게 이름처럼 기억돼요."], ["마케팅", "새벽 반죽과 오후 3시 품절을 매일 같은 자리에서 찍어 올려요. 꾸준함이 강점이니 올리는 것도 꾸준해야 해요."], ["판매", "'내 몫 맡아 두기' 예약을 열고 프로필 링크에 걸어요. 허탕 치는 불편을 바로 매출로 바꿔요."]], "ac": [[["동네 빵집", "작업 과정", "말 없는 영상"], "새벽 작업을 어떤 순서로 보여 주는지 봐요."], [["1인 가게", "사장님 얼굴", "단골 이야기"], "손님 이야기를 어떻게 한 편으로 만드는지 봐요."], [["정기 배달", "동네 장사", "예약 안내"], "예약과 배달을 어떤 말로 안내하는지 봐요."]], "ct": [["과정", "반죽부터 굽기까지 30초로 줄인 영상. 첫 3초에 완성된 빵을 먼저 보여 주는 순서를 봐요."], ["품절", "'오늘도 다 팔렸어요'를 매일 같은 구도로 찍은 영상. 반복이 믿음이 되는 방식을 봐요."], ["질문", "손님이 자주 묻는 것 하나에 답하는 영상. 한 편에 질문 하나만 다루는 길이를 봐요."]], "d30": [["1주", "새벽 반죽 영상 3편을 찍어요. 끝 문장은 '오늘 구운 빵은 오늘만 팔아요'로 맞춰요."], ["2주", "오후 3시 품절 영상과 복지관에 빵 보내는 영상을 올려요."], ["3주", "'내 몫 맡아 두기' 예약을 열고 안내 영상을 올려요."], ["4주", "가장 반응 좋았던 영상을 다시 찍고, 식빵 정기 배달 신청을 받아 봐요."]]},who:["8년 단골", "옆 동네 빵집 사장", "마포 상권 마케터", "사기 전 망설이는 손님", "깐깐한 빵 비평가"],str:[["4.9", "전날 저녁 반죽을 하루 냉장 숙성하는 일을 8년 동안 한 번도 거르지 않았어요. 고수라는 말을 숫자로 보여 줄 수 있어요."], ["4.8", "남은 빵은 다음 날 팔지 않고 저녁에 근처 복지관에 보내요. 여기 빵은 늘 오늘 구운 빵이라는 믿음이 생겨요."], ["4.7", "단골들이 속이 편하고 다음 날 먹어도 안 질기다고 해요. 개량제를 안 쓴다는 점과 함께 말할 수 있어요."], ["4.7", "손님 얼굴 보면 뭐 사 가시는지 거의 기억해요. 매일 오는 동네 가게가 되고 싶은 마음과 딱 맞아요."]],fan:["아침 7시 반, 망원역으로 출근하기 전에 아침거리를 빨리 사 가야 하는 사람", "혼자 살면서 빵을 사 두고 이틀에 걸쳐 먹는데, 다음 날 질겨질까 걱정인 사람", "주말 아침 아이 먹일 식빵을 고르며 뭐가 들어갔는지 신경 쓰는 동네 부모"],pain:[["불편", "오후에 가면 소금빵이 다 팔리고 없어서 허탕 칠 때가 있어요."], ["불편", "빵 먹고 속이 더부룩한 날이 있어서 아무 빵이나 사기 망설여져요."], ["불편", "출근길이라 줄이 길면 그냥 지나칠 수밖에 없어요."], ["원해요", "내 몫 소금빵을 미리 맡아 두고 아침에 바로 받아 가고 싶어요."], ["원해요", "주말 식빵을 정해진 날에 집에서 받아 보고 싶어요."], ["원해요", "오늘 몇 시에 무슨 빵이 나오는지 미리 알고 싶어요."]],s:["8년 동안 하루도 안 거른 하루 숙성 소금빵", "전날 반죽해 하루 재운 소금빵, 오후 3시면 끝나요", "다음 날 먹어도 안 질기고 속이 편한 소금빵"],c:["망원역 가는 길에 아침을 사 가는 출근 직장인", "매일 아침 같은 빵을 사 가는 망원동 혼자 사는 분", "주말 아침 아이와 식빵 사러 오는 동네 부모님"],m:["오늘 구운 빵은 오늘만 팔아요", "8년째 하루도 안 거른 하루 숙성, 그래서 속이 편해요", "어제 반죽해 오늘 굽고, 남으면 복지관으로 보내요"]},
+          "셀러":{plan:{"st": [["브랜딩", "'써 보고 좋았던 것만 팔아요'를 프로필 첫 줄과 영상 끝 문장으로 맞춰요."], ["마케팅", "석 달 써 본 기록을 1일째, 30일째, 90일째로 나눠 보여 줘요. 후기 대신 경험이 쌓여요."], ["판매", "안 파는 물건과 그 이유를 한 편으로 올려요. 믿음이 생기면 파는 물건이 더 잘 팔려요."]], "ac": [[["살림 도구", "써 본 기록", "비교"], "같은 물건을 오래 쓴 모습을 어떻게 보여 주는지 봐요."], [["1인 셀러", "포장 과정", "손글씨"], "보내는 과정을 어떻게 콘텐츠로 만드는지 봐요."], [["좁은 주방", "정리", "전과 후"], "전과 후를 몇 초 만에 보여 주는지 봐요."]], "ct": [["기록", "같은 그릇을 90일 쓴 뒤 다시 찍은 영상. 처음 모습과 나란히 보여 주는 편집을 봐요."], ["거절", "'이건 안 팔아요' 영상. 이유를 한 가지로만 말하는 방식을 봐요."], ["크기", "좁은 주방에 직접 넣어 보는 영상. 숫자 대신 손으로 크기를 보여 주는 장면을 봐요."]], "d30": [["1주", "지금 파는 물건 3개의 '90일 쓴 모습'을 찍어요."], ["2주", "안 파는 물건과 이유를 한 편 올려요."], ["3주", "손글씨 사용법을 넣어 포장하는 과정을 올려요."], ["4주", "반응 좋았던 물건으로 '우리 집 주방에 넣어 보기' 영상을 찍어요."]]},who:["살림 10년 차 주부", "같은 물건을 파는 경쟁 셀러", "쇼핑몰 MD", "첫 자취 대학생", "깐깐한 리뷰어"],str:[["4.9", "팔기 전에 석 달을 직접 써 봐요. 후기가 아니라 경험으로 말할 수 있어요."], ["4.8", "안 좋았던 물건은 왜 안 파는지까지 말해요. 그게 믿음이 돼요."], ["4.7", "사용법을 손글씨로 적어 보내요. 물건보다 사람이 기억에 남아요."]],fan:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부", "싼 것 여러 번보다 좋은 것 한 번을 사고 싶은 사람", "광고 같은 후기에 지쳐 진짜 써 본 사람의 말을 찾는 사람"],pain:[["불편", "후기가 다 좋다고만 해서 뭘 믿어야 할지 모르겠어요."], ["불편", "사 놓고 안 쓰는 살림 도구가 서랍에 쌓여요."], ["원해요", "내 주방 크기에 맞는지 미리 알고 싶어요."], ["원해요", "오래 쓰면 어떻게 되는지 보고 싶어요."]],s:["직접 석 달 써 보고 버틴 살림 도구만 파는 가게","10년 차 주부가 고른, 설거지가 쉬운 그릇","하나를 팔아도 사용법을 손글씨로 적어 보내는 곳"],c:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부","첫 자취 살림을 제대로 고르고 싶은 사회 초년생","선물할 살림 도구를 찾는 꼼꼼한 사람"],m:["써 보고 좋았던 것만 팔아요","살림이 쉬워지는 도구만 골라요","오래 쓸 물건만 권해요"]},
+          "프리랜서":{plan:{"st": [["브랜딩", "'작은 가게도 얼굴이 있어야 해요'를 모든 작업 소개의 첫 문장으로 써요."], ["마케팅", "작업 하나를 상담, 시안, 간판 달린 날 세 편으로 나눠 올려요. 3일 안에 끝난다는 걸 보여 줘요."], ["판매", "가격과 걸리는 날짜를 표 한 장으로 만들어 프로필에 고정해요. 물어보기 전에 답이 보여요."]], "ac": [[["디자이너", "작업 과정", "전과 후"], "시안이 바뀌는 과정을 어디까지 보여 주는지 봐요."], [["동네 가게", "개업 준비", "사장님 이야기"], "개업 전 사장님이 무엇을 걱정하는지 봐요."], [["1인 사업", "가격 안내", "상담 후기"], "가격과 기간을 어떤 말로 안내하는지 봐요."]], "ct": [["전과 후", "옛 간판과 새 간판을 같은 자리에서 찍은 영상. 설명 없이 차이를 보여 주는 구도를 봐요."], ["과정", "상담 메모가 로고가 되기까지를 빠르게 감은 영상. 길이와 자막 양을 봐요."], ["답변", "'로고는 얼마예요?'에 답하는 영상. 숫자를 먼저 말하는 순서를 봐요."]], "d30": [["1주", "지난 작업 3건의 전과 후 사진을 정리해 올려요."], ["2주", "가격과 기간 표를 만들어 프로필에 고정해요."], ["3주", "작업 하나를 상담부터 간판 다는 날까지 따라가며 찍어요."], ["4주", "개업을 앞둔 사장님이 자주 묻는 것 세 가지에 답하는 영상을 올려요."]]},who:["가게를 막 연 사장님", "같은 일을 하는 디자이너", "간판 가게 사장", "지나가던 손님", "브랜드 컨설턴트"],str:[["4.9", "동네 가게 로고만 200건 넘게 했어요. 작은 가게 사정을 누구보다 잘 알아요."], ["4.8", "첫 상담부터 시안까지 3일. 개업 날짜에 쫓기는 사장님께 가장 큰 장점이에요."], ["4.7", "간판, 메뉴판, 명함까지 한 번에 맞춰요. 따로 맡기는 번거로움이 없어요."]],fan:["개업을 한두 달 앞둔 동네 가게 사장님", "디자인은 잘 모르지만 대충 하고 싶지는 않은 1인 사업자", "큰 회사에 맡기기엔 부담스럽고 말이 통하는 사람을 찾는 사람"],pain:[["불편", "얼마가 드는지, 며칠이 걸리는지 물어봐도 답이 제각각이에요."], ["불편", "시안이 마음에 안 들어도 뭐라고 말해야 할지 모르겠어요."], ["원해요", "우리 가게와 비슷한 곳을 어떻게 했는지 보고 싶어요."], ["원해요", "개업 날까지 다 끝난다는 약속을 받고 싶어요."]],s:["동네 가게 로고만 200건 넘게 만든 디자이너","첫 상담부터 시안까지 3일 안에 드리는 디자이너","간판, 메뉴판, 명함을 한 번에 맞춰 주는 디자이너"],c:["가게를 처음 열어 로고가 급한 동네 사장님","오래된 가게 얼굴을 새로 바꾸고 싶은 사장님","디자인은 몰라도 제대로 하고 싶은 1인 사업자"],m:["작은 가게도 얼굴이 있어야 해요","간판만 봐도 어떤 가게인지 알게 해 드려요","3일이면 가게 얼굴이 생겨요"]}};
   function exs(){ return EX[kind()]||EX["자영업자"]; }
   function lSave(){ try{ localStorage.setItem(LKEY,JSON.stringify(L)); }catch(e){} }
   function lMake(){ if(L&&L.n) return; var x=exs(); L={s:x.s[0],c:x.c[0],m:x.m[0],n:{s:0,c:0,m:0},ok:false}; lSave(); }
   function lFit(){ ["s","c","m"].forEach(function(k){ var i=el("wvL_"+k); if(!i.offsetWidth) return; var h0=i.style.height; i.style.height="auto"; var h=(i.scrollHeight+3)+"px"; i.style.height=h0; if(h!==h0) i.style.height=h; }); }
+  /* 2단계 부스트(단계 7): 예시 글. 받았는지는 B2KEY. 위쪽 '무료 부스트 n / 3회'는 1단계 · 2단계를 받은 만큼 줄어든다(3단계 주제 뽑기와는 아직 안 이어짐) */
+  var B2KEY="pu_brain_boost2_v1", B2=false; try{ B2=!!localStorage.getItem(B2KEY); }catch(e){}
+  function drawPlan(){
+    el("wvB2").hidden=B2; el("wvPlan").hidden=!B2;
+    var left=3-(L?1:0)-(L&&B2?1:0), pc=Math.round(left/3*100);
+    el("dMeterB").textContent=left+" / 3회 남음"; el("dMeterI").style.background="linear-gradient(90deg,var(--gold) "+pc+"%,rgba(232,184,94,.2) "+pc+"%)";
+    if(!B2) return;
+    var x=exs().plan, row=function(r){ return "<li><b>"+r[0]+"</b><span>"+r[1]+"</span></li>"; };
+    el("wvPSt").innerHTML=x.st.map(row).join(""); el("wvPCt").innerHTML=x.ct.map(row).join(""); el("wvPD30").innerHTML=x.d30.map(row).join("");
+    el("wvPAc").innerHTML=x.ac.map(function(r){ return '<li class="wv-acc"><div class="wv-chips wv-who">'+r[0].map(function(t){ return "<u>"+t+"</u>"; }).join("")+"</div><span>"+r[1]+"</span></li>"; }).join("");
+  }
   function drawLines(){
     el("wvB1").hidden=!!L; el("wvSheet").hidden=!L;
     if(!L) return;
@@ -1712,7 +1742,8 @@ async function share(id, title){
     el("wvLNeed").textContent=L.ok?"확정했어요.":(empty?"빈 줄을 채워 주세요.":"직접 고치거나 다시 뽑아도 돼요.");
   }
   function drawStep(){
-    el("wvS1").hidden=step!==1; el("wvS5").hidden=step!==6; el("wvS2").hidden=step!==2; el("wvS2a").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
+    if(step===7&&!(L&&L.ok)) step=6;
+    el("wvS1").hidden=step!==1; el("wvS5").hidden=step!==6; el("wvS6").hidden=step!==7; el("wvS2").hidden=step!==2; el("wvS2a").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
     var t=el("wvSteps").children, c2=step===2||step===3, d2=P.s.ok&&saved;
     function tile(i,on,done){ t[i].className=on?"now":(done?"done":""); t[i].firstChild.textContent=(i+1)+(on?" · 지금 차례":(done?" · 적었어요":"")); }
     tile(0,step===1,bSaved); tile(1,c2,d2); tile(2,step===4,P.c.ok); tile(3,step===5,P.m.ok);
@@ -1730,7 +1761,7 @@ async function share(id, title){
     el("wvCus").textContent=ln?L.c:(P.c.ok?"적었어요. 1단계 부스트에서 정리돼요.":"Community에서 정해요");
     el("wvState").textContent=(dn===4?(L&&L.ok?"확정했어요 · ":"다 적었어요 · "):"세우는 중 · ")+dn+" / 4";
     el("wvMsg").textContent=ln?L.m:(dn===4?"1단계 부스트에서 정해져요":"네 단계를 다 적으면 정해져요");
-    el("wvToLP").hidden=!(dn===4&&step!==6); drawLines();
+    el("wvToLP").hidden=!(dn===4&&step!==6); drawLines(); drawPlan();
     var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:[-1,-1,0,1,2,3][step], bx=sl[0]&&sl[0].parentNode;
     [].forEach.call(sl,function(e,i){ e.classList.toggle("cur",i===ci); }); if(bx) bx.classList.toggle("foc",ci>=0);
     el("wvDoneGo").hidden=!(dn===4&&L&&L.ok); el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
@@ -1762,7 +1793,9 @@ async function share(id, title){
     B.kind=kPick; try{ localStorage.setItem(KKEY,kPick); }catch(e){}
     kOff(); applyKind(); drawStep(); top();
   });
-  el("wvDoneGo").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("topic"); history.replaceState(null,"","#topic"); window.scrollTo({top:0,behavior:"smooth"}); } });
+  el("wvDoneGo").addEventListener("click",function(){ step=7; drawStep(); top(); });
+  el("wvB2Go").addEventListener("click",function(){ B2=true; try{ localStorage.setItem(B2KEY,"1"); }catch(e){} drawStep(); top(); });
+  el("wvP3Go").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("topic"); history.replaceState(null,"","#topic"); window.scrollTo({top:0,behavior:"smooth"}); } });
   el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); if(P.m.ok) step=6; drawStep(); top(); } });
   window.addEventListener("resize",lFit); if(window.ResizeObserver) new ResizeObserver(lFit).observe(el("wvS5"));
   ["wvS1","wvS2a","wvS3"].forEach(function(id){ el(id).addEventListener("input",drawStep); });
