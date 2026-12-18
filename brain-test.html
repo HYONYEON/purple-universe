@@ -551,6 +551,16 @@
   .wv-re{flex:none; font:inherit; font-size:15px; font-weight:600; color:var(--purple-pale); background:none; border:1.5px solid var(--border); border-radius:14px; padding:0 14px; cursor:pointer; white-space:nowrap;}
   .wv-re:hover:not(:disabled){border-color:var(--purple-bright);} .wv-re:disabled{color:var(--text-faint); cursor:default;} .wv-re[hidden]{display:none;}
   #wvS5.ok .wv-lrow textarea{border-color:var(--gold); background:rgba(232,184,94,.07);}
+  .wv-who u{border-color:var(--border); background:none; color:var(--text-dim);}
+  .wv-line > small{display:block; font-size:14.5px; color:var(--text-dim); margin-top:8px;}
+  .wv-det{border-top:1px solid var(--border); padding:15px 0;}
+  .wv-det summary{cursor:pointer; list-style:none; display:flex; align-items:center; font-size:17px; font-weight:700;}
+  .wv-det summary::-webkit-details-marker{display:none;}
+  .wv-det summary::after{content:"+"; margin-left:auto; font-size:22px; font-weight:400; line-height:1; color:var(--purple-pale);} .wv-det[open] summary::after{content:"\2212";}
+  .wv-det summary i{font-style:normal; font-size:13.5px; font-weight:500; color:var(--text-faint); border:1px solid var(--border); border-radius:999px; padding:1px 9px; margin-left:8px;}
+  .wv-det ul{list-style:none; margin:10px 0 0; padding:0;}
+  .wv-det li{display:flex; gap:10px; font-size:16px; line-height:1.6; color:var(--text-dim); padding:6px 0; word-break:keep-all;}
+  .wv-det li b{flex:none; min-width:46px; font-weight:700; color:var(--purple-bright);}
   @media(max-width:720px){ .wv-lrow{flex-direction:column;} .wv-lrow textarea{flex:none; width:100%;} .wv-re{align-self:flex-start; padding:9px 14px;} }
   .wv-q h3{font-size:20px; font-weight:700; margin:0 0 12px;}
   .wv-q h3 span{font-size:15px; font-weight:400; color:var(--text-dim); margin-left:8px;}
@@ -688,7 +698,7 @@ if(EMBED){
     <div class="wv-steps" id="wvSteps"><button type="button" data-s="1"><small>1</small><b>기본 정보</b></button><button type="button" data-s="2"><small>2</small><b>Contents</b></button><button type="button" data-s="3"><small>3</small><b>Community</b></button><button type="button" data-s="4"><small>4</small><b>Commerce</b></button></div>
 
     <!-- 단계 1 · 기본 정보 (여섯 항목). 적은 글은 이 브라우저에만 저장(pu_brain_basic_v1), 캡처 그림은 미리보기만 -->
-    <p class="wv-back" id="wvToLP" hidden style="margin:0 0 4px;"><button type="button" id="wvToL">한 줄 정리 보기 →</button></p>
+    <p class="wv-back" id="wvToLP" hidden style="margin:0 0 4px;"><button type="button" id="wvToL">결과지 보기 →</button></p>
     <div id="wvS1">
       <div class="wv-form">
         <!-- 맨 처음 고르는 것(2026-12-17 대표님): 자영업자 / 셀러 / 프리랜서. 고른 값에 따라 위치 필수 여부, 질문 · 안내 · 예시의 말(가게/손님 ↔ 상품/고객 ↔ 내 일/고객), 캐릭터 이름과 한마디가 달라진다(스크립트의 T) -->
@@ -747,16 +757,27 @@ if(EMBED){
       <div class="wv-f" style="margin-top:18px;"><b><span id="wvT_toL">콘텐츠를 본 손님이 어디로 오면 좋겠나요?</span> <em>필수</em> <i>여러 개 골라도 돼요</i></b><div class="wv-multi" id="wvM5"><button type="button" data-v="매장 방문">매장 방문</button><button type="button" data-v="예약">예약</button><button type="button" data-v="네이버 플레이스">네이버 플레이스</button><button type="button" data-v="문의">문의</button></div></div>
       <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button></div>
     </div>
-    <!-- 단계 6 · 한 줄 정리 결과(2026-12-18 대표님 '결과 화면 만들어'). 지금은 AI 없이 예시 글 — 초안 → 고치기·다시 뽑기 → 확정 흐름만. 이 브라우저에만 저장(pu_brain_lines_v1) -->
+    <!-- 단계 6 · 1단계 부스트 결과지(2026-12-18 대표님: 5인 역할극 · 4.7점 이상 의견만 · 유형 이름 없음). '1단계 부스트 받기'를 눌러야 나온다. 지금은 AI 없이 예시 글 — 초안 → 고치기·다시 뽑기 → 확정 흐름만. 이 브라우저에만 저장(pu_brain_lines_v1) -->
     <div id="wvS5" hidden>
-      <div class="wv-q"><h3>내 세계관 한 줄 정리</h3></div>
+      <div id="wvB1">
+        <div class="wv-q"><h3>1단계 부스트 · 내 세계관 결과지</h3></div>
+        <p class="wv-lnote">서로 다른 다섯 명이 적어 주신 답을 놓고 토론해요. 5점 만점에 4.7점 넘은 의견만 모아 드려요.</p>
+        <div class="wv-foot"><small>무료 부스트 3회 중 첫 번째예요.</small><button class="wv-go" id="wvB1Go" type="button">1단계 부스트 받기</button></div>
+      </div>
+      <div id="wvSheet" hidden>
+      <div class="wv-q"><h3>내 세계관 결과지</h3></div>
       <p class="wv-lnote">지금은 예시 글이에요. 곧 적어 주신 답으로 만들어 드려요.</p>
+      <div class="wv-line"><em>토론한 다섯 명</em><div class="wv-chips wv-who" id="wvLWho"></div><small>5점 만점에 4.7점 넘은 의견만 모았어요.</small></div>
       <div class="wv-line"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvLChips"></div></div>
       <div class="wv-line"><em>딱 하나의 강점</em><div class="wv-lrow"><textarea id="wvL_s" rows="1" maxlength="60" aria-label="딱 하나의 강점"></textarea><button type="button" class="wv-re" data-k="s">다시 뽑기</button></div></div>
       <div class="wv-line"><em>뾰족하게 모을 고객</em><div class="wv-lrow"><textarea id="wvL_c" rows="1" maxlength="60" aria-label="뾰족하게 모을 고객"></textarea><button type="button" class="wv-re" data-k="c">다시 뽑기</button></div></div>
       <div class="wv-line"><em>1년 내내 할 말 한 줄</em><div class="wv-lrow"><textarea id="wvL_m" rows="1" maxlength="60" aria-label="1년 내내 할 말 한 줄"></textarea><button type="button" class="wv-re" data-k="m">다시 뽑기</button></div></div>
+      <details class="wv-det" open><summary>끌어낸 강점</summary><ul id="wvLStr"></ul></details>
+      <details class="wv-det"><summary>찐팬 1000명은 이런 분들</summary><ul id="wvLFan"></ul></details>
+      <details class="wv-det"><summary>불편해하는 것 · 원하는 것<i>추정</i></summary><ul id="wvLPain"></ul></details>
       <div class="wv-foot"><small id="wvLNeed"></small><button class="wv-go" id="wvLGo" type="button">이대로 확정</button><button class="wv-go" id="wvDoneGo" type="button" hidden>브레인 부스트로 가기 →</button></div>
       <p class="wv-back"><button type="button" id="wvLFix" hidden>다시 고치기</button></p>
+      </div>
     </div>
 
     <!-- 질문 단계에 처음 들어올 때 한 번만 뜨는 안내(2026-12-17 대표님). 봤다는 표시는 이 브라우저에 저장(pu_brain_guide_seen_v1) -->
@@ -1663,15 +1684,20 @@ async function share(id, title){
   function popOff(){ if(el("wvPop").hidden) return; el("wvPop").hidden=true; gSeen=true; try{ localStorage.setItem(GKEY,"1"); }catch(e){} }
   /* 한 줄 정리(단계 6): 지금은 예시 글. 줄마다 다시 뽑기 LMAX번, 확정하면 금색. AI를 붙이면 EX 자리에 받아 온 글을 넣는다 */
   var LKEY="pu_brain_lines_v1", L=null, LMAX=2; try{ L=JSON.parse(localStorage.getItem(LKEY)||"null"); }catch(e){}
-  var EX={"자영업자":{s:["8년째 하루 숙성 반죽을 거르지 않은 소금빵","새벽 4시에 구워 아침 7시에 내는 동네 빵집","밀가루, 버터, 소금으로만 굽는 빵"],c:["아침 7시 출근길에 갓 구운 빵을 찾는 망원동 직장인","아이 간식을 믿고 사고 싶은 동네 엄마 아빠","주말 아침을 빵으로 여는 동네 단골"],m:["오늘 아침 빵은 오늘 새벽에 구워요","하루 지난 빵은 팔지 않아요","매일 먹어도 속 편한 빵만 구워요"]},
-          "셀러":{s:["직접 석 달 써 보고 버틴 살림 도구만 파는 가게","10년 차 주부가 고른, 설거지가 쉬운 그릇","하나를 팔아도 사용법을 손글씨로 적어 보내는 곳"],c:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부","첫 자취 살림을 제대로 고르고 싶은 사회 초년생","선물할 살림 도구를 찾는 꼼꼼한 사람"],m:["써 보고 좋았던 것만 팔아요","살림이 쉬워지는 도구만 골라요","오래 쓸 물건만 권해요"]},
-          "프리랜서":{s:["동네 가게 로고만 200건 넘게 만든 디자이너","첫 상담부터 시안까지 3일 안에 드리는 디자이너","간판, 메뉴판, 명함을 한 번에 맞춰 주는 디자이너"],c:["가게를 처음 열어 로고가 급한 동네 사장님","오래된 가게 얼굴을 새로 바꾸고 싶은 사장님","디자인은 몰라도 제대로 하고 싶은 1인 사업자"],m:["작은 가게도 얼굴이 있어야 해요","간판만 봐도 어떤 가게인지 알게 해 드려요","3일이면 가게 얼굴이 생겨요"]}};
+  var EX={"자영업자":{who:["10년 단골", "옆 동네 빵집 사장", "동네 상권 마케터", "처음 온 손님", "깐깐한 음식 평론가"],str:[["4.9", "8년 동안 하루도 거르지 않은 숙성 반죽. 따라 하기 어려운 건 맛보다 꾸준함이에요."], ["4.8", "새벽에 굽고 그날 다 파는 원칙. '오늘 구운 빵'이라는 말을 보여 줄 수 있어요."], ["4.7", "단골 이름과 늘 사는 빵을 기억해요. 큰 빵집은 못 하는 일이에요."]],fan:["망원동에서 걸어서 10분 안에 사는 30~40대 직장인", "편의점 빵에 질렸고 아침은 거르고 싶지 않은 사람", "맛집을 찾아다니기보다 믿는 가게 한 곳을 오래 다니는 사람"],pain:[["불편", "출근길에 문 연 빵집이 없어요."], ["불편", "저녁에 가면 좋아하는 빵이 다 팔려 있어요."], ["원해요", "오늘 뭐가 몇 시에 나오는지 미리 알고 싶어요."], ["원해요", "아이에게 먹여도 되는 재료인지 확인하고 싶어요."]],s:["8년째 하루 숙성 반죽을 거르지 않은 소금빵","새벽 4시에 구워 아침 7시에 내는 동네 빵집","밀가루, 버터, 소금으로만 굽는 빵"],c:["아침 7시 출근길에 갓 구운 빵을 찾는 망원동 직장인","아이 간식을 믿고 사고 싶은 동네 엄마 아빠","주말 아침을 빵으로 여는 동네 단골"],m:["오늘 아침 빵은 오늘 새벽에 구워요","하루 지난 빵은 팔지 않아요","매일 먹어도 속 편한 빵만 구워요"]},
+          "셀러":{who:["살림 10년 차 주부", "같은 물건을 파는 경쟁 셀러", "쇼핑몰 MD", "첫 자취 대학생", "깐깐한 리뷰어"],str:[["4.9", "팔기 전에 석 달을 직접 써 봐요. 후기가 아니라 경험으로 말할 수 있어요."], ["4.8", "안 좋았던 물건은 왜 안 파는지까지 말해요. 그게 믿음이 돼요."], ["4.7", "사용법을 손글씨로 적어 보내요. 물건보다 사람이 기억에 남아요."]],fan:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부", "싼 것 여러 번보다 좋은 것 한 번을 사고 싶은 사람", "광고 같은 후기에 지쳐 진짜 써 본 사람의 말을 찾는 사람"],pain:[["불편", "후기가 다 좋다고만 해서 뭘 믿어야 할지 모르겠어요."], ["불편", "사 놓고 안 쓰는 살림 도구가 서랍에 쌓여요."], ["원해요", "내 주방 크기에 맞는지 미리 알고 싶어요."], ["원해요", "오래 쓰면 어떻게 되는지 보고 싶어요."]],s:["직접 석 달 써 보고 버틴 살림 도구만 파는 가게","10년 차 주부가 고른, 설거지가 쉬운 그릇","하나를 팔아도 사용법을 손글씨로 적어 보내는 곳"],c:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부","첫 자취 살림을 제대로 고르고 싶은 사회 초년생","선물할 살림 도구를 찾는 꼼꼼한 사람"],m:["써 보고 좋았던 것만 팔아요","살림이 쉬워지는 도구만 골라요","오래 쓸 물건만 권해요"]},
+          "프리랜서":{who:["가게를 막 연 사장님", "같은 일을 하는 디자이너", "간판 가게 사장", "지나가던 손님", "브랜드 컨설턴트"],str:[["4.9", "동네 가게 로고만 200건 넘게 했어요. 작은 가게 사정을 누구보다 잘 알아요."], ["4.8", "첫 상담부터 시안까지 3일. 개업 날짜에 쫓기는 사장님께 가장 큰 장점이에요."], ["4.7", "간판, 메뉴판, 명함까지 한 번에 맞춰요. 따로 맡기는 번거로움이 없어요."]],fan:["개업을 한두 달 앞둔 동네 가게 사장님", "디자인은 잘 모르지만 대충 하고 싶지는 않은 1인 사업자", "큰 회사에 맡기기엔 부담스럽고 말이 통하는 사람을 찾는 사람"],pain:[["불편", "얼마가 드는지, 며칠이 걸리는지 물어봐도 답이 제각각이에요."], ["불편", "시안이 마음에 안 들어도 뭐라고 말해야 할지 모르겠어요."], ["원해요", "우리 가게와 비슷한 곳을 어떻게 했는지 보고 싶어요."], ["원해요", "개업 날까지 다 끝난다는 약속을 받고 싶어요."]],s:["동네 가게 로고만 200건 넘게 만든 디자이너","첫 상담부터 시안까지 3일 안에 드리는 디자이너","간판, 메뉴판, 명함을 한 번에 맞춰 주는 디자이너"],c:["가게를 처음 열어 로고가 급한 동네 사장님","오래된 가게 얼굴을 새로 바꾸고 싶은 사장님","디자인은 몰라도 제대로 하고 싶은 1인 사업자"],m:["작은 가게도 얼굴이 있어야 해요","간판만 봐도 어떤 가게인지 알게 해 드려요","3일이면 가게 얼굴이 생겨요"]}};
   function exs(){ return EX[kind()]||EX["자영업자"]; }
   function lSave(){ try{ localStorage.setItem(LKEY,JSON.stringify(L)); }catch(e){} }
   function lMake(){ if(L&&L.n) return; var x=exs(); L={s:x.s[0],c:x.c[0],m:x.m[0],n:{s:0,c:0,m:0},ok:false}; lSave(); }
   function lFit(){ ["s","c","m"].forEach(function(k){ var i=el("wvL_"+k); if(!i.offsetWidth) return; var h0=i.style.height; i.style.height="auto"; var h=(i.scrollHeight+3)+"px"; i.style.height=h0; if(h!==h0) i.style.height=h; }); }
   function drawLines(){
+    el("wvB1").hidden=!!L; el("wvSheet").hidden=!L;
     if(!L) return;
+    var x=exs(), row=function(r){ return "<li><b>"+r[0]+"</b><span>"+r[1]+"</span></li>"; };
+    el("wvLWho").innerHTML=x.who.map(function(w){ return "<u>"+w+"</u>"; }).join("");
+    el("wvLStr").innerHTML=x.str.map(row).join(""); el("wvLPain").innerHTML=x.pain.map(row).join("");
+    el("wvLFan").innerHTML=x.fan.map(function(f){ return "<li><span>"+f+"</span></li>"; }).join("");
     var empty=false;
     ["s","c","m"].forEach(function(k){
       var i=el("wvL_"+k), b=el("wvS5").querySelector('.wv-re[data-k="'+k+'"]'), left=LMAX-(L.n[k]||0);
@@ -1686,7 +1712,6 @@ async function share(id, title){
     el("wvLNeed").textContent=L.ok?"확정했어요.":(empty?"빈 줄을 채워 주세요.":"직접 고치거나 다시 뽑아도 돼요.");
   }
   function drawStep(){
-    if(step===6&&!(L&&L.n)) lMake();
     el("wvS1").hidden=step!==1; el("wvS5").hidden=step!==6; el("wvS2").hidden=step!==2; el("wvS2a").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
     var t=el("wvSteps").children, c2=step===2||step===3, d2=P.s.ok&&saved;
     function tile(i,on,done){ t[i].className=on?"now":(done?"done":""); t[i].firstChild.textContent=(i+1)+(on?" · 지금 차례":(done?" · 적었어요":"")); }
@@ -1701,11 +1726,11 @@ async function share(id, title){
     el("wvMGo").disabled=!!x; el("wvMGo").textContent=P.m.just&&!x?"저장했어요 ✓":"세계관 다 적었어요";
     el("wvMNeed").textContent=x||(P.m.just?"이 브라우저에 저장했어요. 네 칸을 한 줄씩 정리해 주는 기능은 준비 중이에요.":tip(P.m,"좋아요. 버튼을 눌러 저장해 주세요."));
     var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0), ln=dn===4&&L;
-    el("wvStr").textContent=ln?L.s:(P.s.ok?"적었어요. 다 적으면 한 줄로 정리돼요.":"Contents에서 정해요");
-    el("wvCus").textContent=ln?L.c:(P.c.ok?"적었어요. 다 적으면 한 줄로 정리돼요.":"Community에서 정해요");
+    el("wvStr").textContent=ln?L.s:(P.s.ok?"적었어요. 1단계 부스트에서 정리돼요.":"Contents에서 정해요");
+    el("wvCus").textContent=ln?L.c:(P.c.ok?"적었어요. 1단계 부스트에서 정리돼요.":"Community에서 정해요");
     el("wvState").textContent=(dn===4?(L&&L.ok?"확정했어요 · ":"다 적었어요 · "):"세우는 중 · ")+dn+" / 4";
-    el("wvMsg").textContent=ln?L.m:"네 단계를 다 적으면 정해져요";
-    el("wvToLP").hidden=!(ln&&step!==6); drawLines();
+    el("wvMsg").textContent=ln?L.m:(dn===4?"1단계 부스트에서 정해져요":"네 단계를 다 적으면 정해져요");
+    el("wvToLP").hidden=!(dn===4&&step!==6); drawLines();
     var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:[-1,-1,0,1,2,3][step], bx=sl[0]&&sl[0].parentNode;
     [].forEach.call(sl,function(e,i){ e.classList.toggle("cur",i===ci); }); if(bx) bx.classList.toggle("foc",ci>=0);
     el("wvDoneGo").hidden=!(dn===4&&L&&L.ok); el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
@@ -1738,14 +1763,15 @@ async function share(id, title){
     kOff(); applyKind(); drawStep(); top();
   });
   el("wvDoneGo").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("topic"); history.replaceState(null,"","#topic"); window.scrollTo({top:0,behavior:"smooth"}); } });
-  el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); if(L&&P.m.ok) step=6; drawStep(); top(); } });
+  el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); if(P.m.ok) step=6; drawStep(); top(); } });
   window.addEventListener("resize",lFit); if(window.ResizeObserver) new ResizeObserver(lFit).observe(el("wvS5"));
   ["wvS1","wvS2a","wvS3"].forEach(function(id){ el(id).addEventListener("input",drawStep); });
   el("wvS4").addEventListener("input",function(){ P.m.just=false; drawStep(); });
   el("wvM5").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ b.className=b.className==="sel"?"":"sel"; P.m.just=false; drawStep(); } });
   el("wvQGo").addEventListener("click",function(){ if(!this.disabled) keep("s",4); });
   el("wvCGo").addEventListener("click",function(){ if(!this.disabled) keep("c",5); });
-  el("wvMGo").addEventListener("click",function(){ if(!this.disabled){ lMake(); keep("m",6); } });
+  el("wvMGo").addEventListener("click",function(){ if(!this.disabled) keep("m",6); });
+  el("wvB1Go").addEventListener("click",function(){ lMake(); drawStep(); top(); });
   el("wvToL").addEventListener("click",function(){ step=6; drawStep(); top(); });
   el("wvS5").addEventListener("input",function(e){ var k=(e.target.id||"").replace("wvL_",""); if(L&&!L.ok&&L[k]!=null){ L[k]=e.target.value.replace(/\n/g," "); lSave(); drawStep(); } });
   el("wvS5").addEventListener("click",function(e){ var b=e.target.closest(".wv-re"); if(!b||!L||L.ok||b.disabled) return; var k=b.getAttribute("data-k"), x=exs()[k]; L.n[k]=(L.n[k]||0)+1; L[k]=x[L.n[k]%x.length]; lSave(); drawStep(); });
