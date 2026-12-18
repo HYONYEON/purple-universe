@@ -677,12 +677,10 @@ var LEVELS = [   // [몇 개부터, 상태, 한 줄 설명]
   [4,'심각','맡기는 걸 권해 드려요'],
   [5,'긴급','지금 바로 상담이 필요해요']
 ];
-// 범위 · 예산: 둘 중 하나만 고르는 칸. 문제 개수(/10)에는 세지 않고, 추천에만 반영해요.
+// 범위: 둘 중 하나만 고르는 칸(예산 칸은 2026-12-18 대표님 요청으로 뺌). 문제 개수(/10)에는 세지 않고, 추천에만 반영해요.
 var OPTS = {
   scope:  { g:'범위', o:[ { t:'개인 · 신규 창업자',               w:{ s_self:1, s_zoom:1 } },
-                          { t:'법인 · 전문 자격사 · 중소기업 이상', w:{ s_pro:3 } } ] },
-  budget: { g:'예산', o:[ { t:'월 100만 원 미만 지출 가능',                  w:{ s_self:2, s_pro:-20 } },   // 예산이 적으면 롱폼 특화는 추천하지 않음
-                          { t:'월 100만 원 이상 지출 가능',                  w:{ s_pro:20 } } ] }   // 예산이 넉넉하면 롱폼 특화를 먼저
+                          { t:'법인 · 전문 자격사 · 중소기업 이상', w:{ s_pro:3 } } ] }
 };
 var sel = {};      // { scope:0|1, budget:0|1 }
 var picked = {};   // 고른 체크 항목 번호
@@ -716,7 +714,7 @@ function drawFlow(scroll){
     return '<div class="ck-row"><div class="ck-g">' + OPTS[k].g + '</div>' + OPTS[k].o.map(function(o, j){
       return '<button type="button" class="ck opt' + (sel[k] === j ? ' on' : '') + '" data-o="' + k + ':' + j + '" aria-pressed="' + (sel[k] === j ? 'true' : 'false') + '"><i></i><span>' + o.t + '</span></button>'; }).join('') + '</div>';
   }
-  document.getElementById('chk').innerHTML = optRow('scope') + rows + optRow('budget');
+  document.getElementById('chk').innerHTML = optRow('scope') + rows;
   // 상품은 추천하지 않고 상담 신청으로 안내 (2026-11-23 대표님 결정). rank() · card() · S 는 남겨만 둠
   var h = '<p class="chk-empty">고른 내용은 상담 신청서에 자동으로 담겨요.</p>';   // 결과 카드는 띄우지 않음 (2026-11-23)
   document.getElementById('flow').innerHTML = h;
