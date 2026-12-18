@@ -916,8 +916,8 @@ if(EMBED){
       <button class="wv-edit" id="wvEdit" type="button" hidden>세계관 고치기</button>
     </div>
     <div class="dr-box gold">
-      <h3>세계관을 다 세우면</h3>
-      <p>무료 브레인 부스트 세 번이 열려요. 1단계 결과지부터 같이 가요.</p>
+      <h3 id="drGoldT">세계관을 다 세우면</h3>
+      <p id="drGoldP">무료 브레인 부스트 세 번이 열려요. 1단계 결과지부터 같이 가요.</p>
     </div>
   </aside>
   </div>
@@ -983,7 +983,8 @@ if(EMBED){
   }
   function rows(list, num){ return '<div class="b3-rows' + (num ? ' num' : '') + '">' + list.map(function(r){ return '<div><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>'; }
   function render(d){
-    var k = d.kw, l = rd('pu_brain_lines_v1') || {}, msg = l.m || '';
+    var k = d.kw, l = rd('pu_brain_lines_v1') || {}, msg = l.m || '', kd = (rd('pu_brain_basic_v1') || {}).kind;
+    var who = kd === '셀러' ? '파는 사람만 아는 ' : (kd === '프리랜서' ? '전문가만 아는 ' : '사장님만 아는 ');
     var h = '<div class="b3-sec"><h4>콘텐츠 주제</h4><div class="bt-cards">' + d.topics.map(function(t){
       return '<div class="bt-card"><div><div class="bt-kind">' + esc(t.kind) + '</div><div class="bt-sent">' + esc(t.text) + '</div>' +
         (t.note ? '<div class="bt-note">' + esc(t.note) + '</div>' : '') + '</div><button class="bt-copy" type="button" data-t="' + esc(t.text) + '">복사</button></div>'; }).join('') + '</div></div>';
@@ -994,7 +995,7 @@ if(EMBED){
     h += '<div class="b3-sec"><h4>인트로에 들어갈 것<small>첫 3초</small></h4>' + rows([
       ['1', fill('{k}을 사기 전에 이것만 보세요.', k)], ['2', fill('{k}은 다 똑같다고요? 한 가지가 달라요.', k)], ['3', fill('매일 {k}을 만지는 사람이 알려 드려요.', k)]], true) + '</div>';
     h += '<div class="b3-sec"><h4>썸네일 멘트</h4>' + rows([
-      ['1', k + ', 이것만 보세요'], ['2', k + '의 진짜 차이'], ['3', '사장님만 아는 ' + k]], true) + '</div>';
+      ['1', k + ', 이것만 보세요'], ['2', k + '의 진짜 차이'], ['3', who + k]], true) + '</div>';
     var c = k.charCodeAt(k.length - 1), jong = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : 0;
     el('btTitle').textContent = '‘' + k + '’' + (jong && jong !== 8 ? '으로' : '로') + ' 받은 부스트예요';
     el('btCards').innerHTML = h;
@@ -1761,6 +1762,7 @@ async function share(id, title){
     var u3=false; try{ u3=!!localStorage.getItem("pu_brain_boost3_v1"); }catch(e){}
     var left=3-(L?1:0)-(L&&B2?1:0)-(u3?1:0), pc=Math.round(left/3*100);
     el("dMeterB").textContent=left+" / 3회 남음"; el("dMeterI").style.background="linear-gradient(90deg,var(--gold) "+pc+"%,rgba(232,184,94,.2) "+pc+"%)";
+    if(typeof wDone==="function"&&wDone()){ el("drGoldT").textContent=left>0?"무료 부스트 "+left+"번 남았어요":"무료 부스트를 다 받았어요"; el("drGoldP").textContent=left>0?(!L?"1단계 결과지":(!B2?"2단계 마케팅 전략":"3단계 부스트 맛보기"))+" 차례예요.":"스탠다드에서는 매월 10회 받을 수 있어요."; }
     el("wvP3Tip").textContent=u3?"3단계까지 다 받았어요.":"무료 부스트가 한 번 남았어요."; el("wvP3Go").textContent=u3?"3단계 결과 보기 →":"3단계 부스트로 가기 →";
     if(typeof window.puB3==="function") window.puB3();
     if(!B2) return;
