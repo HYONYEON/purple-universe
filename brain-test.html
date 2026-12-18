@@ -831,8 +831,8 @@ if(EMBED){
     <div class="dr-box">
       <h3>내 세계관 <small id="wvState">세우는 중</small></h3>
       <p class="wv-shop" id="wvShop" hidden></p>
-      <div class="dr-slot"><em>딱 하나의 강점</em><p id="wvStr">Contents에서 정해요</p></div>
       <div class="dr-slot"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
+      <div class="dr-slot"><em>딱 하나의 강점</em><p id="wvStr">Contents에서 정해요</p></div>
       <div class="dr-slot"><em>뾰족하게 모을 고객</em><p id="wvCus">Community에서 정해요</p></div>
       <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">네 단계를 다 적으면 정해져요</p></div>
       <button class="wv-edit" id="wvEdit" type="button" hidden>세계관 고치기</button>
@@ -1655,7 +1655,7 @@ async function share(id, title){
     el("wvCus").textContent=P.c.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
     var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
     el("wvMsg").textContent=dn===4?"다 적었어요. 한 줄 정리는 준비 중이에요.":"네 단계를 다 적으면 정해져요";
-    var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:step-2, bx=sl[0]&&sl[0].parentNode;
+    var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:[-1,-1,1,0,2,3][step], bx=sl[0]&&sl[0].parentNode;
     [].forEach.call(sl,function(e,i){ e.classList.toggle("cur",i===ci); }); if(bx) bx.classList.toggle("foc",ci>=0);
     el("wvDoneGo").hidden=dn!==4; el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
     el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.kind,B.name,B.biz,B.area].filter(Boolean).join(" · "):"";
