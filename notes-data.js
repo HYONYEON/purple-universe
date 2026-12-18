@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-19",
+    "title": "",
+    "desc": "가장 잘 팔린 광고는 누군가 쓰고 있는 모습이었습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797629084234_vji62_1219_W_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797629084238_j8pyn_1219_W_02_cases.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797629084241_l1rx4_1219_W_03_why.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797629084245_4il0r_1219_W_04_check.png"
+      }
+    ],
+    "no": 64,
+    "imgtop": 0.106,
+    "ogimg": "images/1797629084339_1pjpk_og-64.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-18",
     "title": "",
     "desc": "온라인 매출은 오프라인 한 번에서 시작됐습니다",
