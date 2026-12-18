@@ -441,13 +441,32 @@
   .wv-pop .wv-go{width:100%;}
   /* 맨 처음 고르는 대분류 카드(자영업자 / 셀러 / 프리랜서). 그림: images/brain-kind-shop · seller · free.png(캔바, 작은 미리보기) */
   .wv-kind{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:6px;}
-  .wv-kind button{font:inherit; color:var(--text); background:#08050F; border:2px solid var(--border); border-radius:22px; padding:18px 16px 20px; cursor:pointer; text-align:center; position:relative; transition:border-color .15s, transform .15s;}
-  @media(hover:hover){ .wv-kind button:hover{border-color:var(--purple); transform:translateY(-3px);} }
+  .wv-kind button{font:inherit; color:var(--text); background:#08050F; border:2px solid var(--border); border-radius:22px; padding:18px 16px 20px; cursor:pointer; text-align:center; position:relative; transition:transform .28s,opacity .28s,box-shadow .28s,border-color .28s;}
   .wv-kind img{display:block; width:100%; max-width:240px; height:auto; margin:0 auto 10px; border-radius:16px; pointer-events:none;}
   .wv-kind strong{display:block; font-size:24px; font-weight:700;}
   .wv-kind span{display:block; font-size:16.5px; color:var(--purple-pale); margin-top:2px; word-break:keep-all;}
   .wv-kind ul{list-style:none; margin:14px 0 0; padding:14px 4px 0; border-top:1px solid var(--border); text-align:left; font-size:15.5px; line-height:1.5; color:var(--text-dim); display:grid; gap:6px;}
   .wv-kind li{word-break:keep-all;} .wv-kind li::before{content:"· "; color:var(--purple-bright); font-weight:700;}
+  /* 직업 카드도 캐릭터 카드와 같은 효과(2026-12-18 대표님): 올리거나 누르면 떠오르고, 금색 테두리가 돌고, 목록이 금색으로. pk = 눌러서 확인 팝업이 떠 있는 카드 */
+  .wv-kind button.pk{transform:translateY(-6px) scale(1.02); z-index:2; border-color:transparent;
+      background:linear-gradient(158deg,rgba(124,77,255,.46),rgba(76,46,160,.42) 34%,rgba(26,17,54,.95) 74%,#120C22);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 28px 52px rgba(0,0,0,.6),0 12px 36px rgba(232,184,94,.22);}
+  .wv-kind button.pk::after{content:""; position:absolute; inset:-3px; border-radius:25px; padding:3px; pointer-events:none;
+      background:conic-gradient(from var(--wvang),#E8B85E 0deg,#FFF1C9 40deg,#E8B85E 90deg,rgba(232,184,94,.15) 170deg,rgba(124,77,255,.55) 230deg,rgba(232,184,94,.15) 290deg,#E8B85E 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
+  .wv-kind button.pk span, .wv-kind button.pk li{color:var(--gold-soft);} .wv-kind button.pk li::before{color:var(--gold);}
+  .wv-kind:has(button.pk) button:not(.pk){opacity:.4;}
+  @media(hover:hover){
+    .wv-kind:has(button:hover) button:not(:hover):not(.pk){opacity:.4;}
+    .wv-kind button:hover{transform:translateY(-6px) scale(1.02); z-index:3; border-color:transparent; opacity:1 !important;
+      background:linear-gradient(158deg,rgba(124,77,255,.46),rgba(76,46,160,.42) 34%,rgba(26,17,54,.95) 74%,#120C22);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 28px 52px rgba(0,0,0,.6),0 12px 36px rgba(232,184,94,.22);}
+    .wv-kind button:hover::after{content:""; position:absolute; inset:-3px; border-radius:25px; padding:3px; pointer-events:none;
+      background:conic-gradient(from var(--wvang),#E8B85E 0deg,#FFF1C9 40deg,#E8B85E 90deg,rgba(232,184,94,.15) 170deg,rgba(124,77,255,.55) 230deg,rgba(232,184,94,.15) 290deg,#E8B85E 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
+    .wv-kind button:hover span, .wv-kind button:hover li{color:var(--gold-soft);} .wv-kind button:hover li::before{color:var(--gold);}
+  }
+  @media(prefers-reduced-motion:reduce){ .wv-kind button{transition:none;} .wv-kind button:hover, .wv-kind button.pk{transform:none;} .wv-kind button:hover::after, .wv-kind button.pk::after{animation:none;} }
   .wv .wv-f .wv-warn{font-size:17px; line-height:1.6; color:var(--text); background:rgba(124,77,255,.14); border:1.5px solid var(--purple); border-radius:14px; padding:12px 16px; margin:8px 0 14px; word-break:keep-all;}
   .wv-warn strong{color:#fff; font-weight:700; text-decoration:underline; text-underline-offset:4px;}
   .wv .wv-f small.wv-kindtip{display:block; font-size:15.5px; color:var(--text-dim); margin-top:14px;}
@@ -1597,10 +1616,10 @@ async function share(id, title){
   var KKEY="pu_brain_kind_v1", k0="", kPick=""; try{ k0=localStorage.getItem(KKEY)||""; }catch(e){}
   if(!k0&&B.kind){ k0=B.kind; try{ localStorage.setItem(KKEY,k0); }catch(e){} }
   [].forEach.call(el("wvB_kind").children,function(b){ if(b.getAttribute("data-v")===k0) b.className="sel"; });
-  function kOff(){ el("wvKPop").hidden=true; }
+  function kOff(){ el("wvKPop").hidden=true; [].forEach.call(el("wvB_kind").children,function(b){ b.classList.remove("pk"); }); }
   el("wvB_kind").addEventListener("click",function(e){
     var t=e.target.closest("button"); if(!t||kind()) return;
-    kPick=t.getAttribute("data-v"); el("wvKPopT").textContent=kPick+"로 시작할까요?"; el("wvKPopOk").textContent="네, "+kPick+"로 시작해요";
+    kPick=t.getAttribute("data-v"); t.classList.add("pk"); el("wvKPopT").textContent=kPick+"로 시작할까요?"; el("wvKPopOk").textContent="네, "+kPick+"로 시작해요";
     el("wvKPop").hidden=false; el("wvKPopNo").focus();
   });
   el("wvKPopNo").addEventListener("click",kOff);
