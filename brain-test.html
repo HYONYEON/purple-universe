@@ -453,7 +453,8 @@
   .wv .wv-f small.wv-kindtip{display:block; font-size:15.5px; color:var(--text-dim); margin-top:14px;}
   #wvKindFix p{font-size:18px; margin:6px 0 0;} #wvKindFix i{font-style:normal; font-size:14.5px; color:var(--text-faint); margin-left:10px;}
   .wv:not(.pick) #wvKindF, .wv.pick #wvKindFix{display:none !important;}
-  .wv-pop .wv-two{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  #wvKPop > div{max-width:500px;}
+  .wv-pop .wv-two{display:grid; grid-template-columns:1fr 1.5fr; gap:10px;} .wv-pop .wv-two button{white-space:nowrap;}
   .wv-pop .wv-no{font:inherit; font-size:17px; font-weight:600; color:var(--text); background:none; border:1.5px solid var(--border); border-radius:14px; padding:14px 10px; cursor:pointer;}
   .wv-pop p strong{color:#fff;}
   .wv-edit{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:1.5px solid var(--border); border-radius:100px; padding:9px 16px; margin-top:14px; cursor:pointer;}
@@ -531,7 +532,7 @@
     .dright{grid-column:1; grid-template-columns:minmax(0,1fr);}
   }
   @media(max-width:760px){
-    .wv-kind{grid-template-columns:minmax(0,1fr);} .wv-kind button{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; text-align:left; padding:14px;} .wv-kind img{grid-row:1 / span 2; margin:0; max-width:110px; align-self:center;} .wv-kind strong{align-self:end; font-size:21px;} .wv-kind ul{grid-column:1 / -1; grid-template-columns:1fr 1fr; gap:4px 12px; font-size:14.5px;} .wv-pop .wv-two{grid-template-columns:1fr;}
+    .wv-kind{grid-template-columns:minmax(0,1fr);} .wv-kind button{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; text-align:left; padding:14px;} .wv-kind img{grid-row:1 / span 2; margin:0; max-width:110px; align-self:center;} .wv-kind strong{align-self:end; font-size:21px;} .wv-kind ul{grid-column:1 / -1; grid-template-columns:1fr 1fr; gap:4px 12px; font-size:14.5px;} .wv-pop .wv-two{grid-template-columns:1fr;} .wv-pop{padding:12px;} .wv-pop > div{padding:24px 18px 20px;}
     .wv{padding:18px 14px;} .wv-h{font-size:22px;} .wv-steps{grid-template-columns:1fr 1fr; gap:10px 24px;} .wv-steps > *:not(:last-child)::after{right:-24px; width:24px;} .wv-steps > *:nth-child(2)::after{content:none;} .wv-ei{grid-template-columns:1fr;} .wv-form{grid-template-columns:minmax(0,1fr);} .wv-f.wide{grid-column:auto;} .wv-guide{grid-template-columns:minmax(0,1fr);}
     .wv-q h3 span{display:block; margin:4px 0 0;}
     .wv-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .wv-card.on{transform:none;}
@@ -604,7 +605,7 @@ if(EMBED){
     <div id="wvS1">
       <div class="wv-form">
         <!-- 맨 처음 고르는 것(2026-12-17 대표님): 자영업자 / 셀러 / 프리랜서. 고른 값에 따라 위치 필수 여부, 질문 · 안내 · 예시의 말(가게/손님 ↔ 상품/고객 ↔ 내 일/고객), 캐릭터 이름과 한마디가 달라진다(스크립트의 T) -->
-        <div class="wv-f wide" id="wvKindF"><b>어떤 일을 하세요? <em>필수</em></b><p class="wv-warn">한 번 고르면 <strong>다시 바꿀 수 없어요.</strong> 가장 가까운 쪽으로 신중하게 골라 주세요.</p><div class="wv-kind" id="wvB_kind"><button type="button" data-v="자영업자"><img src="images/brain-kind-shop.png" alt="" width="200" height="200"><strong>자영업자</strong><span>매장을 운영해요</span><ul><li>식당 · 카페 · 베이커리</li><li>고깃집 · 술집 · 배달 전문점</li><li>미용실 · 네일숍 · 피부관리실</li><li>필라테스 · 헬스장 · 학원</li><li>꽃집 · 공방 · 사진관</li><li>병원 · 약국 · 동물병원</li><li>숙소 · 펜션 · 스터디카페</li></ul></button><button type="button" data-v="셀러"><img src="images/brain-kind-seller.png" alt="" width="200" height="200"><strong>셀러</strong><span>온라인으로 팔아요</span><ul><li>스마트스토어 · 쿠팡 판매</li><li>자사몰 브랜드</li><li>의류 · 패션 잡화</li><li>식품 · 농수산물</li><li>뷰티 · 생활용품</li><li>핸드메이드 · 굿즈</li><li>공동구매 · 라이브커머스</li></ul></button><button type="button" data-v="프리랜서"><img src="images/brain-kind-free.png" alt="" width="200" height="200"><strong>프리랜서</strong><span>내 기술로 일해요</span><ul><li>디자이너 · 영상 편집자</li><li>사진 · 영상 촬영</li><li>강사 · 코치 · 컨설턴트</li><li>작가 · 마케터 · 개발자</li><li>세무사 · 노무사 · 변호사</li><li>공인중개사 · 보험설계사</li><li>통번역 · 과외 · 레슨</li></ul></button></div><small class="wv-kindtip">매장도 있고 온라인으로도 판다면, 매출이 더 큰 쪽을 골라 주세요.</small></div>
+        <div class="wv-f wide" id="wvKindF"><b>어떤 일을 하세요? <em>필수</em></b><div class="wv-kind" id="wvB_kind"><button type="button" data-v="자영업자"><img src="images/brain-kind-shop.png" alt="" width="200" height="200"><strong>자영업자</strong><span>매장을 운영해요</span><ul><li>식당 · 카페 · 베이커리</li><li>고깃집 · 술집 · 배달 전문점</li><li>미용실 · 네일숍 · 피부관리실</li><li>필라테스 · 헬스장 · 학원</li><li>꽃집 · 공방 · 사진관</li><li>병원 · 약국 · 동물병원</li><li>숙소 · 펜션 · 스터디카페</li></ul></button><button type="button" data-v="셀러"><img src="images/brain-kind-seller.png" alt="" width="200" height="200"><strong>셀러</strong><span>온라인으로 팔아요</span><ul><li>스마트스토어 · 쿠팡 판매</li><li>자사몰 브랜드</li><li>의류 · 패션 잡화</li><li>식품 · 농수산물</li><li>뷰티 · 생활용품</li><li>핸드메이드 · 굿즈</li><li>공동구매 · 라이브커머스</li></ul></button><button type="button" data-v="프리랜서"><img src="images/brain-kind-free.png" alt="" width="200" height="200"><strong>프리랜서</strong><span>내 기술로 일해요</span><ul><li>디자이너 · 영상 편집자</li><li>사진 · 영상 촬영</li><li>강사 · 코치 · 컨설턴트</li><li>작가 · 마케터 · 개발자</li><li>세무사 · 노무사 · 변호사</li><li>공인중개사 · 보험설계사</li><li>통번역 · 과외 · 레슨</li></ul></button></div><small class="wv-kindtip">매장도 있고 온라인으로도 판다면, 매출이 더 큰 쪽을 골라 주세요.</small></div>
         <div class="wv-f wide" id="wvKindFix"><b>하는 일</b><p><strong id="wvKindV"></strong><i>바꿀 수 없어요</i></p></div>
         <div class="wv-f"><label for="wvB_name"><span id="wvT_nameL">가게 이름</span> <em>필수</em></label><input type="text" id="wvB_name" maxlength="40" placeholder="예: 달빛 베이커리" autocomplete="off"></div>
         <div class="wv-f"><label for="wvB_biz"><span id="wvT_bizL">업종, 파는 것</span> <em>필수</em></label><input type="text" id="wvB_biz" maxlength="60" placeholder="예: 동네 빵집, 소금빵과 케이크" autocomplete="off"></div>
@@ -665,7 +666,7 @@ if(EMBED){
     <div class="wv-pop" id="wvKPop" role="alertdialog" aria-modal="true" aria-labelledby="wvKPopT" hidden>
       <div>
         <h3 id="wvKPopT">이대로 시작할까요?</h3>
-        <p><strong>한 번 고르면 다시 바꿀 수 없어요.</strong><br>질문, 주제, 스크립트, 보관함이 모두 이 선택에 맞춰 쌓여요.</p>
+        <p><strong>한 번 고르면 다시 바꿀 수 없어요.</strong><br>주제, 스크립트, 보관함이 여기에 맞춰져요.</p>
         <div class="wv-two"><button class="wv-no" id="wvKPopNo" type="button">다시 고를게요</button><button class="wv-go" id="wvKPopOk" type="button">네, 시작해요</button></div>
       </div>
     </div>
