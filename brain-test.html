@@ -391,7 +391,15 @@
   .dr-slot{padding:10px 0; border-top:1px solid var(--border);}
   .dr-slot:first-of-type{border-top:0; padding-top:0;}
   .dr-slot em{display:block; font-style:normal; font-size:14px; font-weight:700; color:var(--purple-bright);}
-  .dr-slot.now em{color:var(--gold-soft);}
+  /* 가운데에서 적고 있는 단계의 칸만 볼록하게, 나머지는 흐리게(2026-12-18 대표님). cur · foc 는 drawStep()이 붙임 */
+  .dr-slot{transition:opacity .28s, transform .28s, background .28s, box-shadow .28s;}
+  .dr-box.foc .dr-slot:not(.cur){opacity:.32; filter:blur(.6px);}
+  .dr-slot.cur{position:relative; z-index:1; margin:6px -12px; padding:12px 12px 13px; border-top:0; border-radius:14px; transform:scale(1.03);
+    background:linear-gradient(158deg,rgba(124,77,255,.42),rgba(76,46,160,.36) 40%,rgba(26,17,54,.95));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1.5px rgba(232,184,94,.75), 0 16px 34px rgba(0,0,0,.55), 0 8px 26px rgba(232,184,94,.2);}
+  .dr-slot.cur + .dr-slot{border-top-color:transparent;}
+  .dr-slot.cur em{color:var(--gold-soft);} .dr-slot.cur p{color:var(--text);}
+  @media(prefers-reduced-motion:reduce){ .dr-slot{transition:none;} .dr-slot.cur{transform:none;} }
   .dr-slot p{font-size:16px; color:var(--text-faint); margin-top:2px;}
   .wv-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
   .wv-chips u{text-decoration:none; font-size:14.5px; color:var(--text); border:1px solid var(--gold); background:rgba(232,184,94,.1); border-radius:999px; padding:3px 11px;}
@@ -824,7 +832,7 @@ if(EMBED){
       <h3>내 세계관 <small id="wvState">세우는 중</small></h3>
       <p class="wv-shop" id="wvShop" hidden></p>
       <div class="dr-slot"><em>딱 하나의 강점</em><p id="wvStr">Contents에서 정해요</p></div>
-      <div class="dr-slot now"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
+      <div class="dr-slot"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
       <div class="dr-slot"><em>뾰족하게 모을 고객</em><p id="wvCus">Community에서 정해요</p></div>
       <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">네 단계를 다 적으면 정해져요</p></div>
       <button class="wv-edit" id="wvEdit" type="button" hidden>세계관 고치기</button>
@@ -1647,6 +1655,8 @@ async function share(id, title){
     el("wvCus").textContent=P.c.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
     var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
     el("wvMsg").textContent=dn===4?"다 적었어요. 한 줄 정리는 준비 중이에요.":"네 단계를 다 적으면 정해져요";
+    var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:step-2, bx=sl[0]&&sl[0].parentNode;
+    [].forEach.call(sl,function(e,i){ e.classList.toggle("cur",i===ci); }); if(bx) bx.classList.toggle("foc",ci>=0);
     el("wvDoneGo").hidden=dn!==4; el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
     el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.kind,B.name,B.biz,B.area].filter(Boolean).join(" · "):"";
   }
