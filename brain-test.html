@@ -440,14 +440,25 @@
   .wv-pop p{font-size:17px; line-height:1.7; color:var(--purple-pale); margin:0 0 22px; word-break:keep-all;}
   .wv-pop .wv-go{width:100%;}
   /* 맨 처음 고르는 대분류 카드(자영업자 / 셀러 / 프리랜서). 그림: images/brain-kind-shop · seller · free.png(캔바, 작은 미리보기) */
-  .wv-kind{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:640px; margin-top:6px;}
-  .wv-kind button{font:inherit; color:var(--text); background:#08050F; border:2px solid var(--border); border-radius:18px; padding:10px 8px 14px; cursor:pointer; text-align:center; position:relative;}
-  .wv-kind img{display:block; width:100%; max-width:150px; height:auto; margin:0 auto 6px; border-radius:12px; pointer-events:none;}
-  .wv-kind strong{display:block; font-size:18px; font-weight:700;}
-  .wv-kind span{display:block; font-size:14.5px; color:var(--text-dim); margin-top:2px; word-break:keep-all;}
-  .wv-kind button.sel{border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,184,94,.18);}
-  .wv-kind button.sel::after{content:"✓"; position:absolute; top:8px; right:10px; width:26px; height:26px; line-height:26px; border-radius:50%; background:var(--gold); color:#1A1206; font-weight:700; font-size:15px;}
-  .wv .wv-f small.wv-more{display:block; font-size:16.5px; font-weight:500; color:#A98BFF; margin:4px 0 12px;}
+  .wv-kind{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:6px;}
+  .wv-kind button{font:inherit; color:var(--text); background:#08050F; border:2px solid var(--border); border-radius:22px; padding:18px 16px 20px; cursor:pointer; text-align:center; position:relative; transition:border-color .15s, transform .15s;}
+  @media(hover:hover){ .wv-kind button:hover{border-color:var(--purple); transform:translateY(-3px);} }
+  .wv-kind img{display:block; width:100%; max-width:240px; height:auto; margin:0 auto 10px; border-radius:16px; pointer-events:none;}
+  .wv-kind strong{display:block; font-size:24px; font-weight:700;}
+  .wv-kind span{display:block; font-size:16.5px; color:var(--purple-pale); margin-top:2px; word-break:keep-all;}
+  .wv-kind ul{list-style:none; margin:14px 0 0; padding:14px 4px 0; border-top:1px solid var(--border); text-align:left; font-size:15.5px; line-height:1.5; color:var(--text-dim); display:grid; gap:6px;}
+  .wv-kind li{word-break:keep-all;} .wv-kind li::before{content:"· "; color:var(--purple-bright); font-weight:700;}
+  .wv .wv-f .wv-warn{font-size:17px; line-height:1.6; color:var(--text); background:rgba(124,77,255,.14); border:1.5px solid var(--purple); border-radius:14px; padding:12px 16px; margin:8px 0 14px; word-break:keep-all;}
+  .wv-warn strong{color:#fff; font-weight:700; text-decoration:underline; text-underline-offset:4px;}
+  .wv .wv-f small.wv-kindtip{display:block; font-size:15.5px; color:var(--text-dim); margin-top:14px;}
+  #wvKindFix p{font-size:18px; margin:6px 0 0;} #wvKindFix i{font-style:normal; font-size:14.5px; color:var(--text-faint); margin-left:10px;}
+  .wv:not(.pick) #wvKindF, .wv.pick #wvKindFix{display:none !important;}
+  .wv-pop .wv-two{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .wv-pop .wv-no{font:inherit; font-size:17px; font-weight:600; color:var(--text); background:none; border:1.5px solid var(--border); border-radius:14px; padding:14px 10px; cursor:pointer;}
+  .wv-pop p strong{color:#fff;}
+  .wv-edit{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:1.5px solid var(--border); border-radius:100px; padding:9px 16px; margin-top:14px; cursor:pointer;}
+  .wv-edit[hidden], .wv-go[hidden]{display:none;}
+  .dside.gate button{opacity:.4;}
   /* 맨 처음(하는 일을 아직 안 골랐을 때)엔 그림 카드 세 장만 보인다(2026-12-18 대표님). 고르면 단계 칸과 나머지 기본 정보가 나온다 */
   .wv.pick #wvSteps, .wv.pick #wvS1 .wv-form > .wv-f:not(:first-child), .wv.pick #wvS1 .wv-foot{display:none !important;}
   .wv.pick #wvS2a, .wv.pick #wvS2, .wv.pick #wvS3, .wv.pick #wvS4{display:none !important;}
@@ -520,6 +531,7 @@
     .dright{grid-column:1; grid-template-columns:minmax(0,1fr);}
   }
   @media(max-width:760px){
+    .wv-kind{grid-template-columns:minmax(0,1fr);} .wv-kind button{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; text-align:left; padding:14px;} .wv-kind img{grid-row:1 / span 2; margin:0; max-width:110px; align-self:center;} .wv-kind strong{align-self:end; font-size:21px;} .wv-kind ul{grid-column:1 / -1; grid-template-columns:1fr 1fr; gap:4px 12px; font-size:14.5px;} .wv-pop .wv-two{grid-template-columns:1fr;}
     .wv{padding:18px 14px;} .wv-h{font-size:22px;} .wv-steps{grid-template-columns:1fr 1fr; gap:10px 24px;} .wv-steps > *:not(:last-child)::after{right:-24px; width:24px;} .wv-steps > *:nth-child(2)::after{content:none;} .wv-ei{grid-template-columns:1fr;} .wv-form{grid-template-columns:minmax(0,1fr);} .wv-f.wide{grid-column:auto;} .wv-guide{grid-template-columns:minmax(0,1fr);}
     .wv-q h3 span{display:block; margin:4px 0 0;}
     .wv-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .wv-card.on{transform:none;}
@@ -592,7 +604,8 @@ if(EMBED){
     <div id="wvS1">
       <div class="wv-form">
         <!-- 맨 처음 고르는 것(2026-12-17 대표님): 자영업자 / 셀러 / 프리랜서. 고른 값에 따라 위치 필수 여부, 질문 · 안내 · 예시의 말(가게/손님 ↔ 상품/고객 ↔ 내 일/고객), 캐릭터 이름과 한마디가 달라진다(스크립트의 T) -->
-        <div class="wv-f wide"><b>어떤 일을 하세요? <em>필수</em></b><div class="wv-kind" id="wvB_kind"><button type="button" data-v="자영업자"><img src="images/brain-kind-shop.png" alt="" width="200" height="200"><strong>자영업자</strong><span>매장을 운영해요</span></button><button type="button" data-v="셀러"><img src="images/brain-kind-seller.png" alt="" width="200" height="200"><strong>셀러</strong><span>온라인으로 팔아요</span></button><button type="button" data-v="프리랜서"><img src="images/brain-kind-free.png" alt="" width="200" height="200"><strong>프리랜서</strong><span>내 기술로 일해요</span></button></div></div>
+        <div class="wv-f wide" id="wvKindF"><b>어떤 일을 하세요? <em>필수</em></b><p class="wv-warn">한 번 고르면 <strong>다시 바꿀 수 없어요.</strong> 가장 가까운 쪽으로 신중하게 골라 주세요.</p><div class="wv-kind" id="wvB_kind"><button type="button" data-v="자영업자"><img src="images/brain-kind-shop.png" alt="" width="200" height="200"><strong>자영업자</strong><span>매장을 운영해요</span><ul><li>식당 · 카페 · 베이커리</li><li>고깃집 · 술집 · 배달 전문점</li><li>미용실 · 네일숍 · 피부관리실</li><li>필라테스 · 헬스장 · 학원</li><li>꽃집 · 공방 · 사진관</li><li>병원 · 약국 · 동물병원</li><li>숙소 · 펜션 · 스터디카페</li></ul></button><button type="button" data-v="셀러"><img src="images/brain-kind-seller.png" alt="" width="200" height="200"><strong>셀러</strong><span>온라인으로 팔아요</span><ul><li>스마트스토어 · 쿠팡 판매</li><li>자사몰 브랜드</li><li>의류 · 패션 잡화</li><li>식품 · 농수산물</li><li>뷰티 · 생활용품</li><li>핸드메이드 · 굿즈</li><li>공동구매 · 라이브커머스</li></ul></button><button type="button" data-v="프리랜서"><img src="images/brain-kind-free.png" alt="" width="200" height="200"><strong>프리랜서</strong><span>내 기술로 일해요</span><ul><li>디자이너 · 영상 편집자</li><li>사진 · 영상 촬영</li><li>강사 · 코치 · 컨설턴트</li><li>작가 · 마케터 · 개발자</li><li>세무사 · 노무사 · 변호사</li><li>공인중개사 · 보험설계사</li><li>통번역 · 과외 · 레슨</li></ul></button></div><small class="wv-kindtip">매장도 있고 온라인으로도 판다면, 매출이 더 큰 쪽을 골라 주세요.</small></div>
+        <div class="wv-f wide" id="wvKindFix"><b>하는 일</b><p><strong id="wvKindV"></strong><i>바꿀 수 없어요</i></p></div>
         <div class="wv-f"><label for="wvB_name"><span id="wvT_nameL">가게 이름</span> <em>필수</em></label><input type="text" id="wvB_name" maxlength="40" placeholder="예: 달빛 베이커리" autocomplete="off"></div>
         <div class="wv-f"><label for="wvB_biz"><span id="wvT_bizL">업종, 파는 것</span> <em>필수</em></label><input type="text" id="wvB_biz" maxlength="60" placeholder="예: 동네 빵집, 소금빵과 케이크" autocomplete="off"></div>
         <div class="wv-f"><label for="wvB_area">위치 <em id="wvB_areaReq">필수</em> <i id="wvB_areaTip">동까지 적어 주세요</i></label><input type="text" id="wvB_area" maxlength="60" placeholder="예: 서울 마포구 망원동" autocomplete="off"></div>
@@ -644,10 +657,18 @@ if(EMBED){
         <ul class="wv-guide" id="wvMG"><li>지금 매출과 손님 수 (대략이어도 돼요)</li><li>목표 숫자 (월 매출, 테이블 회전, 예약 수)</li><li>손님 한 분이 보통 쓰는 금액</li><li>지금 하는 홍보 (인스타그램, 플레이스, 광고)</li><li>넓히고 싶은 것 (2호점, 온라인 판매, 새 메뉴)</li></ul>
         <textarea id="wvM" rows="7" maxlength="1500" placeholder="예: 지금 월 매출은 1,500만 원쯤이고 하루 40분 정도 오세요. 목표는 월 3천만 원, 하루 예약 20명이에요. 홍보는 인스타그램만 하고 있고, 내년엔 온라인 주문도 열고 싶어요."></textarea></div>
       <div class="wv-f" style="margin-top:18px;"><b><span id="wvT_toL">콘텐츠를 본 손님이 어디로 오면 좋겠나요?</span> <em>필수</em> <i>여러 개 골라도 돼요</i></b><div class="wv-multi" id="wvM5"><button type="button" data-v="매장 방문">매장 방문</button><button type="button" data-v="예약">예약</button><button type="button" data-v="네이버 플레이스">네이버 플레이스</button><button type="button" data-v="문의">문의</button></div></div>
-      <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button></div>
+      <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button><button class="wv-go" id="wvDoneGo" type="button" hidden>브레인 부스트로 가기 →</button></div>
     </div>
 
     <!-- 질문 단계에 처음 들어올 때 한 번만 뜨는 안내(2026-12-17 대표님). 봤다는 표시는 이 브라우저에 저장(pu_brain_guide_seen_v1) -->
+    <!-- 직업을 고를 때 뜨는 확인(2026-12-18 대표님): 한 번 고르면 못 바꾼다. 고른 값은 pu_brain_kind_v1에 따로 저장 -->
+    <div class="wv-pop" id="wvKPop" role="alertdialog" aria-modal="true" aria-labelledby="wvKPopT" hidden>
+      <div>
+        <h3 id="wvKPopT">이대로 시작할까요?</h3>
+        <p><strong>한 번 고르면 다시 바꿀 수 없어요.</strong><br>질문, 주제, 스크립트, 보관함이 모두 이 선택에 맞춰 쌓여요.</p>
+        <div class="wv-two"><button class="wv-no" id="wvKPopNo" type="button">다시 고를게요</button><button class="wv-go" id="wvKPopOk" type="button">네, 시작해요</button></div>
+      </div>
+    </div>
     <div class="wv-pop" id="wvPop" role="dialog" aria-modal="true" aria-labelledby="wvPopT" hidden>
       <div>
         <h3 id="wvPopT">구체적으로, 길게 적어 주세요</h3>
@@ -739,6 +760,7 @@ if(EMBED){
       <div class="dr-slot now"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
       <div class="dr-slot"><em>뾰족하게 모을 고객</em><p id="wvCus">Community에서 정해요</p></div>
       <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">네 단계를 다 적으면 정해져요</p></div>
+      <button class="wv-edit" id="wvEdit" type="button" hidden>세계관 고치기</button>
     </div>
     <div class="dr-box gold">
       <h3>세계관을 다 세우면</h3>
@@ -1336,7 +1358,7 @@ renderMonth();
 /* ---------- 탭 ---------- */
 const TABS = [   // 왼쪽 메뉴. soon = 아직 없는 메뉴(준비 중 칸을 보여 줌), h = 묶음 이름
   { k:'topic',  t:'브레인 부스트' },
-  { k:'world',  t:'내 세계관', tag:'3C' },
+  { k:'world',  t:'내 세계관', hide:1 },   // 메뉴에는 안 보임(2026-12-18 대표님). 다 세우기 전엔 이 화면만, 다 세운 뒤엔 오른쪽 '세계관 고치기'로 들어옴
   { k:'keep',   t:'보관함', soon:1 },
   { h:'배우기' },
   { k:'vod',    t:'강의', tag:'스탠다드', soon:1, lock:1 },
@@ -1347,11 +1369,20 @@ const TABS = [   // 왼쪽 메뉴. soon = 아직 없는 메뉴(준비 중 칸을
   { k:'check',  t:'콘텐츠 체크리스트' },
   { k:'month',  t:'이번 달 추천' }
 ];
-$('tabs').innerHTML = TABS.map(t => t.h ? '<h4>' + t.h + '</h4>' :
+/* 세계관 네 단계를 다 세웠는지(이 브라우저 저장 기준). 다 세우기 전엔 다른 메뉴로 못 간다 */
+function wDone(){
+  try{ const g = k => JSON.parse(localStorage.getItem(k) || 'null');
+    const b = g('pu_brain_basic_v1'), s = g('pu_brain_strength_v1'), w = g('pu_brain_world_v2'), c = g('pu_brain_customer_v1'), m = g('pu_brain_message_v1');
+    return !!(b && b.name && s && (s.text || s.q1) && w && c && (c.text || c.q1) && m && (m.text || m.q1));
+  }catch(e){ return false; }
+}
+function gate(){ $('tabs').classList.toggle('gate', !wDone()); }
+$('tabs').innerHTML = TABS.map(t => t.hide ? '' : t.h ? '<h4>' + t.h + '</h4>' :
   '<button class="' + (t.lock ? 'dlock' : '') + '" data-tab="' + t.k + '" type="button"><span>' + t.t + '</span>' +
   (t.tag ? '<small>' + t.tag + '</small>' : '') + (isNew(t.newd) ? '<i class="new"></i>' : '') + '</button>').join('');
 function go(k, openId){
-  const tb = TABS.find(t => t.k === k) || TABS[1]; k = tb.k;
+  if(!wDone()) k = 'world';
+  const tb = TABS.find(t => t.k === k) || TABS[0]; k = tb.k; gate();
   const pid = tb.soon ? 'p-soon' : 'p-' + k;
   document.querySelectorAll('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === pid));
@@ -1360,14 +1391,14 @@ function go(k, openId){
   if(openId && $(openId)){ openSet.add(openId); $(openId).classList.add('open'); setTimeout(() => $(openId).scrollIntoView({ behavior:'smooth' }), 60); }
 }
 $('dCta').addEventListener('click', () => toast('스탠다드는 준비 중이에요'));
-$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b){ go(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); } });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b){ if(!wDone()){ toast('세계관을 먼저 다 세워 주세요'); go('world'); return; } go(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); } });
 document.addEventListener('click', e => { const l = e.target.closest('.linkish[data-go]'); if(l) go(l.dataset.go, l.dataset.open); });
 
 /* 주소로 바로 열기: #month · #k-4h */
 (function(){
   const h = location.hash.slice(1);
   if(KIT.prompts.some(p => p.id === h) || h === 'k-tpl') go('prompt', h);
-  else go(TABS.some(t => t.k === h) ? h : 'world');
+  else go(TABS.some(t => t.k === h && !t.hide) ? h : 'topic');
 })();
 
 /* ---------- 공유 ---------- */
@@ -1499,7 +1530,7 @@ async function share(id, title){
   /* 하는 일에 따라 바뀌는 말 묶음. 자영업자 = 대표님과 정한 화면 그대로, 셀러 · 프리랜서 = 클로드 초안(2026-12-17). ch = 캐릭터 이름과 한마디(그림은 같은 것을 쓴다) */
   var T={"자영업자":{"nameL":"가게 이름","namePh":"예: 달빛 베이커리","bizL":"업종, 파는 것","bizPh":"예: 동네 빵집, 소금빵과 케이크","areaPh":"예: 서울 마포구 망원동","linksS":"네이버 플레이스, 스마트스토어, 블로그 등을 한 줄에 하나씩 적어 주세요.","who":"손님","qL":"사장님 가게가 남들보다 잘하는 걸 적어 주세요.","qG":["가장 많이 팔리는 것","손님이 우리 가게를 고르는 이유","단골이 자주 하는 칭찬","남들은 귀찮아서 안 하는데 꼭 하는 것","몇 년 했고 얼마나 해 봤는지 (숫자로)","돈이 돼도 절대 하지 않는 것"],"qPh":"예: 소금빵이 제일 많이 나가요. 아침 7시에 갓 구운 빵이 나와서 출근길 손님이 많아요. 8년 동안 반죽을 하루 숙성하는 건 한 번도 거른 적이 없어요.","cL":"지금 오는 손님과, 더 왔으면 하는 손님을 적어 주세요.","cG":["단골 한 사람 (나이대, 하는 일, 오는 때)","그분이 처음 오게 된 계기","손님들이 자꾸 묻는 질문","오기 전에 망설이는 것","더 왔으면 하는 손님","굳이 안 오셔도 되는 손님"],"cPh":"예: 30대 직장인이 출근길 8시쯤 가장 많이 와요. 인스타그램에서 소금빵 영상을 보고 처음 오신 분이 많고, 주차 되냐는 질문을 제일 많이 받아요.","mL":"매출과 목표, 앞으로 키우고 싶은 것을 적어 주세요.","mG":["지금 매출과 손님 수 (대략이어도 돼요)","목표 숫자 (월 매출, 테이블 회전, 예약 수)","손님 한 분이 보통 쓰는 금액","지금 하는 홍보 (인스타그램, 플레이스, 광고)","넓히고 싶은 것 (2호점, 온라인 판매, 새 메뉴)"],"mPh":"예: 지금 월 매출은 1,500만 원쯤이고 하루 40분 정도 오세요. 목표는 월 3천만 원, 하루 예약 20명이에요. 홍보는 인스타그램만 하고 있고, 내년엔 온라인 주문도 열고 싶어요.","to":["매장 방문","예약","네이버 플레이스","문의"],"pop":"여기 적어 주신 만큼 주제와 스크립트가 사장님 가게에 딱 맞게 나와요. 숫자와 실제 있었던 일을 넣어 주실수록 더 정확해요.","ch":[["이 분야의 찐 고수","“그 집은 믿고 맡겨”<br>“설명 들으면 바로 이해돼”<br>“손놀림부터 달라”"],["정 많은 동네 사장님","“거기 사장님 참 좋아”<br>“갈 때마다 날 기억해 줘”<br>“속 얘기까지 다 해 줘”"],["유쾌한 분위기 메이커","“거기 영상은 웃겨서 봐”<br>“사장님 보러 가는 집이야”<br>“보고 나면 기분이 좋아져”"],["감각 있는 취향가","“거긴 감성이 미쳤어”<br>“사진 찍으러 또 가”<br>“고르는 눈이 남달라”"]]},"셀러":{"nameL":"브랜드 이름","namePh":"예: 달빛상점","bizL":"파는 상품","bizPh":"예: 손으로 빚은 그릇, 머그컵과 접시","areaPh":"예: 서울 (쇼룸이 있으면 적어 주세요)","linksS":"스마트스토어, 자사몰, 블로그 등을 한 줄에 하나씩 적어 주세요.","who":"고객","qL":"우리 상품이 남들보다 좋은 점을 적어 주세요.","qG":["가장 많이 팔리는 상품","고객이 우리 상품을 고르는 이유","후기에 자주 나오는 칭찬","남들은 귀찮아서 안 하는데 꼭 하는 것","몇 년 했고 얼마나 팔아 봤는지 (숫자로)","돈이 돼도 절대 하지 않는 것"],"qPh":"예: 머그컵이 제일 많이 나가요. 하나하나 손으로 빚어서 모양이 조금씩 달라요. 5년 동안 3천 개 넘게 보냈고, 깨져서 도착하면 묻지 않고 다시 보내 드려요.","cL":"지금 사는 고객과, 더 샀으면 하는 고객을 적어 주세요.","cG":["단골 한 사람 (나이대, 하는 일, 사는 때)","그분이 처음 사게 된 계기","고객들이 자꾸 묻는 질문","사기 전에 망설이는 것","더 샀으면 하는 고객","굳이 안 사셔도 되는 고객"],"cPh":"예: 30대 신혼부부가 집들이 선물로 가장 많이 사요. 인스타그램에서 그릇 영상을 보고 처음 오신 분이 많고, 식기세척기에 넣어도 되냐는 질문을 제일 많이 받아요.","mL":"매출과 목표, 앞으로 키우고 싶은 것을 적어 주세요.","mG":["지금 매출과 주문 수 (대략이어도 돼요)","목표 숫자 (월 매출, 주문 수, 재구매율)","고객 한 분이 한 번에 사는 금액","지금 하는 홍보 (인스타그램, 광고, 공동구매)","넓히고 싶은 것 (새 상품, 입점할 곳, 자사몰)"],"mPh":"예: 지금 월 매출은 800만 원쯤이고 하루 10건 정도 주문이 들어와요. 목표는 월 2천만 원, 하루 30건이에요. 홍보는 인스타그램만 하고 있고, 내년엔 자사몰도 열고 싶어요.","to":["스마트스토어","자사몰","문의"],"pop":"여기 적어 주신 만큼 주제와 스크립트가 우리 상품에 딱 맞게 나와요. 숫자와 실제 있었던 일을 넣어 주실수록 더 정확해요.","ch":[["이 분야의 찐 고수","“거기 건 믿고 사”<br>“설명 보면 바로 이해돼”<br>“직접 다 써 보고 팔아”"],["정 많은 다정한 주인장","“거기 주인장 참 좋아”<br>“살 때마다 날 기억해 줘”<br>“손편지까지 넣어 줘”"],["유쾌한 분위기 메이커","“거기 영상은 웃겨서 봐”<br>“주인장 보러 들어가는 계정이야”<br>“보고 나면 기분이 좋아져”"],["감각 있는 취향가","“거긴 감성이 미쳤어”<br>“포장부터 예뻐”<br>“고르는 눈이 남달라”"]]},"프리랜서":{"nameL":"활동하는 이름","namePh":"예: 김달빛 디자이너","bizL":"하는 일","bizPh":"예: 로고와 브랜드 디자인","areaPh":"예: 서울, 온라인으로도 일해요","linksS":"포트폴리오, 크몽, 블로그 등을 한 줄에 하나씩 적어 주세요.","who":"고객","qL":"내가 남들보다 잘하는 걸 적어 주세요.","qG":["가장 많이 맡는 일","고객이 다른 사람 말고 나를 고르는 이유","고객이 자주 하는 칭찬","남들은 귀찮아서 안 하는데 꼭 하는 것","몇 년 했고 몇 건 해 봤는지 (숫자로)","돈이 돼도 절대 하지 않는 것"],"qPh":"예: 가게 로고 작업을 가장 많이 해요. 시안을 세 가지로 드리고 수정 횟수를 따로 세지 않아요. 6년 동안 200곳 넘게 작업했어요.","cL":"지금 맡기는 고객과, 더 만나고 싶은 고객을 적어 주세요.","cG":["자주 맡기는 고객 (나이대, 하는 일, 맡기는 때)","그분이 처음 맡기게 된 계기","고객들이 자꾸 묻는 질문","맡기기 전에 망설이는 것","더 만나고 싶은 고객","굳이 안 맡기셔도 되는 고객"],"cPh":"예: 가게를 막 여는 30대 사장님이 가장 많이 맡겨요. 인스타그램에서 작업물을 보고 처음 연락하신 분이 많고, 며칠 걸리냐는 질문을 제일 많이 받아요.","mL":"수입과 목표, 앞으로 키우고 싶은 것을 적어 주세요.","mG":["지금 수입과 한 달 작업 건수 (대략)","목표 숫자 (월 수입, 문의 수, 건당 단가)","한 건에 보통 받는 금액","지금 하는 홍보 (인스타그램, 포트폴리오, 소개)","넓히고 싶은 것 (새 서비스, 강의, 팀 꾸리기)"],"mPh":"예: 지금 월 수입은 300만 원쯤이고 한 달에 5건 정도 작업해요. 목표는 월 600만 원, 한 달 문의 20건이에요. 홍보는 인스타그램만 하고 있고, 내년엔 강의도 열고 싶어요.","to":["문의","상담 예약","포트폴리오"],"pop":"여기 적어 주신 만큼 주제와 스크립트가 내 일에 딱 맞게 나와요. 숫자와 실제 있었던 일을 넣어 주실수록 더 정확해요.","ch":[["이 분야의 찐 고수","“그분은 믿고 맡겨”<br>“설명 들으면 바로 이해돼”<br>“결과물부터 달라”"],["정 많은 든든한 내 편","“그분 참 좋아”<br>“내 사정을 다 기억해 줘”<br>“내 일처럼 챙겨 줘”"],["유쾌한 분위기 메이커","“그분 영상은 웃겨서 봐”<br>“같이 일하면 즐거워”<br>“보고 나면 기분이 좋아져”"],["감각 있는 취향가","“그분 감성이 미쳤어”<br>“작업물이 다 예뻐”<br>“고르는 눈이 남달라”"]]}};
   function tk(){ return T[kind()]||T["자영업자"]; }
-  function applyKind(){ el("p-world").classList.toggle("pick", !kind());
+  function applyKind(){ el("p-world").classList.toggle("pick", !kind()); el("wvKindV").textContent=kind();
     var t=tk(), tx={wvT_nameL:t.nameL,wvT_bizL:t.bizL,wvT_linksS:t.linksS,wvT_qL:t.qL,wvT_chS:t.who+"이 나를 두고 하는 한마디예요",wvT_cL:t.cL,wvT_mL:t.mL,wvT_toL:"콘텐츠를 본 "+t.who+"이 어디로 오면 좋겠나요?",wvPopP:t.pop};
     for(var id in tx) el(id).textContent=tx[id];
     el("wvB_name").placeholder=t.namePh; el("wvB_biz").placeholder=t.bizPh; el("wvB_area").placeholder=t.areaPh;
@@ -1550,6 +1581,7 @@ async function share(id, title){
     el("wvCus").textContent=P.c.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
     var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
     el("wvMsg").textContent=dn===4?"다 적었어요. 한 줄 정리는 준비 중이에요.":"네 단계를 다 적으면 정해져요";
+    el("wvDoneGo").hidden=dn!==4; el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
     el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.kind,B.name,B.biz,B.area].filter(Boolean).join(" · "):"";
   }
   function top(){ el("p-world").scrollIntoView({behavior:"smooth",block:"start"}); }
@@ -1560,8 +1592,26 @@ async function share(id, title){
     drawStep();
   }
   FLD.forEach(function(k){ el("wvB_"+k).value=B[k]||""; });
-  [].forEach.call(el("wvB_kind").children,function(b){ if(b.getAttribute("data-v")===B.kind) b.className="sel"; });
-  el("wvB_kind").addEventListener("click",function(e){ var t=e.target.closest("button"); if(!t) return; [].forEach.call(this.children,function(b){ b.className=b===t?"sel":""; }); applyKind(); drawStep(); });
+  /* 직업은 한 번 고르면 못 바꾼다(2026-12-18 대표님). 확인 팝업에서 '네'를 눌러야 정해지고, pu_brain_kind_v1에 따로 저장한다 */
+  var KKEY="pu_brain_kind_v1", k0="", kPick=""; try{ k0=localStorage.getItem(KKEY)||""; }catch(e){}
+  if(!k0&&B.kind){ k0=B.kind; try{ localStorage.setItem(KKEY,k0); }catch(e){} }
+  [].forEach.call(el("wvB_kind").children,function(b){ if(b.getAttribute("data-v")===k0) b.className="sel"; });
+  function kOff(){ el("wvKPop").hidden=true; }
+  el("wvB_kind").addEventListener("click",function(e){
+    var t=e.target.closest("button"); if(!t||kind()) return;
+    kPick=t.getAttribute("data-v"); el("wvKPopT").textContent=kPick+"로 시작할까요?"; el("wvKPopOk").textContent="네, "+kPick+"로 시작해요";
+    el("wvKPop").hidden=false; el("wvKPopNo").focus();
+  });
+  el("wvKPopNo").addEventListener("click",kOff);
+  el("wvKPop").addEventListener("click",function(e){ if(e.target===this) kOff(); });
+  el("wvKPopOk").addEventListener("click",function(){
+    if(!kPick||kind()) return kOff();
+    [].forEach.call(el("wvB_kind").children,function(b){ b.className=b.getAttribute("data-v")===kPick?"sel":""; });
+    B.kind=kPick; try{ localStorage.setItem(KKEY,kPick); }catch(e){}
+    kOff(); applyKind(); drawStep(); top();
+  });
+  el("wvDoneGo").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("topic"); history.replaceState(null,"","#topic"); window.scrollTo({top:0,behavior:"smooth"}); } });
+  el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); top(); } });
   ["wvS1","wvS2a","wvS3"].forEach(function(id){ el(id).addEventListener("input",drawStep); });
   el("wvS4").addEventListener("input",function(){ P.m.just=false; drawStep(); });
   el("wvM5").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ b.className=b.className==="sel"?"":"sel"; P.m.just=false; drawStep(); } });
@@ -1572,7 +1622,7 @@ async function share(id, title){
   el("wvToS").addEventListener("click",function(){ step=2; drawStep(); });
   el("wvPopOk").addEventListener("click",popOff);
   el("wvPop").addEventListener("click",function(e){ if(e.target===this) popOff(); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape") popOff(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ popOff(); kOff(); } });
   function capShow(f){
     var im=el("wvB_capImg"); im.src=URL.createObjectURL(f); im.hidden=false;
     el("wvB_capNote").textContent="미리보기만 돼요. 아직 저장되지는 않아요.";
