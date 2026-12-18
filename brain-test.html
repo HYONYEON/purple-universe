@@ -332,6 +332,16 @@
   .bt-copy{flex:0 0 auto; height:44px; padding:0 18px; border-radius:100px; border:1px solid var(--border-strong); background:none; color:var(--text); font-family:inherit; font-size:16px; font-weight:600; cursor:pointer;}
   .bt-copy:hover{background:var(--surface-2);}
   .bt-copy.done{border-color:var(--purple-bright); color:var(--purple-pale);}
+  /* 3단계 부스트 맛보기(2026-12-18) */
+  .bt-seed[hidden], .b3-wait[hidden]{display:none;}
+  .b3-sec{margin-top:28px;} .b3-sec h4{font-size:19px; font-weight:700;} .b3-sec h4 small{font-size:14.5px; font-weight:500; color:var(--text-faint); margin-left:8px;}
+  .b3-sec .bt-cards{margin-top:12px;}
+  .b3-rows{margin-top:12px; border:1px solid var(--border); border-radius:16px; background:var(--surface); padding:4px 22px;}
+  .b3-rows div{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--border); font-size:17px; line-height:1.6; word-break:keep-all;} .b3-rows div:first-child{border-top:0;}
+  .b3-rows b{flex:none; min-width:84px; font-weight:700; color:var(--purple-bright);} .b3-rows.num b{min-width:20px;}
+  .b3-wait{margin-top:22px; padding:22px 24px; border-radius:16px; border:1px dashed var(--border-strong); background:rgba(124,77,255,.07); font-size:17px;} .b3-wait .btn{margin-top:14px;}
+  .bt-more .btn{margin-top:14px;} .b3-reset{display:block; margin-top:16px; background:none; border:0; padding:0; font:inherit; font-size:14.5px; color:var(--text-faint); text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+  @media(max-width:720px){ .b3-rows{padding:4px 18px;} .b3-rows div{flex-direction:column; gap:2px;} .b3-rows.num div{flex-direction:row; gap:12px;} }
   .bt-again{margin-top:14px; background:none; border:none; font-family:inherit; color:var(--purple-pale); font-size:16.5px; font-weight:600; cursor:pointer;}
   .bt-again:hover{color:var(--text);}
   .bt-more{margin-top:30px; padding:22px 24px; border-radius:16px; border:1px dashed var(--border-strong); background:rgba(124,77,255,.07);}
@@ -795,7 +805,7 @@ if(EMBED){
       <details class="wv-det"><summary>벤치마킹할 계정<i>준비 중</i></summary><small>추천 계정은 준비 중이에요. 지금은 어떤 계정을 보여 드릴지만 나와요.</small><ul id="wvPAc"></ul></details>
       <details class="wv-det"><summary>참고할 콘텐츠</summary><ul id="wvPCt"></ul></details>
       <details class="wv-det"><summary>30일 액션리스트</summary><ul id="wvPD30"></ul></details>
-      <div class="wv-foot"><small>무료 부스트가 한 번 남았어요.</small><button class="wv-go" id="wvP3Go" type="button">3단계 부스트로 가기 →</button></div>
+      <div class="wv-foot"><small id="wvP3Tip">무료 부스트가 한 번 남았어요.</small><button class="wv-go" id="wvP3Go" type="button">3단계 부스트로 가기 →</button></div>
       </div>
     </div>
 
@@ -835,21 +845,25 @@ if(EMBED){
 
   <!-- 주제 뽑기: 한 단어 → 주제 3개 (단어 · 문장 틀은 brain-data.js) -->
   <section class="panel" id="p-topic">
-    <h2 class="bt-h">'국산' 말고, <em>오늘 올릴 주제 3개</em></h2>
-    <p class="bt-lead">가게나 제품을 한 단어로 적어 보세요. 바로 뽑아 드려요.</p>
+    <!-- 3단계 부스트 · 브레인 부스트 맛보기(2026-12-18 대표님 '3단계 만들어'): 키워드 하나 → 콘텐츠 주제 · 쇼폼 스크립트 · 인트로 · 썸네일 멘트. 무료는 딱 한 번(pu_brain_boost3_v1). AI 없이 틀에 단어를 끼워 넣는 예시 -->
+    <h2 class="bt-h">3단계 부스트 · <em>브레인 부스트 맛보기</em></h2>
+    <p class="bt-lead" id="btLead">키워드 하나만 적어 보세요. 주제, 쇼폼 스크립트, 인트로, 썸네일 멘트가 한 번에 나와요.</p>
+    <div class="b3-wait" id="b3Wait" hidden>1단계와 2단계를 먼저 받아 주세요.<br><button class="btn btn-p" type="button" id="b3ToW">이어서 하기 →</button></div>
     <form class="bt-seed" id="btForm" autocomplete="off">
-      <input id="btIn" type="text" maxlength="20" placeholder="예: 주방가위" aria-label="가게나 제품 한 단어">
-      <button class="btn btn-p" type="submit">주제 뽑기</button>
+      <input id="btIn" type="text" maxlength="20" placeholder="예: 주방가위" aria-label="키워드 하나">
+      <button class="btn btn-p" type="submit">부스트 받기</button>
     </form>
-    <p class="bt-tip">뭘 적을지 모르겠다면<button type="button" id="btEx">예시로 해 보기</button></p>
+    <p class="bt-tip" id="btTip">무료 부스트 마지막 한 번이에요. 뭘 적을지 모르겠다면<button type="button" id="btEx">예시 넣어 보기</button></p>
     <p class="bt-err" id="btErr" hidden></p>
     <div id="btOut" hidden>
       <h3 class="bt-title" id="btTitle"></h3>
-      <div class="bt-cards" id="btCards"></div>
-      <button class="bt-again" type="button" id="btAgain">다른 주제로 다시 뽑기 ↻</button>
+      <p class="bt-tip">지금은 예시 틀이에요. 곧 내 세계관에 맞춰 만들어 드려요.</p>
+      <div id="btCards"></div>
       <div class="bt-more">
-        <b>주제를 뽑았다면, 전략으로 이어 가세요</b>
-        <p><span class="linkish" data-go="prompt">프롬프트 · 템플릿</span>에서 3C · 4H 전략을 짜고, <span class="linkish" data-go="check">체크리스트</span>로 하나씩 만들어 보세요.</p>
+        <b>무료 부스트를 다 썼어요</b>
+        <p>스탠다드에서는 매월 10회, 키워드마다 주제 10가지와 스크립트 뼈대, 마케팅 전략까지 받아요.</p>
+        <button class="btn btn-p" type="button" id="b3Plan">요금제 보기</button>
+        <button class="b3-reset" type="button" id="b3Reset">수정용: 부스트 세 번 처음부터 다시 해 보기</button>
       </div>
     </div>
   </section>
@@ -939,7 +953,7 @@ if(EMBED){
 <div class="toast" id="toast"></div>
 <script src="brain-data.js?v=1"></script>
 <script>
-/* ---------- 주제 뽑기: 한 단어 → 세 갈래(발견 · 공감 · 구매)에서 하나씩. AI를 부르지 않고 틀에 단어를 끼워 넣어요 ---------- */
+/* ---------- 3단계 부스트 맛보기: 키워드 하나 → 주제 셋(발견 · 공감 · 구매) + 스크립트 · 인트로 · 썸네일 멘트. AI를 부르지 않고 틀에 단어를 끼워 넣어요 ---------- */
 (function(){
   var LAYERS = (window.PU_BRAIN && window.PU_BRAIN.layers) || [];
   var SKIP = ['팀채팅', '먼 비유', '연구 결과', '레퍼런스'];
@@ -952,38 +966,68 @@ if(EMBED){
     return String(frame || '').replace(/\{k\}(을|은)?/g, function(m, j){ return kw + (j ? (j === '을' ? (bat ? '을' : '를') : (bat ? '은' : '는')) : ''); });
   }
   function el(id){ return document.getElementById(id); }
-  var seed = '', last = {};
-  function draw(){
-    var html = '';
+  /* 3단계 부스트: 무료는 한 번. 1단계 확정 + 2단계 받은 뒤에 열린다. 받은 결과는 B3KEY에 저장해 다시 들어와도 보인다 */
+  var B3KEY = 'pu_brain_boost3_v1';
+  function rd(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }
+  function ready(){ var l = rd('pu_brain_lines_v1'), b2 = false; try{ b2 = !!localStorage.getItem('pu_brain_boost2_v1'); }catch(e){} return !!(l && l.ok && b2); }
+  function topics(kw){
+    var out = [];
     PICK.forEach(function(id){
       var layer = LAYERS.filter(function(l){ return l.id === id; })[0];
       if(!layer) return;
-      var pool = layer.words.filter(function(w){ return SKIP.indexOf(w.w) < 0 && w.w !== last[id]; });
+      var pool = layer.words.filter(function(w){ return SKIP.indexOf(w.w) < 0; });
       var w = pool[Math.floor(Math.random() * pool.length)];
-      if(!w) return;
-      last[id] = w.w;
-      var text = fill(w.frame, seed);
-      html += '<div class="bt-card"><div><div class="bt-kind">' + esc(KIND[id]) + '</div><div class="bt-sent">' + esc(text) + '</div>' +
-        (w.note ? '<div class="bt-note">' + esc(w.note) + '</div>' : '') + '</div><button class="bt-copy" type="button" data-t="' + esc(text) + '">복사</button></div>';
+      if(w) out.push({ kind: KIND[id], text: fill(w.frame, kw), note: w.note || '' });
     });
-    el('btTitle').textContent = '‘' + seed + '’로 오늘 올릴 주제예요';
-    el('btCards').innerHTML = html;
-    el('btOut').hidden = false;
+    return out;
   }
+  function rows(list, num){ return '<div class="b3-rows' + (num ? ' num' : '') + '">' + list.map(function(r){ return '<div><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>'; }
+  function render(d){
+    var k = d.kw, l = rd('pu_brain_lines_v1') || {}, msg = l.m || '';
+    var h = '<div class="b3-sec"><h4>콘텐츠 주제</h4><div class="bt-cards">' + d.topics.map(function(t){
+      return '<div class="bt-card"><div><div class="bt-kind">' + esc(t.kind) + '</div><div class="bt-sent">' + esc(t.text) + '</div>' +
+        (t.note ? '<div class="bt-note">' + esc(t.note) + '</div>' : '') + '</div><button class="bt-copy" type="button" data-t="' + esc(t.text) + '">복사</button></div>'; }).join('') + '</div></div>';
+    h += '<div class="b3-sec"><h4>쇼폼 스크립트<small>첫 번째 주제로</small></h4>' + rows([
+      ['인트로', fill('{k}을 고를 때 이것부터 보세요.', k)],
+      ['몰입', '이유 한 가지를 직접 하는 장면으로 보여 줘요. 손님이 자주 하는 말 한 마디를 넣어요.'],
+      ['콜 투 액션', msg ? '끝 문장은 ‘' + msg + '’. 그다음 프로필 링크를 안내해요.' : '끝에 한 문장으로 정리하고 프로필 링크를 안내해요.']]) + '</div>';
+    h += '<div class="b3-sec"><h4>인트로에 들어갈 것<small>첫 3초</small></h4>' + rows([
+      ['1', fill('{k}을 사기 전에 이것만 보세요.', k)], ['2', fill('{k}은 다 똑같다고요? 한 가지가 달라요.', k)], ['3', fill('매일 {k}을 만지는 사람이 알려 드려요.', k)]], true) + '</div>';
+    h += '<div class="b3-sec"><h4>썸네일 멘트</h4>' + rows([
+      ['1', k + ', 이것만 보세요'], ['2', k + '의 진짜 차이'], ['3', '사장님만 아는 ' + k]], true) + '</div>';
+    var c = k.charCodeAt(k.length - 1), jong = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : 0;
+    el('btTitle').textContent = '‘' + k + '’' + (jong && jong !== 8 ? '으로' : '로') + ' 받은 부스트예요';
+    el('btCards').innerHTML = h;
+  }
+  function state(){
+    var d = rd(B3KEY), ok = ready();
+    el('b3Wait').hidden = !!d || ok; el('btForm').hidden = !!d || !ok; el('btTip').hidden = !!d || !ok; el('btLead').hidden = !!d;
+    if(d && d.kw && d.topics) render(d);
+    el('btOut').hidden = !(d && d.kw && d.topics);
+  }
+  window.puB3 = state;
   function run(){
     var v = el('btIn').value.replace(/\s+/g, ' ').trim();
-    if(!v){ el('btErr').textContent = '한 단어만 적어 주세요.'; el('btErr').hidden = false; el('btIn').focus(); return; }
+    if(!v){ el('btErr').textContent = '키워드 하나만 적어 주세요.'; el('btErr').hidden = false; el('btIn').focus(); return; }
     if(!LAYERS.length){ el('btErr').textContent = '잠시 뒤에 다시 해 주세요.'; el('btErr').hidden = false; return; }
     el('btErr').hidden = true;
-    if(v !== seed) last = {};
-    seed = v; draw();
+    if(!ready() || rd(B3KEY)) return state();
+    try{ localStorage.setItem(B3KEY, JSON.stringify({ kw: v, topics: topics(v), at: Date.now() })); }catch(e){}
+    state(); if(typeof window.puDrawStep === 'function') window.puDrawStep();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   el('btForm').addEventListener('submit', function(e){ e.preventDefault(); run(); });
-  el('btAgain').addEventListener('click', draw);
   el('btEx').addEventListener('click', function(){
     var cur = el('btIn').value.trim(), list = EXAMPLES.filter(function(x){ return x !== cur; });
-    el('btIn').value = list[Math.floor(Math.random() * list.length)]; run();
+    el('btIn').value = list[Math.floor(Math.random() * list.length)]; el('btIn').focus();
   });
+  el('b3ToW').addEventListener('click', function(){ var b = el('wvEdit'); if(b) b.click(); });
+  el('b3Plan').addEventListener('click', function(){ var b = el('dCta'); if(b) b.click(); });
+  el('b3Reset').addEventListener('click', function(){
+    try{ ['pu_brain_lines_v1', 'pu_brain_boost2_v1', B3KEY].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
+    location.reload();
+  });
+  state();
   el('btCards').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.bt-copy') : null; if(!b) return;
     var t = b.getAttribute('data-t');
@@ -1714,8 +1758,11 @@ async function share(id, title){
   var B2KEY="pu_brain_boost2_v1", B2=false; try{ B2=!!localStorage.getItem(B2KEY); }catch(e){}
   function drawPlan(){
     el("wvB2").hidden=B2; el("wvPlan").hidden=!B2;
-    var left=3-(L?1:0)-(L&&B2?1:0), pc=Math.round(left/3*100);
+    var u3=false; try{ u3=!!localStorage.getItem("pu_brain_boost3_v1"); }catch(e){}
+    var left=3-(L?1:0)-(L&&B2?1:0)-(u3?1:0), pc=Math.round(left/3*100);
     el("dMeterB").textContent=left+" / 3회 남음"; el("dMeterI").style.background="linear-gradient(90deg,var(--gold) "+pc+"%,rgba(232,184,94,.2) "+pc+"%)";
+    el("wvP3Tip").textContent=u3?"3단계까지 다 받았어요.":"무료 부스트가 한 번 남았어요."; el("wvP3Go").textContent=u3?"3단계 결과 보기 →":"3단계 부스트로 가기 →";
+    if(typeof window.puB3==="function") window.puB3();
     if(!B2) return;
     var x=exs().plan, row=function(r){ return "<li><b>"+r[0]+"</b><span>"+r[1]+"</span></li>"; };
     el("wvPSt").innerHTML=x.st.map(row).join(""); el("wvPCt").innerHTML=x.ct.map(row).join(""); el("wvPD30").innerHTML=x.d30.map(row).join("");
@@ -1794,6 +1841,7 @@ async function share(id, title){
     kOff(); applyKind(); drawStep(); top();
   });
   el("wvDoneGo").addEventListener("click",function(){ step=7; drawStep(); top(); });
+  window.puDrawStep=drawStep;
   el("wvB2Go").addEventListener("click",function(){ B2=true; try{ localStorage.setItem(B2KEY,"1"); }catch(e){} drawStep(); top(); });
   el("wvP3Go").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("topic"); history.replaceState(null,"","#topic"); window.scrollTo({top:0,behavior:"smooth"}); } });
   el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); if(P.m.ok) step=6; drawStep(); top(); } });
