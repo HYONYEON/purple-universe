@@ -467,6 +467,41 @@
     .wv-kind button:hover span, .wv-kind button:hover li{color:var(--gold-soft);} .wv-kind button:hover li::before{color:var(--gold);}
   }
   @media(prefers-reduced-motion:reduce){ .wv-kind button{transition:none;} .wv-kind button:hover, .wv-kind button.pk{transform:none;} .wv-kind button:hover::after, .wv-kind button.pk::after{animation:none;} }
+  /* 요금제 팝업 */
+  .pl-pop{position:fixed; inset:0; z-index:210; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(8,5,15,.82); backdrop-filter:blur(4px);}
+  .pl-pop[hidden]{display:none;}
+  .pl-box{position:relative; width:100%; max-width:1120px; max-height:calc(100vh - 40px); overflow:auto; background:var(--bg-alt); border:1.5px solid var(--purple); border-radius:22px; padding:30px 26px 22px; box-shadow:0 30px 70px -20px rgba(0,0,0,.8);}
+  .pl-box h3{font-size:24px; line-height:1.4; margin:0 0 22px; text-align:center; word-break:keep-all;}
+  .pl-x{position:absolute; top:12px; right:14px; width:40px; height:40px; border:0; background:none; color:var(--purple-pale); font-size:30px; line-height:1; cursor:pointer;}
+  .pl-cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; padding:8px 4px;}
+  .pl-card{position:relative; border:1px solid rgba(169,139,255,.22); border-radius:20px; padding:22px 18px 20px; background:linear-gradient(158deg,rgba(124,77,255,.2),rgba(58,36,120,.26) 34%,rgba(22,15,44,.92) 72%,#100B1E); transition:transform .28s,opacity .28s,box-shadow .28s,border-color .28s;}
+  .pl-card h4{font-size:23px; line-height:1.3; margin:0;}
+  .pl-one{margin:6px 0 0; font-size:15.5px; color:var(--purple-pale); white-space:nowrap; letter-spacing:-.03em;}
+  .pl-price{display:inline-block; margin-top:18px; padding:4px 12px; border-radius:999px; border:1px solid rgba(232,184,94,.8); font-size:16px; line-height:1.3; color:var(--gold-soft);}
+  .pl-btn{display:block; margin-top:16px; padding:10px 0; border-radius:999px; text-align:center; font-size:15px; font-weight:700; border:1px solid var(--purple); color:#C9B6FF; background:rgba(124,77,255,.08);}
+  .pl-btn.now{border-color:rgba(169,139,255,.3); color:var(--purple-pale); background:none;}
+  .pl-grp{margin:18px 0 0; padding-top:14px; border-top:1px solid rgba(169,139,255,.2); font-size:15px; font-weight:700; color:var(--purple-bright,#A98BFF);}
+  .pl-card ul{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:9px;}
+  .pl-card li{position:relative; padding-left:22px; font-size:15.5px; line-height:1.5; color:var(--purple-pale); word-break:keep-all;}
+  .pl-card li::before{content:""; position:absolute; left:2px; top:7px; width:10px; height:5px; border-left:2px solid #A98BFF; border-bottom:2px solid #A98BFF; transform:rotate(-45deg);}
+  .pl-badge{position:absolute; top:20px; right:16px; padding:2px 12px; border-radius:999px; background:linear-gradient(118deg,#C6A06A,#F4E6BC 46%,#C9A46E); color:#2B1F0D; font-size:14px; font-weight:700; font-style:normal;}
+  .pl-note{margin:16px 0 0; text-align:center; font-size:15px; color:var(--purple-pale); opacity:.7;}
+  @media(hover:hover){
+    .pl-cards:has(.pl-card:hover) .pl-card:not(:hover){opacity:.45;}
+    .pl-card:hover{transform:translateY(-6px) scale(1.02); z-index:2; border-color:transparent;
+      background:linear-gradient(158deg,rgba(124,77,255,.46),rgba(76,46,160,.42) 34%,rgba(26,17,54,.95) 74%,#120C22);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 28px 52px rgba(0,0,0,.6),0 12px 36px rgba(232,184,94,.22);}
+    .pl-card:hover::after{content:""; position:absolute; inset:-3px; border-radius:23px; padding:3px; pointer-events:none;
+      background:conic-gradient(from var(--wvang),#E8B85E 0deg,#FFF1C9 40deg,#E8B85E 90deg,rgba(232,184,94,.15) 170deg,rgba(124,77,255,.55) 230deg,rgba(232,184,94,.15) 290deg,#E8B85E 360deg);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:wvspin 3.5s linear infinite;}
+    .pl-card:hover li, .pl-card:hover .pl-grp{color:var(--gold-soft);} .pl-card:hover li::before{border-color:var(--gold);}
+  }
+  @media(prefers-reduced-motion:reduce){ .pl-card{transition:none;} .pl-card:hover{transform:none;} .pl-card:hover::after{animation:none;} }
+  @media(max-width:900px){
+    .pl-pop{padding:12px;} .pl-box{padding:26px 0 18px; max-height:calc(100vh - 24px);} .pl-box h3{font-size:21px; padding:0 44px; margin-bottom:14px;}
+    .pl-cards{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding:6px 18px 10px; -webkit-overflow-scrolling:touch;}
+    .pl-card{flex:0 0 78%; scroll-snap-align:center;}
+  }
   .wv .wv-f .wv-warn{font-size:17px; line-height:1.6; color:var(--text); background:rgba(124,77,255,.14); border:1.5px solid var(--purple); border-radius:14px; padding:12px 16px; margin:8px 0 14px; word-break:keep-all;}
   .wv-warn strong{color:#fff; font-weight:700; text-decoration:underline; text-underline-offset:4px;}
   .wv .wv-f small.wv-kindtip{display:block; font-size:15.5px; color:var(--text-dim); margin-top:14px;}
@@ -1410,7 +1445,6 @@ function go(k, openId){
   $('me').style.display = k === 'prompt' ? '' : 'none';
   if(openId && $(openId)){ openSet.add(openId); $(openId).classList.add('open'); setTimeout(() => $(openId).scrollIntoView({ behavior:'smooth' }), 60); }
 }
-$('dCta').addEventListener('click', () => toast('스탠다드는 준비 중이에요'));
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b){ if(!wDone()){ toast('세계관을 먼저 다 세워 주세요'); go('world'); return; } go(b.dataset.tab); history.replaceState(null, '', '#' + b.dataset.tab); } });
 document.addEventListener('click', e => { const l = e.target.closest('.linkish[data-go]'); if(l) go(l.dataset.go, l.dataset.open); });
 
@@ -1670,6 +1704,26 @@ async function share(id, title){
   });
   applyKind();
   drawStep();
+})();
+</script>
+
+<!-- 요금제 팝업(2026-12-18 대표님): 위의 '스탠다드 시작하기'를 누르면 뜸. 내용은 service.html 구독 탭 PLANS와 같게 맞출 것 -->
+<div class="pl-pop" id="plPop" role="dialog" aria-modal="true" aria-labelledby="plPopT" hidden>
+  <div class="pl-box">
+    <button class="pl-x" id="plX" type="button" aria-label="닫기">×</button>
+    <h3 id="plPopT">플랜을 골라 보세요</h3>
+    <div class="pl-cards"><div class="pl-card"><h4>무료</h4><p class="pl-one">처음 한번 써 보고 싶은 분</p><b class="pl-price">회원가입 후 이용</b><span class="pl-btn now">지금 이용 중</span><p class="pl-grp">써 볼 수 있는 것</p><ul><li>브레인 부스트 3회</li><li>벤치마킹 계정 추천</li><li>꼭 봐야 할 콘텐츠</li><li>30일 액션리스트</li></ul></div><div class="pl-card"><h4>스탠다드</h4><p class="pl-one">혼자 꾸준히 올리고 싶은 분</p><b class="pl-price">월 19,900원</b><span class="pl-btn">준비 중이에요</span><p class="pl-grp">무료의 모든 기능 +</p><ul><li>매월 브레인 부스트 10회</li><li>VOD 강의 20강</li><li>완강 시 프라이빗 피드백</li><li>레퍼런스 창고 게시판</li></ul></div><div class="pl-card"><i class="pl-badge">추천</i><h4>Pro</h4><p class="pl-one">피드백 받으며 빨리 늘고 싶은 분</p><b class="pl-price">월 99,000원</b><span class="pl-btn">준비 중이에요</span><p class="pl-grp">스탠다드의 모든 기능 +</p><ul><li>매월 브레인 부스트 30회</li><li>Pro 전용 강의</li><li>유튜브 라이브 피드백</li><li>Pro 전용 게시판</li></ul></div><div class="pl-card"><h4>Elite</h4><p class="pl-one">옆에서 챙겨 주길 원하는 분</p><b class="pl-price">월 349,000원</b><span class="pl-btn">준비 중이에요</span><p class="pl-grp">Pro의 모든 기능 +</p><ul><li>브레인 부스트 무제한</li><li>전담 매니저 피드백</li><li>두 리더의 1:1 줌코칭</li><li>최신 자료 최우선 공유</li><li>Elite 전용 게시판</li></ul></div></div>
+    <p class="pl-note">곧 열려요 · 구성과 가격은 바뀔 수 있어요.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById("plPop");
+  function off(){ pop.hidden=true; document.body.style.overflow=""; }
+  document.getElementById("dCta").addEventListener("click",function(){ pop.hidden=false; document.body.style.overflow="hidden"; });
+  document.getElementById("plX").addEventListener("click",off);
+  pop.addEventListener("click",function(e){ if(e.target===pop) off(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !pop.hidden) off(); });
 })();
 </script>
 </body>
