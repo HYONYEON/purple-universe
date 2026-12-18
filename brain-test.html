@@ -540,6 +540,18 @@
   .wv.pick #wvS1{display:block !important;}
   .wv-back{margin-top:18px;} .wv-back button{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
   .wv-q{margin-top:22px;}
+  /* 한 줄 정리 결과 화면(2026-12-18). 금색은 확정한 뒤에만 */
+  .wv-lnote{font-size:15.5px; color:var(--text-dim); margin:0 0 16px;}
+  .wv-line{padding:16px 0; border-top:1px solid var(--border);} .wv-line:first-child{border-top:0; padding-top:0;}
+  .wv-line > em{display:block; font-style:normal; font-size:15.5px; font-weight:700; color:var(--purple-bright); margin-bottom:8px;}
+  .wv-line .wv-chips{margin-top:0;} .wv-line .wv-chips u{font-size:16px; padding:5px 13px;}
+  .wv-lrow{display:flex; gap:10px; align-items:stretch;}
+  .wv-lrow textarea{flex:1; min-width:0; font:inherit; font-size:18px; font-weight:600; line-height:1.5; color:var(--text); background:var(--bg-alt); border:1.5px solid var(--border); border-radius:14px; padding:12px 16px; outline:none; resize:none; overflow:hidden; word-break:keep-all;}
+  .wv-lrow textarea:focus{border-color:var(--purple-bright); box-shadow:0 0 0 3px rgba(124,77,255,.18);}
+  .wv-re{flex:none; font:inherit; font-size:15px; font-weight:600; color:var(--purple-pale); background:none; border:1.5px solid var(--border); border-radius:14px; padding:0 14px; cursor:pointer; white-space:nowrap;}
+  .wv-re:hover:not(:disabled){border-color:var(--purple-bright);} .wv-re:disabled{color:var(--text-faint); cursor:default;} .wv-re[hidden]{display:none;}
+  #wvS5.ok .wv-lrow textarea{border-color:var(--gold); background:rgba(232,184,94,.07);}
+  @media(max-width:720px){ .wv-lrow{flex-direction:column;} .wv-lrow textarea{flex:none; width:100%;} .wv-re{align-self:flex-start; padding:9px 14px;} }
   .wv-q h3{font-size:20px; font-weight:700; margin:0 0 12px;}
   .wv-q h3 span{font-size:15px; font-weight:400; color:var(--text-dim); margin-left:8px;}
   .wv-ei{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
@@ -676,6 +688,7 @@ if(EMBED){
     <div class="wv-steps" id="wvSteps"><button type="button" data-s="1"><small>1</small><b>기본 정보</b></button><button type="button" data-s="2"><small>2</small><b>Contents</b></button><button type="button" data-s="3"><small>3</small><b>Community</b></button><button type="button" data-s="4"><small>4</small><b>Commerce</b></button></div>
 
     <!-- 단계 1 · 기본 정보 (여섯 항목). 적은 글은 이 브라우저에만 저장(pu_brain_basic_v1), 캡처 그림은 미리보기만 -->
+    <p class="wv-back" id="wvToLP" hidden style="margin:0 0 4px;"><button type="button" id="wvToL">한 줄 정리 보기 →</button></p>
     <div id="wvS1">
       <div class="wv-form">
         <!-- 맨 처음 고르는 것(2026-12-17 대표님): 자영업자 / 셀러 / 프리랜서. 고른 값에 따라 위치 필수 여부, 질문 · 안내 · 예시의 말(가게/손님 ↔ 상품/고객 ↔ 내 일/고객), 캐릭터 이름과 한마디가 달라진다(스크립트의 T) -->
@@ -732,7 +745,18 @@ if(EMBED){
         <ul class="wv-guide" id="wvMG"><li>지금 매출과 손님 수 (대략이어도 돼요)</li><li>목표 숫자 (월 매출, 테이블 회전, 예약 수)</li><li>손님 한 분이 보통 쓰는 금액</li><li>지금 하는 홍보 (인스타그램, 플레이스, 광고)</li><li>넓히고 싶은 것 (2호점, 온라인 판매, 새 메뉴)</li></ul>
         <textarea id="wvM" rows="7" maxlength="1500" placeholder="예: 지금 월 매출은 1,500만 원쯤이고 하루 40분 정도 오세요. 목표는 월 3천만 원, 하루 예약 20명이에요. 홍보는 인스타그램만 하고 있고, 내년엔 온라인 주문도 열고 싶어요."></textarea></div>
       <div class="wv-f" style="margin-top:18px;"><b><span id="wvT_toL">콘텐츠를 본 손님이 어디로 오면 좋겠나요?</span> <em>필수</em> <i>여러 개 골라도 돼요</i></b><div class="wv-multi" id="wvM5"><button type="button" data-v="매장 방문">매장 방문</button><button type="button" data-v="예약">예약</button><button type="button" data-v="네이버 플레이스">네이버 플레이스</button><button type="button" data-v="문의">문의</button></div></div>
-      <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button><button class="wv-go" id="wvDoneGo" type="button" hidden>브레인 부스트로 가기 →</button></div>
+      <div class="wv-foot"><small id="wvMNeed"></small><button class="wv-go" id="wvMGo" type="button">세계관 다 적었어요</button></div>
+    </div>
+    <!-- 단계 6 · 한 줄 정리 결과(2026-12-18 대표님 '결과 화면 만들어'). 지금은 AI 없이 예시 글 — 초안 → 고치기·다시 뽑기 → 확정 흐름만. 이 브라우저에만 저장(pu_brain_lines_v1) -->
+    <div id="wvS5" hidden>
+      <div class="wv-q"><h3>내 세계관 한 줄 정리</h3></div>
+      <p class="wv-lnote">지금은 예시 글이에요. 곧 적어 주신 답으로 만들어 드려요.</p>
+      <div class="wv-line"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvLChips"></div></div>
+      <div class="wv-line"><em>딱 하나의 강점</em><div class="wv-lrow"><textarea id="wvL_s" rows="1" maxlength="60" aria-label="딱 하나의 강점"></textarea><button type="button" class="wv-re" data-k="s">다시 뽑기</button></div></div>
+      <div class="wv-line"><em>뾰족하게 모을 고객</em><div class="wv-lrow"><textarea id="wvL_c" rows="1" maxlength="60" aria-label="뾰족하게 모을 고객"></textarea><button type="button" class="wv-re" data-k="c">다시 뽑기</button></div></div>
+      <div class="wv-line"><em>1년 내내 할 말 한 줄</em><div class="wv-lrow"><textarea id="wvL_m" rows="1" maxlength="60" aria-label="1년 내내 할 말 한 줄"></textarea><button type="button" class="wv-re" data-k="m">다시 뽑기</button></div></div>
+      <div class="wv-foot"><small id="wvLNeed"></small><button class="wv-go" id="wvLGo" type="button">이대로 확정</button><button class="wv-go" id="wvDoneGo" type="button" hidden>브레인 부스트로 가기 →</button></div>
+      <p class="wv-back"><button type="button" id="wvLFix" hidden>다시 고치기</button></p>
     </div>
 
     <!-- 질문 단계에 처음 들어올 때 한 번만 뜨는 안내(2026-12-17 대표님). 봤다는 표시는 이 브라우저에 저장(pu_brain_guide_seen_v1) -->
@@ -1630,15 +1654,40 @@ async function share(id, title){
     el(o.box).value=t||""; o.ok=!!trim(t);
     if(k==="m") o.to0=to;
   });
-  try{ var bo=JSON.parse(localStorage.getItem(BKEY)||"null"); if(bo&&bo.name){ B=bo; bSaved=true; step=!saved?2:(!P.s.ok?3:(!P.c.ok?4:5)); } }catch(e){}
+  try{ var bo=JSON.parse(localStorage.getItem(BKEY)||"null"); if(bo&&bo.name){ B=bo; bSaved=true; step=!saved?2:(!P.s.ok?3:(!P.c.ok?4:(!P.m.ok?5:6))); } }catch(e){}
   function mTo(){ return [].filter.call(el("wvM5").children,function(b){ return b.className==="sel"; }).map(function(b){ return b.getAttribute("data-v"); }).join(" · "); }
   function lack(o){ var n=trim(el(o.box).value).length; return n?"":"구체적으로 적어 주세요."; }
   function tip(o,ok){ return trim(el(o.box).value).length<MIN?"길게 적을수록 더 잘 맞아요. 이대로 넘어가도 돼요.":ok; }
   /* 안내 팝업: 글 쓰는 단계(2 · 4 · 5)에 처음 들어올 때 한 번만 */
   var GKEY="pu_brain_guide_seen_v1", gSeen=false; try{ gSeen=!!localStorage.getItem(GKEY); }catch(e){}
   function popOff(){ if(el("wvPop").hidden) return; el("wvPop").hidden=true; gSeen=true; try{ localStorage.setItem(GKEY,"1"); }catch(e){} }
+  /* 한 줄 정리(단계 6): 지금은 예시 글. 줄마다 다시 뽑기 LMAX번, 확정하면 금색. AI를 붙이면 EX 자리에 받아 온 글을 넣는다 */
+  var LKEY="pu_brain_lines_v1", L=null, LMAX=2; try{ L=JSON.parse(localStorage.getItem(LKEY)||"null"); }catch(e){}
+  var EX={"자영업자":{s:["8년째 하루 숙성 반죽을 거르지 않은 소금빵","새벽 4시에 구워 아침 7시에 내는 동네 빵집","밀가루, 버터, 소금으로만 굽는 빵"],c:["아침 7시 출근길에 갓 구운 빵을 찾는 망원동 직장인","아이 간식을 믿고 사고 싶은 동네 엄마 아빠","주말 아침을 빵으로 여는 동네 단골"],m:["오늘 아침 빵은 오늘 새벽에 구워요","하루 지난 빵은 팔지 않아요","매일 먹어도 속 편한 빵만 구워요"]},
+          "셀러":{s:["직접 석 달 써 보고 버틴 살림 도구만 파는 가게","10년 차 주부가 고른, 설거지가 쉬운 그릇","하나를 팔아도 사용법을 손글씨로 적어 보내는 곳"],c:["좁은 주방을 깔끔하게 쓰고 싶은 30대 맞벌이 부부","첫 자취 살림을 제대로 고르고 싶은 사회 초년생","선물할 살림 도구를 찾는 꼼꼼한 사람"],m:["써 보고 좋았던 것만 팔아요","살림이 쉬워지는 도구만 골라요","오래 쓸 물건만 권해요"]},
+          "프리랜서":{s:["동네 가게 로고만 200건 넘게 만든 디자이너","첫 상담부터 시안까지 3일 안에 드리는 디자이너","간판, 메뉴판, 명함을 한 번에 맞춰 주는 디자이너"],c:["가게를 처음 열어 로고가 급한 동네 사장님","오래된 가게 얼굴을 새로 바꾸고 싶은 사장님","디자인은 몰라도 제대로 하고 싶은 1인 사업자"],m:["작은 가게도 얼굴이 있어야 해요","간판만 봐도 어떤 가게인지 알게 해 드려요","3일이면 가게 얼굴이 생겨요"]}};
+  function exs(){ return EX[kind()]||EX["자영업자"]; }
+  function lSave(){ try{ localStorage.setItem(LKEY,JSON.stringify(L)); }catch(e){} }
+  function lMake(){ if(L&&L.n) return; var x=exs(); L={s:x.s[0],c:x.c[0],m:x.m[0],n:{s:0,c:0,m:0},ok:false}; lSave(); }
+  function lFit(){ ["s","c","m"].forEach(function(k){ var i=el("wvL_"+k); if(!i.offsetWidth) return; var h0=i.style.height; i.style.height="auto"; var h=(i.scrollHeight+3)+"px"; i.style.height=h0; if(h!==h0) i.style.height=h; }); }
+  function drawLines(){
+    if(!L) return;
+    var empty=false;
+    ["s","c","m"].forEach(function(k){
+      var i=el("wvL_"+k), b=el("wvS5").querySelector('.wv-re[data-k="'+k+'"]'), left=LMAX-(L.n[k]||0);
+      if(i.value!==L[k]&&document.activeElement!==i) i.value=L[k]||"";
+      i.readOnly=!!L.ok;
+      b.hidden=!!L.ok; b.disabled=left<=0; b.textContent=left>0?"다시 뽑기 · "+left+"번 남음":"다 뽑았어요";
+      if(!trim(L[k])) empty=true;
+    });
+    el("wvLChips").innerHTML=el("wvChips").innerHTML; lFit();
+    el("wvS5").classList.toggle("ok",!!L.ok);
+    el("wvLGo").hidden=!!L.ok; el("wvLGo").disabled=empty; el("wvLFix").hidden=!L.ok;
+    el("wvLNeed").textContent=L.ok?"확정했어요.":(empty?"빈 줄을 채워 주세요.":"직접 고치거나 다시 뽑아도 돼요.");
+  }
   function drawStep(){
-    el("wvS1").hidden=step!==1; el("wvS2").hidden=step!==2; el("wvS2a").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
+    if(step===6&&!(L&&L.n)) lMake();
+    el("wvS1").hidden=step!==1; el("wvS5").hidden=step!==6; el("wvS2").hidden=step!==2; el("wvS2a").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
     var t=el("wvSteps").children, c2=step===2||step===3, d2=P.s.ok&&saved;
     function tile(i,on,done){ t[i].className=on?"now":(done?"done":""); t[i].firstChild.textContent=(i+1)+(on?" · 지금 차례":(done?" · 적었어요":"")); }
     tile(0,step===1,bSaved); tile(1,c2,d2); tile(2,step===4,P.c.ok); tile(3,step===5,P.m.ok);
@@ -1651,13 +1700,15 @@ async function share(id, title){
     var x=lack(P.m)||(mTo()?"":tk().who+"이 어디로 오면 좋을지도 골라 주세요.");
     el("wvMGo").disabled=!!x; el("wvMGo").textContent=P.m.just&&!x?"저장했어요 ✓":"세계관 다 적었어요";
     el("wvMNeed").textContent=x||(P.m.just?"이 브라우저에 저장했어요. 네 칸을 한 줄씩 정리해 주는 기능은 준비 중이에요.":tip(P.m,"좋아요. 버튼을 눌러 저장해 주세요."));
-    el("wvStr").textContent=P.s.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Contents에서 정해요";
-    el("wvCus").textContent=P.c.ok?"적었어요. 한 줄 정리는 준비 중이에요.":"Community에서 정해요";
-    var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0); el("wvState").textContent=(dn===4?"다 적었어요 · ":"세우는 중 · ")+dn+" / 4";
-    el("wvMsg").textContent=dn===4?"다 적었어요. 한 줄 정리는 준비 중이에요.":"네 단계를 다 적으면 정해져요";
+    var dn=(bSaved?1:0)+(d2?1:0)+(P.c.ok?1:0)+(P.m.ok?1:0), ln=dn===4&&L;
+    el("wvStr").textContent=ln?L.s:(P.s.ok?"적었어요. 다 적으면 한 줄로 정리돼요.":"Contents에서 정해요");
+    el("wvCus").textContent=ln?L.c:(P.c.ok?"적었어요. 다 적으면 한 줄로 정리돼요.":"Community에서 정해요");
+    el("wvState").textContent=(dn===4?(L&&L.ok?"확정했어요 · ":"다 적었어요 · "):"세우는 중 · ")+dn+" / 4";
+    el("wvMsg").textContent=ln?L.m:"네 단계를 다 적으면 정해져요";
+    el("wvToLP").hidden=!(ln&&step!==6); drawLines();
     var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:[-1,-1,0,1,2,3][step], bx=sl[0]&&sl[0].parentNode;
     [].forEach.call(sl,function(e,i){ e.classList.toggle("cur",i===ci); }); if(bx) bx.classList.toggle("foc",ci>=0);
-    el("wvDoneGo").hidden=dn!==4; el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
+    el("wvDoneGo").hidden=!(dn===4&&L&&L.ok); el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
     el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.kind,B.name,B.biz,B.area].filter(Boolean).join(" · "):"";
   }
   function top(){ el("p-world").scrollIntoView({behavior:"smooth",block:"start"}); }
@@ -1687,13 +1738,19 @@ async function share(id, title){
     kOff(); applyKind(); drawStep(); top();
   });
   el("wvDoneGo").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("topic"); history.replaceState(null,"","#topic"); window.scrollTo({top:0,behavior:"smooth"}); } });
-  el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); top(); } });
+  el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); if(L&&P.m.ok) step=6; drawStep(); top(); } });
+  window.addEventListener("resize",lFit); if(window.ResizeObserver) new ResizeObserver(lFit).observe(el("wvS5"));
   ["wvS1","wvS2a","wvS3"].forEach(function(id){ el(id).addEventListener("input",drawStep); });
   el("wvS4").addEventListener("input",function(){ P.m.just=false; drawStep(); });
   el("wvM5").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ b.className=b.className==="sel"?"":"sel"; P.m.just=false; drawStep(); } });
   el("wvQGo").addEventListener("click",function(){ if(!this.disabled) keep("s",4); });
   el("wvCGo").addEventListener("click",function(){ if(!this.disabled) keep("c",5); });
-  el("wvMGo").addEventListener("click",function(){ if(!this.disabled) keep("m",0); });
+  el("wvMGo").addEventListener("click",function(){ if(!this.disabled){ lMake(); keep("m",6); } });
+  el("wvToL").addEventListener("click",function(){ step=6; drawStep(); top(); });
+  el("wvS5").addEventListener("input",function(e){ var k=(e.target.id||"").replace("wvL_",""); if(L&&!L.ok&&L[k]!=null){ L[k]=e.target.value.replace(/\n/g," "); lSave(); drawStep(); } });
+  el("wvS5").addEventListener("click",function(e){ var b=e.target.closest(".wv-re"); if(!b||!L||L.ok||b.disabled) return; var k=b.getAttribute("data-k"), x=exs()[k]; L.n[k]=(L.n[k]||0)+1; L[k]=x[L.n[k]%x.length]; lSave(); drawStep(); });
+  el("wvLGo").addEventListener("click",function(){ if(this.disabled||!L) return; ["s","c","m"].forEach(function(k){ L[k]=trim(L[k]); }); L.ok=true; L.at=Date.now(); lSave(); drawStep(); });
+  el("wvLFix").addEventListener("click",function(){ if(!L) return; L.ok=false; lSave(); drawStep(); });
   el("wvSteps").addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b){ var n=b.getAttribute("data-s"); step=n==="1"?1:(n==="3"?4:(n==="4"?5:(saved?3:2))); drawStep(); } });
   el("wvToS").addEventListener("click",function(){ step=2; drawStep(); });
   el("wvPopOk").addEventListener("click",popOff);
