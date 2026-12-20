@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-21",
+    "title": "",
+    "desc": "대학생 둘이 만든 팬 계정 하나에 매출 두 배",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797802515151_30ou8_1221_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797802515154_4v20v_1221_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797802515158_x776c_1221_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797802515161_e4ix0_1221_B_04_news3.png"
+      }
+    ],
+    "no": 65,
+    "imgtop": 0.106,
+    "ogimg": "images/1797802515249_907s7_og-65.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-19",
     "title": "",
     "desc": "가장 잘 팔린 광고는 누군가 쓰고 있는 모습이었습니다",
