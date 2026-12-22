@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-23",
+    "title": "",
+    "desc": "물건보다 먼저 이야기를 쌓은 곳에 줄이 섰습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1797975248071_3a5k9_1223_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797975248075_4kyaq_1223_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797975248078_iql67_1223_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1797975248082_vpgu7_1223_B_04_news3.png"
+      }
+    ],
+    "no": 66,
+    "imgtop": 0.106,
+    "ogimg": "images/1797975248162_uww52_og-66.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-21",
     "title": "",
     "desc": "대학생 둘이 만든 팬 계정 하나에 매출 두 배",
