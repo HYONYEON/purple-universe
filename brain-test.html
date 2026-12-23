@@ -915,7 +915,7 @@ if(EMBED){
   <section class="panel" id="p-topic">
     <!-- 3단계 부스트 · 브레인 부스트 맛보기(2026-12-18 대표님 '3단계 만들어'): 키워드 하나 → 콘텐츠 주제 3개(주제마다 썸네일 멘트 1개 + 인트로 1개, 2026-12-24 대표님 '주제 1개에 인트로와 썸네일 멘트가 1개씩 따라 나오게') + 첫 주제의 쇼폼 스크립트. 무료는 딱 한 번(pu_brain_boost3_v1). AI 없이 틀에 단어를 끼워 넣는 예시 -->
     <h2 class="bt-h">3단계 부스트 · <em>브레인 부스트 맛보기</em></h2>
-    <p class="bt-lead" id="btLead">키워드 하나만 적어 보세요. 주제마다 썸네일 멘트와 인트로가 붙고, 쇼폼 스크립트도 나와요.</p>
+    <p class="bt-lead" id="btLead">키워드 하나만 적어 보세요. 주제마다 썸네일과 인트로 멘트가 붙고, 쇼폼 스크립트도 나와요.</p>
     <div class="b3-wait" id="b3Wait" hidden>1단계와 2단계를 먼저 받아 주세요.<br><button class="btn btn-p" type="button" id="b3ToW">이어서 하기 →</button></div>
     <form class="bt-seed" id="btForm" autocomplete="off">
       <input id="btIn" type="text" maxlength="20" placeholder="키워드 하나" aria-label="키워드 하나">
@@ -930,7 +930,7 @@ if(EMBED){
       <div id="btCards"></div>
       <div class="bt-more">
         <b>무료 부스트를 다 썼어요</b>
-        <p>스탠다드에서는 매월 10회, 키워드마다 주제 10가지에 썸네일 멘트와 스크립트가 하나씩, 마케팅 전략까지 받아요.</p>
+        <p>스탠다드에서는 매월 10회, 키워드마다 주제 10가지에 썸네일과 스크립트가 하나씩, 마케팅 전략까지 받아요.</p>
         <button class="btn btn-p" type="button" id="b3Plan">요금제 보기</button>
         <button class="b3-reset" type="button" id="b3Reset">수정용: 부스트 세 번 처음부터 다시 해 보기</button>
       </div>
@@ -1060,11 +1060,11 @@ if(EMBED){
       { th: k + '의 진짜 차이', it: fill('{k}은 다 똑같다고요? 한 가지가 달라요.', k) },
       { th: who + k, it: fill('매일 {k}을 만지는 사람이 알려 드려요.', k) },
       { th: k + ', 이것만 보세요', it: fill('{k}을 사기 전에 이것만 보세요.', k) } ];
-    var h = '<div class="b3-sec"><h4>콘텐츠 주제<small>주제마다 썸네일 멘트와 인트로가 하나씩</small></h4><div class="bt-cards">' + d.topics.map(function(t, i){
+    var h = '<div class="b3-sec"><h4>콘텐츠 주제<small>주제마다 썸네일과 인트로 멘트가 하나씩</small></h4><div class="bt-cards">' + d.topics.map(function(t, i){
       var x = EXT[i % EXT.length];
       return '<div class="bt-card"><div><div class="bt-kind">' + esc(t.kind) + '</div><div class="bt-sent">' + esc(t.text) + '</div>' +
         (t.note ? '<div class="bt-note">' + esc(t.note) + '</div>' : '') +
-        '<div class="bt-pair"><div><b>썸네일 멘트</b><span>' + esc(x.th) + '</span></div><div><b>인트로</b><span>' + esc(x.it) + '</span></div></div>' +
+        '<div class="bt-pair"><div><b>썸네일</b><span>' + esc(x.th) + '</span></div><div><b>인트로 멘트</b><span>' + esc(x.it) + '</span></div></div>' +
         '</div><button class="bt-copy" type="button" data-t="' + esc(t.text) + '">복사</button></div>'; }).join('') + '</div></div>';
     h += '<div class="b3-sec"><h4>쇼폼 스크립트<small>첫 번째 주제로</small></h4>' + rows([
       ['인트로', EXT[0].it],
