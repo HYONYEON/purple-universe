@@ -546,6 +546,7 @@
   .wv-pop .wv-two{display:grid; grid-template-columns:1fr 1.5fr; gap:10px;} .wv-pop .wv-two button{white-space:nowrap;}
   .wv-pop .wv-no{font:inherit; font-size:17px; font-weight:600; color:var(--text); background:none; border:1.5px solid var(--border); border-radius:14px; padding:14px 10px; cursor:pointer;}
   .wv-pop p strong{color:#fff;} #wvKPop p strong{color:#FF6B6B;}
+  #wvEPop.used .wv-two{grid-template-columns:1fr;} .wv-back button + button{margin-left:18px;} .wv-back button[hidden]{display:none;}
   .wv-edit{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:1.5px solid var(--border); border-radius:100px; padding:9px 16px; margin-top:14px; cursor:pointer;}
   .wv-edit[hidden], .wv-go[hidden]{display:none;}
   .dside.gate button{opacity:.4;}
@@ -845,7 +846,7 @@ if(EMBED){
       <details class="wv-det"><summary>찐팬 1,000명은 이런 분들</summary><ul id="wvLFan"></ul></details>
       <details class="wv-det"><summary>불편해하는 것 · 원하는 것<i>추정</i></summary><ul id="wvLPain"></ul></details>
       <div class="wv-foot"><small id="wvLNeed"></small><button class="wv-go" id="wvLGo" type="button">이대로 확정</button><button class="wv-go" id="wvDoneGo" type="button" hidden>2단계 부스트로 가기 →</button></div>
-      <p class="wv-back"><button type="button" id="wvLFix" hidden>다시 고치기</button></p>
+      <p class="wv-back"><button type="button" id="wvLFix" hidden>한 줄 다시 고치기</button><button type="button" id="wvEGo">내 답 고치기 (한 번만)</button></p>
       </div>
     </div>
     <!-- 단계 7 · 2단계 부스트(2026-12-18 대표님 '2단계 만들어'): 마케팅·브랜딩 전략 · 벤치마킹할 계정(이름 없이 태그만 — 대표님이 분류한 목록이 생기면 채움) · 참고할 콘텐츠 · 30일 액션리스트. 전부 예시 글. 받았다는 표시는 pu_brain_boost2_v1 -->
@@ -873,6 +874,14 @@ if(EMBED){
         <h3 id="wvKPopT">이대로 시작할까요?</h3>
         <p><strong>주의! 한 번 고르면 다시 바꿀 수 없어요.</strong></p>
         <div class="wv-two"><button class="wv-no" id="wvKPopNo" type="button">다시 고를게요</button><button class="wv-go" id="wvKPopOk" type="button">네, 시작해요</button></div>
+      </div>
+    </div>
+    <!-- 답 고치기 확인(2026-12-24 대표님): 무료 회원은 가입 후 최초 1회만. 고치면 1 · 2단계를 새로 받는다. 썼다는 표시는 이 브라우저에 저장(pu_brain_edit_v1) -->
+    <div class="wv-pop" id="wvEPop" role="alertdialog" aria-modal="true" aria-labelledby="wvEPopT" hidden>
+      <div>
+        <h3 id="wvEPopT">답은 한 번만 고칠 수 있어요</h3>
+        <p id="wvEPopP">고치면 1단계 결과지와 2단계 전략을 새로 받아요.</p>
+        <div class="wv-two"><button class="wv-no" id="wvEPopNo" type="button">그대로 둘게요</button><button class="wv-go" id="wvEPopOk" type="button">네, 고칠게요</button></div>
       </div>
     </div>
     <div class="wv-pop" id="wvPop" role="dialog" aria-modal="true" aria-labelledby="wvPopT" hidden>
@@ -971,7 +980,7 @@ if(EMBED){
       <div class="dr-slot"><em>딱 하나의 강점</em><p id="wvStr">Contents에서 정해요</p></div>
       <div class="dr-slot"><em>뾰족하게 모을 고객</em><p id="wvCus">Community에서 정해요</p></div>
       <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">네 단계를 다 적으면 정해져요</p></div>
-      <button class="wv-edit" id="wvEdit" type="button" hidden>세계관 고치기</button>
+      <button class="wv-edit" id="wvEdit" type="button" hidden>내 세계관 보기</button>
     </div>
     <div class="dr-box gold">
       <h3 id="drGoldT">세계관을 다 세우면</h3>
@@ -1093,7 +1102,7 @@ if(EMBED){
   el('b3ToW').addEventListener('click', function(){ var b = el('wvEdit'); if(b) b.click(); });
   el('b3Plan').addEventListener('click', function(){ var b = el('dCta'); if(b) b.click(); });
   el('b3Reset').addEventListener('click', function(){
-    try{ ['pu_brain_lines_v1', 'pu_brain_boost2_v1', B3KEY].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
+    try{ ['pu_brain_lines_v1', 'pu_brain_boost2_v1', 'pu_brain_edit_v1', B3KEY].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
     location.reload();
   });
   state();
@@ -1610,7 +1619,7 @@ renderMonth();
 /* ---------- 탭 ---------- */
 const TABS = [   // 왼쪽 메뉴. soon = 아직 없는 메뉴(준비 중 칸을 보여 줌), h = 묶음 이름
   { k:'topic',  t:'브레인 부스트' },
-  { k:'world',  t:'내 세계관', hide:1 },   // 메뉴에는 안 보임(2026-12-18 대표님). 다 세우기 전엔 이 화면만, 다 세운 뒤엔 오른쪽 '세계관 고치기'로 들어옴
+  { k:'world',  t:'내 세계관', hide:1 },   // 메뉴에는 안 보임(2026-12-18 대표님). 다 세우기 전엔 이 화면만, 다 세운 뒤엔 오른쪽 '내 세계관 보기'로 들어옴
   { k:'keep',   t:'보관함', soon:1 },
   { h:'배우기' },
   { k:'vod',    t:'강의', tag:'스탠다드', soon:1, lock:1 },
@@ -1855,10 +1864,22 @@ async function share(id, title){
     });
     el("wvLChips").innerHTML=el("wvChips").innerHTML; lFit();
     el("wvS5").classList.toggle("ok",!!L.ok);
-    el("wvLGo").hidden=!!L.ok; el("wvLGo").disabled=empty; el("wvLFix").hidden=!L.ok;
+    el("wvLGo").hidden=!!L.ok; el("wvLGo").disabled=empty; el("wvLFix").hidden=!L.ok; el("wvEGo").textContent=eUsed?"답은 이미 한 번 고쳤어요":"내 답 고치기 (한 번만)";
     el("wvLNeed").textContent=L.ok?"확정했어요.":(empty?"빈 줄을 채워 주세요.":"직접 고치거나 다시 뽑아도 돼요.");
   }
+  /* 답 고치기는 가입 후 최초 1회만(2026-12-24 대표님, 무료 회원). 1단계 부스트를 받으면(L 있음) 답 칸이 잠긴다. 한 번 고치면 1 · 2단계 결과를 지우고 새로 받게 하고, 3단계 맛보기는 그대로 둔다.
+     지금은 이 브라우저에만 표시(EKEY)라 실제로 막지는 못한다 — 회원 로그인이 붙으면 서버에서 지킬 것 */
+  var EKEY="pu_brain_edit_v1", eUsed=false, eStep=1; try{ eUsed=!!localStorage.getItem(EKEY); }catch(e){}
+  function eOff(){ el("wvEPop").hidden=true; }
+  function eAsk(n){
+    eStep=n||1; el("wvEPop").classList.toggle("used",eUsed);
+    el("wvEPopT").textContent=eUsed?"답은 이미 한 번 고쳤어요":"답은 한 번만 고칠 수 있어요";
+    el("wvEPopP").textContent=eUsed?"무료 회원은 답을 한 번만 고칠 수 있어요.":"고치면 1단계 결과지와 2단계 전략을 새로 받아요.";
+    el("wvEPopOk").hidden=eUsed; el("wvEPopNo").textContent=eUsed?"알겠어요":"그대로 둘게요";
+    el("wvEPop").hidden=false; el("wvEPopNo").focus();
+  }
   function drawStep(){
+    if(L&&step<6) step=6;
     if(step===7&&!(L&&L.ok)) step=6;
     el("wvS1").hidden=step!==1; el("wvS5").hidden=step!==6; el("wvS6").hidden=step!==7; el("wvS2").hidden=step!==2; el("wvS2a").hidden=step!==3; el("wvS3").hidden=step!==4; el("wvS4").hidden=step!==5;
     var t=el("wvSteps").children, c2=step===2||step===3, d2=P.s.ok&&saved;
@@ -1928,7 +1949,16 @@ async function share(id, title){
   el("wvS5").addEventListener("click",function(e){ var b=e.target.closest(".wv-re"); if(!b||!L||L.ok||b.disabled) return; var k=b.getAttribute("data-k"), x=exs()[k]; L.n[k]=(L.n[k]||0)+1; L[k]=x[L.n[k]%x.length]; lSave(); drawStep(); });
   el("wvLGo").addEventListener("click",function(){ if(this.disabled||!L) return; ["s","c","m"].forEach(function(k){ L[k]=trim(L[k]); }); L.ok=true; L.at=Date.now(); lSave(); drawStep(); });
   el("wvLFix").addEventListener("click",function(){ if(!L) return; L.ok=false; lSave(); drawStep(); });
-  el("wvSteps").addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b){ var n=b.getAttribute("data-s"); step=n==="1"?1:(n==="3"?4:(n==="4"?5:(saved?3:2))); drawStep(); } });
+  el("wvSteps").addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b){ var n=b.getAttribute("data-s"), t=n==="1"?1:(n==="3"?4:(n==="4"?5:(saved?3:2))); if(L){ eAsk(t); return; } step=t; drawStep(); } });
+  el("wvEGo").addEventListener("click",function(){ eAsk(1); });
+  el("wvEPopNo").addEventListener("click",eOff);
+  el("wvEPop").addEventListener("click",function(e){ if(e.target===this) eOff(); });
+  el("wvEPopOk").addEventListener("click",function(){
+    if(eUsed||!L) return eOff();
+    eUsed=true; L=null; B2=false;
+    try{ localStorage.setItem(EKEY,String(Date.now())); localStorage.removeItem(LKEY); localStorage.removeItem(B2KEY); }catch(e){}
+    step=eStep; eOff(); drawStep(); top(); if(typeof window.puB3==="function") window.puB3();
+  });
   el("wvToS").addEventListener("click",function(){ step=2; drawStep(); });
   el("wvPopOk").addEventListener("click",popOff);
   el("wvPop").addEventListener("click",function(e){ if(e.target===this) popOff(); });
