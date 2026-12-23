@@ -336,6 +336,8 @@
   .bt-seed[hidden], .b3-wait[hidden]{display:none;}
   .b3-sec{margin-top:28px;} .b3-sec h4{font-size:19px; font-weight:700;} .b3-sec h4 small{font-size:14.5px; font-weight:500; color:var(--text-faint); margin-left:8px;}
   .b3-sec .bt-cards{margin-top:12px;}
+  .bt-pair{margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:grid; gap:6px; font-size:16.5px; line-height:1.6; word-break:keep-all;}
+  .bt-pair div{display:flex; gap:14px;} .bt-pair b{flex:none; min-width:92px; font-weight:700; color:var(--purple-bright);}
   .b3-rows{margin-top:12px; border:1px solid var(--border); border-radius:16px; background:var(--surface); padding:4px 22px;}
   .b3-rows div{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--border); font-size:17px; line-height:1.6; word-break:keep-all;} .b3-rows div:first-child{border-top:0;}
   .b3-rows b{flex:none; min-width:84px; font-weight:700; color:var(--purple-bright);} .b3-rows.num b{min-width:20px;}
@@ -911,9 +913,9 @@ if(EMBED){
 
   <!-- 주제 뽑기: 한 단어 → 주제 3개 (단어 · 문장 틀은 brain-data.js) -->
   <section class="panel" id="p-topic">
-    <!-- 3단계 부스트 · 브레인 부스트 맛보기(2026-12-18 대표님 '3단계 만들어'): 키워드 하나 → 콘텐츠 주제 · 쇼폼 스크립트 · 인트로 · 썸네일 멘트. 무료는 딱 한 번(pu_brain_boost3_v1). AI 없이 틀에 단어를 끼워 넣는 예시 -->
+    <!-- 3단계 부스트 · 브레인 부스트 맛보기(2026-12-18 대표님 '3단계 만들어'): 키워드 하나 → 콘텐츠 주제 3개(주제마다 썸네일 멘트 1개 + 인트로 1개, 2026-12-24 대표님 '주제 1개에 인트로와 썸네일 멘트가 1개씩 따라 나오게') + 첫 주제의 쇼폼 스크립트. 무료는 딱 한 번(pu_brain_boost3_v1). AI 없이 틀에 단어를 끼워 넣는 예시 -->
     <h2 class="bt-h">3단계 부스트 · <em>브레인 부스트 맛보기</em></h2>
-    <p class="bt-lead" id="btLead">키워드 하나만 적어 보세요. 주제, 쇼폼 스크립트, 인트로, 썸네일 멘트가 한 번에 나와요.</p>
+    <p class="bt-lead" id="btLead">키워드 하나만 적어 보세요. 주제마다 썸네일 멘트와 인트로가 붙고, 쇼폼 스크립트도 나와요.</p>
     <div class="b3-wait" id="b3Wait" hidden>1단계와 2단계를 먼저 받아 주세요.<br><button class="btn btn-p" type="button" id="b3ToW">이어서 하기 →</button></div>
     <form class="bt-seed" id="btForm" autocomplete="off">
       <input id="btIn" type="text" maxlength="20" placeholder="키워드 하나" aria-label="키워드 하나">
@@ -928,7 +930,7 @@ if(EMBED){
       <div id="btCards"></div>
       <div class="bt-more">
         <b>무료 부스트를 다 썼어요</b>
-        <p>스탠다드에서는 매월 10회, 키워드마다 주제 10가지와 스크립트, 인트로, 썸네일 멘트, 마케팅 전략까지 받아요.</p>
+        <p>스탠다드에서는 매월 10회, 키워드마다 주제 10가지에 썸네일 멘트와 스크립트가 하나씩, 마케팅 전략까지 받아요.</p>
         <button class="btn btn-p" type="button" id="b3Plan">요금제 보기</button>
         <button class="b3-reset" type="button" id="b3Reset">수정용: 부스트 세 번 처음부터 다시 해 보기</button>
       </div>
@@ -1020,7 +1022,7 @@ if(EMBED){
 <div class="toast" id="toast"></div>
 <script src="brain-data.js?v=1"></script>
 <script>
-/* ---------- 3단계 부스트 맛보기: 키워드 하나 → 주제 셋(발견 · 공감 · 구매) + 스크립트 · 인트로 · 썸네일 멘트. AI를 부르지 않고 틀에 단어를 끼워 넣어요 ---------- */
+/* ---------- 3단계 부스트 맛보기: 키워드 하나 → 주제 셋(발견 · 공감 · 구매, 주제마다 썸네일 멘트 1 + 인트로 1) + 첫 주제의 스크립트. AI를 부르지 않고 틀에 단어를 끼워 넣어요 ---------- */
 (function(){
   var LAYERS = (window.PU_BRAIN && window.PU_BRAIN.layers) || [];
   var SKIP = ['팀채팅', '먼 비유', '연구 결과', '레퍼런스'];
@@ -1053,17 +1055,21 @@ if(EMBED){
   function render(d){
     var k = d.kw, l = rd('pu_brain_lines_v1') || {}, msg = l.m || '', kd = myKind();
     var who = kd === '셀러' ? '파는 사람만 아는 ' : (kd === '프리랜서' ? '전문가만 아는 ' : '사장님만 아는 ');
-    var h = '<div class="b3-sec"><h4>콘텐츠 주제</h4><div class="bt-cards">' + d.topics.map(function(t){
+    /* 주제마다 썸네일 멘트 1개 + 인트로 1개(2026-12-24 대표님). 순서는 PICK(발견 · 공감 · 구매)과 같다. 스크립트의 인트로는 첫 주제의 인트로를 그대로 쓴다 */
+    var EXT = [
+      { th: k + '의 진짜 차이', it: fill('{k}은 다 똑같다고요? 한 가지가 달라요.', k) },
+      { th: who + k, it: fill('매일 {k}을 만지는 사람이 알려 드려요.', k) },
+      { th: k + ', 이것만 보세요', it: fill('{k}을 사기 전에 이것만 보세요.', k) } ];
+    var h = '<div class="b3-sec"><h4>콘텐츠 주제<small>주제마다 썸네일 멘트와 인트로가 하나씩</small></h4><div class="bt-cards">' + d.topics.map(function(t, i){
+      var x = EXT[i % EXT.length];
       return '<div class="bt-card"><div><div class="bt-kind">' + esc(t.kind) + '</div><div class="bt-sent">' + esc(t.text) + '</div>' +
-        (t.note ? '<div class="bt-note">' + esc(t.note) + '</div>' : '') + '</div><button class="bt-copy" type="button" data-t="' + esc(t.text) + '">복사</button></div>'; }).join('') + '</div></div>';
+        (t.note ? '<div class="bt-note">' + esc(t.note) + '</div>' : '') +
+        '<div class="bt-pair"><div><b>썸네일 멘트</b><span>' + esc(x.th) + '</span></div><div><b>인트로</b><span>' + esc(x.it) + '</span></div></div>' +
+        '</div><button class="bt-copy" type="button" data-t="' + esc(t.text) + '">복사</button></div>'; }).join('') + '</div></div>';
     h += '<div class="b3-sec"><h4>쇼폼 스크립트<small>첫 번째 주제로</small></h4>' + rows([
-      ['인트로', fill('{k}을 고를 때 이것부터 보세요.', k)],
+      ['인트로', EXT[0].it],
       ['몰입', '이유 한 가지를 직접 하는 장면으로 보여 줘요. 손님이 자주 하는 말 한 마디를 넣어요.'],
       ['콜 투 액션', msg ? '끝 문장은 ‘' + msg + '’. 그다음 프로필 링크를 안내해요.' : '끝에 한 문장으로 정리하고 프로필 링크를 안내해요.']]) + '</div>';
-    h += '<div class="b3-sec"><h4>인트로에 들어갈 것<small>첫 3초</small></h4>' + rows([
-      ['1', fill('{k}을 사기 전에 이것만 보세요.', k)], ['2', fill('{k}은 다 똑같다고요? 한 가지가 달라요.', k)], ['3', fill('매일 {k}을 만지는 사람이 알려 드려요.', k)]], true) + '</div>';
-    h += '<div class="b3-sec"><h4>썸네일 멘트</h4>' + rows([
-      ['1', k + ', 이것만 보세요'], ['2', k + '의 진짜 차이'], ['3', who + k]], true) + '</div>';
     var c = k.charCodeAt(k.length - 1), jong = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : 0;
     el('btTitle').textContent = '‘' + k + '’' + (jong && jong !== 8 ? '으로' : '로') + ' 받은 부스트예요';
     el('btCards').innerHTML = h;
