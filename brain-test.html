@@ -377,7 +377,7 @@
   .embed body.soon{overflow:visible;} .embed .soonpop{position:absolute; inset:0 0 auto 0; padding-top:80px;}
   @media(max-width:600px){ .soonpop .box{padding:34px 20px 36px;} .soonpop .t{font-size:23px;} .soonpop .d{font-size:17px;} }
 
-  /* 대시보드 배치 (시험용, 2026-12-17): 왼쪽 메뉴 · 가운데 · 오른쪽 '내 세계관'. 이름 앞에 d- / dr- / wv- */
+  /* 대시보드 배치 (시험용, 2026-12-17): 왼쪽(내 세계관 카드 · 메뉴) · 가운데. 2026-12-24 대표님: '내 세계관'을 오른쪽에서 왼쪽 위로 옮김(PC만 — 981px부터 스크립트가 #wvBox · #drGold 를 .dleft 로 옮기고, 그보다 좁으면 예전처럼 .dright 에 둠). 이름 앞에 d- / dr- / wv- */
   .dtop{display:flex; align-items:center; justify-content:space-between; gap:14px 20px; flex-wrap:wrap; padding:30px 0 24px;}
   .dlogo{font-size:30px; font-weight:700; display:flex; align-items:center; gap:12px; margin:0; line-height:1.3;}
   .dlogo em{font-style:normal; background:linear-gradient(90deg,var(--purple-bright),var(--gold-soft)); -webkit-background-clip:text; background-clip:text; color:transparent;}
@@ -387,8 +387,25 @@
   .dmeter i{display:block; width:100px; height:6px; border-radius:9px; background:var(--gold);}
   .dmeter b{color:var(--gold-soft); font-size:18px;}
   .dcta{background:var(--purple); border:0; border-radius:999px; padding:11px 20px; font:inherit; font-size:16px; font-weight:700; color:#fff; cursor:pointer;}
-  .dcols{display:grid; grid-template-columns:222px minmax(0,1fr) 330px; gap:26px; align-items:start; margin-bottom:44px;}
+  .dcols{display:grid; grid-template-columns:244px minmax(0,1fr); gap:26px; align-items:start; margin-bottom:44px;}
   .dleft, .dright{position:sticky; top:88px;}
+  @media(min-width:981px){
+    .dright{display:none;}
+    .dleft{max-height:calc(100vh - 96px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(169,139,255,.3) transparent;}
+    /* 왼쪽 위 '내 세계관' 작은 카드: 캐릭터 그림 · 이름 · 1년 내내 할 말 한 줄 · 전체 보기 */
+    .dleft .dr-box{padding:14px 16px 14px; border-radius:18px; margin-bottom:12px;}
+    .dleft .dr-box h3{justify-content:flex-start; gap:11px; font-size:17.5px; margin-bottom:8px;}
+    .dleft .wv-ico:not([hidden]){display:block; flex:none; width:52px; height:52px; border-radius:50%; background:#000 50% 8% / 190% no-repeat; border:1.5px solid rgba(169,139,255,.45);}
+    .dleft .wv-tw{display:flex; flex-direction:column; gap:1px; min-width:0;} .dleft .dr-box h3 small{font-size:13.5px; white-space:nowrap;}
+    .dleft .wv-nm:not([hidden]){display:block; font-size:16px; font-weight:700; margin-bottom:7px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    .dleft .wv-shop, .dleft #wvBox .dr-slot:not(.wv-last){display:none;}
+    .dleft #wvBox .dr-slot.wv-last{border-top:1px solid var(--border); padding:8px 0 0; margin:0; transform:none; background:none; box-shadow:none; opacity:1; filter:none; border-radius:0;}
+    .dleft #wvBox .dr-slot.wv-last em{font-size:13.5px; color:var(--purple-bright);} .dleft #wvBox .dr-slot.wv-last p{font-size:15px; line-height:1.55; color:var(--text-dim); word-break:keep-all;}
+    .dleft .wv-edit:not([hidden]){display:block; width:100%; margin-top:10px; padding:7px 0; font-size:14.5px; text-align:center;}
+    .dleft .dr-box.gold{margin:16px 0 0; padding:14px 16px;} .dleft .dr-box.gold h3{font-size:16px; margin-bottom:4px;} .dleft .dr-box.gold p{font-size:14.5px; line-height:1.55; word-break:keep-all;}
+    .dleft .news{margin-top:14px;}
+  }
+  .wv-ico, .wv-nm{display:none;} .wv-tw{display:contents;}
   .dside button{display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; padding:13px 18px; border-radius:14px; border:0; background:none;
     font:inherit; font-size:17px; font-weight:600; color:var(--text); text-align:left; cursor:pointer; position:relative;}
   .dside button small{font-size:13.5px; font-weight:600; color:var(--text-faint); flex:none;}
@@ -633,11 +650,7 @@
   .wv-foot small{font-size:15px; color:var(--text-dim);}
   .wv-go{flex:none; background:var(--purple); color:#fff; border:0; border-radius:14px; font:inherit; font-size:17px; font-weight:700; padding:14px 24px; cursor:pointer;}
   .wv-go:disabled{background:#2A2140; color:#8E86A8; cursor:default;}
-  /* 화면이 좁아지면: 오른쪽 칸이 가운데 아래로 → 왼쪽 메뉴가 위쪽 한 줄로 */
-  @media(max-width:1500px){
-    .dcols{grid-template-columns:222px minmax(0,1fr);}
-    .dright{grid-column:2; position:static; display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start;} .dr-box{margin-bottom:0;}
-  }
+  /* 화면이 좁아지면(980px 아래): 왼쪽 메뉴가 위쪽 한 줄로, '내 세계관' 칸은 가운데 아래로 */
   @media(max-width:980px){
     .dtop{padding:22px 0 14px;} .dlogo{font-size:25px;} .dmeter{font-size:15px; padding:8px 14px;} .dmeter i{width:56px;} .dmeter b{font-size:16px;}
     .dcols{grid-template-columns:minmax(0,1fr); gap:16px;}
@@ -646,7 +659,7 @@
     .dside button{flex:none; width:auto; padding:10px 16px; border-radius:100px; border:1px solid var(--border); background:var(--surface); font-size:15.5px; white-space:nowrap;}
     .dside button.on{border-color:var(--purple);}
     .dside h4, .dleft .news{display:none;} .dside .new{top:-2px; right:0;}
-    .dright{grid-column:1; grid-template-columns:minmax(0,1fr);}
+    .dright{grid-column:1; position:static; display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start;} .dr-box{margin-bottom:0;}
   }
   @media(max-width:760px){
     .wv-kind{grid-template-columns:minmax(0,1fr);} .wv-kind button{display:grid; grid-template-columns:110px minmax(0,1fr); column-gap:14px; text-align:left; padding:14px;} .wv-kind img{grid-row:1 / span 2; margin:0; max-width:110px; align-self:center;} .wv-kind strong{align-self:end; font-size:21px;} .wv-kind ul{grid-column:1 / -1; grid-template-columns:1fr 1fr; gap:4px 12px; font-size:14.5px;} .wv-pop .wv-two{grid-template-columns:1fr;} .wv-pop{padding:12px;} .wv-pop > div{padding:24px 18px 20px;}
@@ -755,7 +768,7 @@ if(EMBED){
     </div>
   </section>
 
-  <!-- 대시보드: 왼쪽 메뉴(#tabs, 스크립트가 그림) · 가운데(칸들) · 오른쪽(내 세계관) -->
+  <!-- 대시보드: 왼쪽(내 세계관 카드 + 메뉴 #tabs) · 가운데(칸들). 내 세계관 카드는 아래 aside 에 적혀 있고, PC에서는 바로 뒤 스크립트가 왼쪽으로 옮긴다 -->
   <div class="dcols">
   <div class="dleft">
     <nav class="dside" id="tabs" aria-label="콘텐츠 브레인 메뉴"></nav>
@@ -983,21 +996,33 @@ if(EMBED){
 
   </div>
   <aside class="dright" aria-label="내 세계관">
-    <div class="dr-box">
-      <h3>내 세계관 <small id="wvState">세우는 중</small></h3>
+    <div class="dr-box" id="wvBox">
+      <h3><i class="wv-ico" id="wvIco" aria-hidden="true" hidden></i><span class="wv-tw"><span>내 세계관</span> <small id="wvState">세우는 중</small></span></h3>
+      <b class="wv-nm" id="wvNm" hidden></b>
       <p class="wv-shop" id="wvShop" hidden></p>
       <div class="dr-slot"><em>비춰지고 싶은 모습</em><div class="wv-chips" id="wvChips"></div></div>
       <div class="dr-slot"><em>딱 하나의 강점</em><p id="wvStr">Contents에서 정해요</p></div>
       <div class="dr-slot"><em>뾰족하게 모을 고객</em><p id="wvCus">Community에서 정해요</p></div>
-      <div class="dr-slot"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">네 단계를 다 적으면 정해져요</p></div>
-      <button class="wv-edit" id="wvEdit" type="button" hidden>내 세계관 보기</button>
+      <div class="dr-slot wv-last"><em>1년 내내 할 말 한 줄</em><p id="wvMsg">네 단계를 다 적으면 정해져요</p></div>
+      <button class="wv-edit" id="wvEdit" type="button" hidden>내 세계관 전체 보기</button>
     </div>
-    <div class="dr-box gold">
+    <div class="dr-box gold" id="drGold">
       <h3 id="drGoldT">세계관을 다 세우면</h3>
       <p id="drGoldP">무료 브레인 부스트 세 번이 열려요. 1단계 결과지부터 같이 가요.</p>
     </div>
   </aside>
   </div>
+  <script>
+  /* PC(981px부터): '내 세계관' 카드는 왼쪽 메뉴 위로, 안내 상자는 메뉴 아래로 옮긴다. 좁은 화면은 예전 자리(aside) 그대로 */
+  (function(){
+    var g=function(i){ return document.getElementById(i); }, box=g("wvBox"), gold=g("drGold"), nav=g("tabs"), news=g("news");
+    var L=document.querySelector(".dleft"), R=document.querySelector(".dright");
+    if(!box||!gold||!nav||!L||!R||!window.matchMedia) return;
+    var mq=window.matchMedia("(min-width:981px)");
+    function place(){ if(mq.matches){ L.insertBefore(box,nav); L.insertBefore(gold,news||null); } else { R.appendChild(box); R.appendChild(gold); } }
+    place(); if(mq.addEventListener) mq.addEventListener("change",place); else if(mq.addListener) mq.addListener(place);
+  })();
+  </script>
 
   <!-- 다음 웨비나 -->
   <section class="sec" id="nextSec" style="display:none;">
@@ -1633,7 +1658,7 @@ renderMonth();
 /* ---------- 탭 ---------- */
 const TABS = [   // 왼쪽 메뉴. soon = 아직 없는 메뉴(준비 중 칸을 보여 줌), h = 묶음 이름
   { k:'topic',  t:'브레인 부스트' },
-  { k:'world',  t:'내 세계관', hide:1 },   // 메뉴에는 안 보임(2026-12-18 대표님). 다 세우기 전엔 이 화면만, 다 세운 뒤엔 오른쪽 '내 세계관 보기'로 들어옴
+  { k:'world',  t:'내 세계관', hide:1 },   // 메뉴에는 안 보임(2026-12-18 대표님). 다 세우기 전엔 이 화면만, 다 세운 뒤엔 왼쪽 위 '내 세계관 전체 보기'로 들어옴
   { k:'keep',   t:'보관함', soon:1 },
   { h:'배우기' },
   { k:'vod',    t:'강의', tag:'스탠다드', soon:1, lock:1 },
@@ -1784,6 +1809,7 @@ async function share(id, title){
     if(s){ if(s.g!==null) t.push(s.g==="여"?"여자":"남자"); if(s.f!==null) t.push(s.f?"얼굴 나와요":"얼굴 안 나와요"); if(EI==="E") t.push("내 목소리"); else if(s.v!==null) t.push(s.v?"내 목소리":"AI 목소리"); }
     if(!t.length) t.push("아직 고르지 않았어요");
     document.getElementById("wvChips").innerHTML=t.map(function(x){ return "<u>"+x+"</u>"; }).join("");
+    var ic=document.getElementById("wvIco"); if(ic){ ic.hidden=cur<0; ic.style.backgroundImage=cur>=0?"url("+img(cur)+")":""; }
   }
   grid.addEventListener("click",function(e){ var c=e.target.closest(".wv-card"); if(!c) return; var n=+c.getAttribute("data-c"); if(n!==cur){ cur=n; saved=false; } draw(); });
   det.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||cur<0) return; var k=b.getAttribute("data-k"), v=b.getAttribute("data-v"); S[cur][k]=k==="g"?v:+v; saved=false; draw(); });
@@ -1914,10 +1940,11 @@ async function share(id, title){
     el("wvState").textContent=(dn===4?(L&&L.ok?"확정했어요 · ":"다 적었어요 · "):"세우는 중 · ")+dn+" / 4";
     el("wvMsg").textContent=ln?L.m:(dn===4?"1단계 부스트에서 정해져요":"네 단계를 다 적으면 정해져요");
     el("wvToLP").hidden=!(dn===4&&step!==6); drawLines(); drawPlan();
-    var sl=document.querySelectorAll(".dright .dr-slot"), ci=dn===4?-1:[-1,-1,0,1,2,3][step], bx=sl[0]&&sl[0].parentNode;
+    var sl=document.querySelectorAll("#wvBox .dr-slot"), ci=dn===4?-1:[-1,-1,0,1,2,3][step], bx=sl[0]&&sl[0].parentNode;
     [].forEach.call(sl,function(e,i){ e.classList.toggle("cur",i===ci); }); if(bx) bx.classList.toggle("foc",ci>=0);
     el("wvDoneGo").hidden=!(dn===4&&L&&L.ok); el("wvEdit").hidden=dn!==4; if(typeof gate==="function") gate();
     el("wvShop").hidden=!bSaved; el("wvShop").textContent=bSaved?[B.kind,B.name,B.biz,B.area].filter(Boolean).join(" · "):"";
+    el("wvNm").hidden=!bSaved; el("wvNm").textContent=bSaved?(B.name||""):"";
   }
   function top(){ el("p-world").scrollIntoView({behavior:"smooth",block:"start"}); }
   function keep(k,next){
