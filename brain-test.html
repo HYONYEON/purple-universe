@@ -340,7 +340,7 @@
   .bt-pair div{display:flex; gap:14px;} .bt-pair b{flex:none; min-width:92px; font-weight:700; color:var(--purple-bright);}
   .b3-rows{margin-top:12px; border:1px solid var(--border); border-radius:16px; background:var(--surface); padding:4px 22px;}
   .b3-rows div{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--border); font-size:17px; line-height:1.6; word-break:keep-all;} .b3-rows div:first-child{border-top:0;}
-  .b3-rows b{flex:none; min-width:84px; font-weight:700; color:var(--purple-bright);} .b3-rows.num b{min-width:20px;}
+  .b3-rows b{flex:none; min-width:100px; font-weight:700; color:var(--purple-bright);} .b3-rows.num b{min-width:20px;}
   .b3-kw{margin-top:16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:16px; color:var(--text-dim);} .b3-kw[hidden]{display:none;} .b3-kw > div{display:flex; gap:8px; flex-wrap:wrap;}
   .b3-kw button{font-family:inherit; font-size:16.5px; font-weight:500; color:var(--text); background:rgba(124,77,255,.1); border:1px solid rgba(169,139,255,.45); border-radius:999px; padding:8px 18px; cursor:pointer; transition:background .15s, border-color .15s;} .b3-kw button:hover{background:rgba(124,77,255,.22);} .b3-kw button.on{background:var(--purple); border-color:var(--purple); color:#fff;}
   .b3-wait{margin-top:22px; padding:22px 24px; border-radius:16px; border:1px dashed var(--border-strong); background:rgba(124,77,255,.07); font-size:17px;} .b3-wait .btn{margin-top:14px;}
@@ -548,7 +548,7 @@
   .wv-pop .wv-two{display:grid; grid-template-columns:1fr 1.5fr; gap:10px;} .wv-pop .wv-two button{white-space:nowrap;}
   .wv-pop .wv-no{font:inherit; font-size:17px; font-weight:600; color:var(--text); background:none; border:1.5px solid var(--border); border-radius:14px; padding:14px 10px; cursor:pointer;}
   .wv-pop p strong{color:#fff;} #wvKPop p strong{color:#FF6B6B;}
-  #wvEPop.used .wv-two{grid-template-columns:1fr;} .wv-back button + button{margin-left:18px;} .wv-back button[hidden]{display:none;}
+  #wvEPop.used .wv-two{grid-template-columns:1fr;} #wvSPop .wv-two{grid-template-columns:1fr 1fr;} .wv-back button + button{margin-left:18px;} .wv-back button[hidden]{display:none;}
   .wv-edit{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:1.5px solid var(--border); border-radius:100px; padding:9px 16px; margin-top:14px; cursor:pointer;}
   .wv-edit[hidden], .wv-go[hidden]{display:none;}
   .dside.gate button{opacity:.4;}
@@ -886,6 +886,14 @@ if(EMBED){
         <div class="wv-two"><button class="wv-no" id="wvEPopNo" type="button">그대로 둘게요</button><button class="wv-go" id="wvEPopOk" type="button">네, 고칠게요</button></div>
       </div>
     </div>
+    <!-- 답이 짧을 때 넘어가기 전에 한 번 더 묻는 창(2026-12-24 대표님 '넣어 줘'): 칸마다 한 번만, 막지는 않는다 -->
+    <div class="wv-pop" id="wvSPop" role="alertdialog" aria-modal="true" aria-labelledby="wvSPopT" hidden>
+      <div>
+        <h3 id="wvSPopT">조금만 더 적어 볼까요?</h3>
+        <p id="wvSPopQ"></p>
+        <div class="wv-two"><button class="wv-no" id="wvSPopSkip" type="button">이대로 넘어갈게요</button><button class="wv-go" id="wvSPopMore" type="button">더 적을게요</button></div>
+      </div>
+    </div>
     <div class="wv-pop" id="wvPop" role="dialog" aria-modal="true" aria-labelledby="wvPopT" hidden>
       <div>
         <h3 id="wvPopT">구체적으로, 길게 적어 주세요</h3>
@@ -1067,7 +1075,7 @@ if(EMBED){
         '<div class="bt-pair"><div><b>썸네일</b><span>' + esc(x.th) + '</span></div><div><b>인트로 멘트</b><span>' + esc(x.it) + '</span></div></div>' +
         '</div><button class="bt-copy" type="button" data-t="' + esc(t.text) + '">복사</button></div>'; }).join('') + '</div></div>';
     h += '<div class="b3-sec"><h4>쇼폼 스크립트<small>첫 번째 주제로</small></h4>' + rows([
-      ['인트로', EXT[0].it],
+      ['인트로 멘트', EXT[0].it],
       ['몰입', '이유 한 가지를 직접 하는 장면으로 보여 줘요. 손님이 자주 하는 말 한 마디를 넣어요.'],
       ['콜 투 액션', msg ? '끝 문장은 ‘' + msg + '’. 그다음 프로필 링크를 안내해요.' : '끝에 한 문장으로 정리하고 프로필 링크를 안내해요.']]) + '</div>';
     var c = k.charCodeAt(k.length - 1), jong = c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : 0;
@@ -1946,9 +1954,21 @@ async function share(id, title){
   ["wvS1","wvS2a","wvS3"].forEach(function(id){ el(id).addEventListener("input",drawStep); });
   el("wvS4").addEventListener("input",function(){ P.m.just=false; drawStep(); });
   el("wvM5").addEventListener("click",function(e){ var b=e.target.closest("button"); if(b){ b.className=b.className==="sel"?"":"sel"; P.m.just=false; drawStep(); } });
-  el("wvQGo").addEventListener("click",function(){ if(!this.disabled) keep("s",4); });
-  el("wvCGo").addEventListener("click",function(){ if(!this.disabled) keep("c",5); });
-  el("wvMGo").addEventListener("click",function(){ if(!this.disabled) keep("m",6); });
+  /* 답이 짧으면(MIN자 미만) 넘어가기 전에 질문 하나로 한 번 더 묻는다(2026-12-24 대표님). 칸마다 한 번만 묻고 막지는 않는다. 지금 질문은 예시 — AI를 붙이면 적은 답에 맞춰 받아 온다 */
+  var sAsked={}, sK="", sN=0;
+  function sQ(k){ var w=tk().who; return k==="s"?"최근에 "+w+"이 칭찬해 준 순간이 있었나요?":(k==="c"?"가장 기억에 남는 "+w+" 한 분은 어떤 분인가요?":"지금 매출과 목표를 숫자로 적어 주실 수 있나요?"); }
+  function sOff(){ el("wvSPop").hidden=true; }
+  function ask(k,next){
+    var n=trim(el(P[k].box).value).length;
+    if(n&&n<MIN&&!sAsked[k]){ sAsked[k]=true; sK=k; sN=next; el("wvSPopQ").textContent=sQ(k); el("wvSPop").hidden=false; el("wvSPopMore").focus(); return; }
+    keep(k,next);
+  }
+  el("wvSPopMore").addEventListener("click",function(){ sOff(); if(sK) el(P[sK].box).focus(); });
+  el("wvSPop").addEventListener("click",function(e){ if(e.target===this){ sOff(); if(sK) el(P[sK].box).focus(); } });
+  el("wvSPopSkip").addEventListener("click",function(){ sOff(); if(sK) keep(sK,sN); });
+  el("wvQGo").addEventListener("click",function(){ if(!this.disabled) ask("s",4); });
+  el("wvCGo").addEventListener("click",function(){ if(!this.disabled) ask("c",5); });
+  el("wvMGo").addEventListener("click",function(){ if(!this.disabled) ask("m",6); });
   el("wvB1Go").addEventListener("click",function(){ lMake(); drawStep(); top(); });
   el("wvToL").addEventListener("click",function(){ step=6; drawStep(); top(); });
   el("wvS5").addEventListener("input",function(e){ var k=(e.target.id||"").replace("wvL_",""); if(L&&!L.ok&&L[k]!=null){ L[k]=e.target.value.replace(/\n/g," "); lSave(); drawStep(); } });
