@@ -1134,10 +1134,44 @@ if(EMBED){
   /* 이번 달 화제 키워드: 2026-12-24에 AI가 기준대로 실제로 찾은 후보에서 가져온 예시(아직 그때그때 부르지는 않음).
      자영업자(빵집)는 AI가 고른 2개 그대로. 셀러 · 프리랜서는 같은 후보에서 클로드가 달력 1개만 고름 — 맞는 화제가 없으면 비워 둔다는 기준대로. */
   var HERO = { '자영업자':['새해 첫 출근', '머랭롤'], '셀러':['새해 첫날'], '프리랜서':['새해 첫날'] };
+  /* 실제로 받아 오기(2026-12-24 대표님 '이어서 해 줘'): 매주 월요일 아침 AI가 후보 10개를 찾아 두고(Apps Script BrainAI.gs · brainHeroWeekly),
+     여기서는 내 세계관 글을 보내 맞는 1~2개를 받아 온다(action 'brainHero'). 멤버 로그인이나 운영자 열쇠가 있는 브라우저에서만 부르고,
+     없거나 실패하면 위 예시(HERO)를 보여 준다. 받은 것은 다음 월요일 아침 7시까지 이 브라우저에 넣어 두어 한 주에 한 번만 부른다. */
+  var HERO_API = 'https://script.google.com/macros/s/AKfycbwDzbGSI5X9JnZUXxdXcoDb7UVJRm4jUJ73qzACFs2hzzZDsNqGTtyiD9vEzhxB_-EP/exec', HKEY = 'pu_brain_hero_v1', heroBusy = {}, heroFail = {};
+  var TIP = { demo:'내 세계관에서 뽑은 키워드와 이번 달 화제 키워드예요. 지금은 예시예요.', wait:'이번 달 화제 키워드를 가져오고 있어요.', live:'‘이번 달’ 키워드는 AI가 이번 주에 찾아 내 세계관에 맞게 골랐어요. 나머지는 아직 예시예요.', none:'이번 주엔 내 세계관에 맞는 화제 키워드가 없어요. 지금 보이는 키워드는 아직 예시예요.' };
+  function heroWho(){ try{ var m = JSON.parse(localStorage.getItem('pu_member') || 'null'); if(m && m.token && m.phone) return { phone:m.phone, token:m.token }; var k = localStorage.getItem('pu_apply_key') || ''; return k ? { key:k } : null; }catch(e){ return null; } }
+  function heroShop(){
+    var b = rd('pu_brain_basic_v1') || {}, l = rd('pu_brain_lines_v1') || {}, st = rd('pu_brain_strength_v1') || {}, cu = rd('pu_brain_customer_v1') || {};
+    return ['하는 일: ' + myKind(), '이름: ' + (b.name || ''), '업종, 파는 것: ' + (b.biz || ''), '위치: ' + (b.area || ''), '강점 한 줄: ' + (l.s || ''), '고객 한 줄: ' + (l.c || ''), '1년 내내 할 말: ' + (l.m || ''), '[강점] ' + (st.text || ''), '[고객] ' + (cu.text || '')].join('\n').slice(0, 1500);
+  }
+  function heroSig(t){ var h = 0; for(var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 1000000007; return 's' + h; }
+  function heroWeek(){ var d = new Date(); d.setHours(7, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); if(d.getTime() > Date.now()) d.setDate(d.getDate() - 7); return d.getTime(); }
+  /* 돌려주는 것: { tip, list } — list 가 null 이면 예시를 쓴다 */
+  function heroGet(){
+    var who = heroWho(); if(!who) return { tip:'demo', list:null };
+    var shop = heroShop(), sig = heroSig(shop), all = rd(HKEY) || {}, hit = all[sig], since = heroWeek();
+    if(hit && hit.at >= since && Array.isArray(hit.picks)) return { tip: hit.picks.length ? 'live' : 'none', list: hit.picks };
+    if(heroFail[sig]) return { tip:'demo', list:null };
+    if(!heroBusy[sig]){
+      heroBusy[sig] = true;
+      fetch(HERO_API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ action:'brainHero', shop:shop, phone:who.phone, token:who.token, key:who.key }) })
+        .then(function(r){ return r.json(); })
+        .then(function(r){
+          if(!r || !r.ok || !Array.isArray(r.picks)) throw new Error((r && r.error) || 'fail');
+          var keep = {}; Object.keys(all).forEach(function(k){ if(all[k] && all[k].at >= since) keep[k] = all[k]; });
+          keep[sig] = { at: Date.now(), week: r.week || '', picks: r.picks.map(function(x){ return String((x && x.keyword) || ''); }).filter(Boolean).slice(0, 2) };
+          try{ localStorage.setItem(HKEY, JSON.stringify(keep)); }catch(e){}
+        })
+        .catch(function(){ heroFail[sig] = true; })
+        .then(function(){ if(!el('b3Kw').hidden) kwDraw(); });
+    }
+    return { tip:'wait', list:[] };
+  }
   function kwOn(){ var v = el('btIn').value.trim(); [].forEach.call(el('b3KwB').children, function(b){ b.classList.toggle('on', b.getAttribute('data-k') === v); }); }
   function kwDraw(){
     var list = KW[myKind()] || KW['자영업자'];
-    var ss = HERO[myKind()] || HERO['자영업자'];
+    var hg = heroGet(), ss = hg.list || HERO[myKind()] || HERO['자영업자'];
+    el('btTip').textContent = TIP[hg.tip];
     el('b3KwB').innerHTML = list.map(function(k){ return '<button type="button" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') +
       ss.map(function(k){ return '<button type="button" class="ss" data-k="' + esc(k) + '"><i>이번 달</i>' + esc(k) + '</button>'; }).join('');
     kwOn();
