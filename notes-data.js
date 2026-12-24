@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-25",
+    "title": "",
+    "desc": "새 메뉴가 아니라 부서지는 소리였습니다 300개 2시간 완판",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1798148159133_v52fd_1225_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798148159137_9zul8_1225_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798148159141_kvu8c_1225_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798148159145_afv9i_1225_B_04_news3.png"
+      }
+    ],
+    "no": 67,
+    "imgtop": 0.106,
+    "ogimg": "images/1798148159238_rijl1_og-67.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-23",
     "title": "",
     "desc": "물건보다 먼저 이야기를 쌓은 곳에 줄이 섰습니다",
