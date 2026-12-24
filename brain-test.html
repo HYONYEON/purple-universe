@@ -1131,12 +1131,13 @@ if(EMBED){
   }
   el('btForm').addEventListener('submit', function(e){ e.preventDefault(); run(); });
   function myKind(){ var k = ''; try{ k = localStorage.getItem('pu_brain_kind_v1') || ''; }catch(e){} return k || (rd('pu_brain_basic_v1') || {}).kind || ''; }
-  /* 이번 달 화제 키워드: 지금은 달마다 정해 둔 예시(시즌). 나중에 뉴스 · 화제는 AI가 찾거나 대표님이 매달 골라 넣는다 [미정] */
-  var SEASON = {1:['새해 다짐','설 선물'],2:['졸업 · 입학','밸런타인데이'],3:['새 학기','봄맞이'],4:['벚꽃','봄나들이'],5:['어버이날','가정의 달'],6:['장마 준비','여름휴가 계획'],7:['여름휴가','무더위'],8:['휴가철','개학 준비'],9:['추석 선물','가을맞이'],10:['단풍','핼러윈'],11:['수능','블랙프라이데이'],12:['크리스마스','연말 모임']};
+  /* 이번 달 화제 키워드: 2026-12-24에 AI가 기준대로 실제로 찾은 후보에서 가져온 예시(아직 그때그때 부르지는 않음).
+     자영업자(빵집)는 AI가 고른 2개 그대로. 셀러 · 프리랜서는 같은 후보에서 클로드가 달력 1개만 고름 — 맞는 화제가 없으면 비워 둔다는 기준대로. */
+  var HERO = { '자영업자':['새해 첫 출근', '머랭롤'], '셀러':['새해 첫날'], '프리랜서':['새해 첫날'] };
   function kwOn(){ var v = el('btIn').value.trim(); [].forEach.call(el('b3KwB').children, function(b){ b.classList.toggle('on', b.getAttribute('data-k') === v); }); }
   function kwDraw(){
     var list = KW[myKind()] || KW['자영업자'];
-    var ss = SEASON[new Date().getMonth() + 1] || [];
+    var ss = HERO[myKind()] || HERO['자영업자'];
     el('b3KwB').innerHTML = list.map(function(k){ return '<button type="button" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') +
       ss.map(function(k){ return '<button type="button" class="ss" data-k="' + esc(k) + '"><i>이번 달</i>' + esc(k) + '</button>'; }).join('');
     kwOn();
