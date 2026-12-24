@@ -343,6 +343,10 @@
   .b3-rows b{flex:none; min-width:100px; font-weight:700; color:var(--purple-bright);} .b3-rows.num b{min-width:20px;}
   .b3-kw{margin-top:16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:16px; color:var(--text-dim);} .b3-kw[hidden]{display:none;} .b3-kw > div{display:flex; gap:8px; flex-wrap:wrap;}
   .b3-kw button{font-family:inherit; font-size:16.5px; font-weight:500; color:var(--text); background:rgba(124,77,255,.1); border:1px solid rgba(169,139,255,.45); border-radius:999px; padding:8px 18px; cursor:pointer; transition:background .15s, border-color .15s;} .b3-kw button:hover{background:rgba(124,77,255,.22);} .b3-kw button.on{background:var(--purple); border-color:var(--purple); color:#fff;}
+  /* 이번 달 화제 키워드(2026-12-24 대표님 예시안): 분홍 테두리 + 작은 '이번 달' 딱지. 금색은 확정 표시 전용이라 쓰지 않음 */
+  .b3-kw button.ss{display:inline-flex; align-items:center; gap:8px; padding-left:10px; background:rgba(255,90,120,.08); border-color:rgba(255,154,174,.6);} .b3-kw button.ss:hover{background:rgba(255,90,120,.18);}
+  .b3-kw button.ss i{font-style:normal; font-size:13.5px; font-weight:700; color:#FF9AAE; background:rgba(255,90,120,.18); border-radius:999px; padding:2px 9px; line-height:1.5;}
+  .b3-kw button.ss.on{background:var(--purple); border-color:var(--purple);} .b3-kw button.ss.on i{color:#fff; background:rgba(255,255,255,.2);}
   .b3-wait{margin-top:22px; padding:22px 24px; border-radius:16px; border:1px dashed var(--border-strong); background:rgba(124,77,255,.07); font-size:17px;} .b3-wait .btn{margin-top:14px;}
   .bt-more .btn{margin-top:14px;} .b3-reset{display:block; margin-top:16px; background:none; border:0; padding:0; font:inherit; font-size:14.5px; color:var(--text-faint); text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
   @media(max-width:720px){ .b3-rows{padding:4px 18px;} .b3-rows div{flex-direction:column; gap:2px;} .b3-rows.num div{flex-direction:row; gap:12px;} }
@@ -942,8 +946,8 @@ if(EMBED){
       <input id="btIn" type="text" maxlength="20" placeholder="키워드 하나" aria-label="키워드 하나">
       <button class="btn btn-p" type="submit">부스트 받기</button>
     </form>
-    <div class="b3-kw" id="b3Kw" hidden><span>내 세계관에서 뽑은 추천 키워드</span><div id="b3KwB"></div></div>
-    <p class="bt-tip" id="btTip">무료 부스트 마지막 한 번이에요. 추천 키워드는 지금은 예시예요.</p>
+    <div class="b3-kw" id="b3Kw" hidden><span>추천 키워드</span><div id="b3KwB"></div></div>
+    <p class="bt-tip" id="btTip">내 세계관에서 뽑은 키워드와 이번 달 화제 키워드예요. 지금은 예시예요.</p>
     <p class="bt-err" id="btErr" hidden></p>
     <div id="btOut" hidden>
       <h3 class="bt-title" id="btTitle"></h3>
@@ -1127,15 +1131,19 @@ if(EMBED){
   }
   el('btForm').addEventListener('submit', function(e){ e.preventDefault(); run(); });
   function myKind(){ var k = ''; try{ k = localStorage.getItem('pu_brain_kind_v1') || ''; }catch(e){} return k || (rd('pu_brain_basic_v1') || {}).kind || ''; }
-  function kwOn(){ var v = el('btIn').value.trim(); [].forEach.call(el('b3KwB').children, function(b){ b.classList.toggle('on', b.textContent === v); }); }
+  /* 이번 달 화제 키워드: 지금은 달마다 정해 둔 예시(시즌). 나중에 뉴스 · 화제는 AI가 찾거나 대표님이 매달 골라 넣는다 [미정] */
+  var SEASON = {1:['새해 다짐','설 선물'],2:['졸업 · 입학','밸런타인데이'],3:['새 학기','봄맞이'],4:['벚꽃','봄나들이'],5:['어버이날','가정의 달'],6:['장마 준비','여름휴가 계획'],7:['여름휴가','무더위'],8:['휴가철','개학 준비'],9:['추석 선물','가을맞이'],10:['단풍','핼러윈'],11:['수능','블랙프라이데이'],12:['크리스마스','연말 모임']};
+  function kwOn(){ var v = el('btIn').value.trim(); [].forEach.call(el('b3KwB').children, function(b){ b.classList.toggle('on', b.getAttribute('data-k') === v); }); }
   function kwDraw(){
     var list = KW[myKind()] || KW['자영업자'];
-    el('b3KwB').innerHTML = list.map(function(k){ return '<button type="button">' + esc(k) + '</button>'; }).join('');
+    var ss = SEASON[new Date().getMonth() + 1] || [];
+    el('b3KwB').innerHTML = list.map(function(k){ return '<button type="button" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') +
+      ss.map(function(k){ return '<button type="button" class="ss" data-k="' + esc(k) + '"><i>이번 달</i>' + esc(k) + '</button>'; }).join('');
     kwOn();
   }
   el('b3KwB').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
-    el('btIn').value = b.textContent; el('btErr').hidden = true; kwOn(); el('btIn').focus();
+    el('btIn').value = b.getAttribute('data-k'); el('btErr').hidden = true; kwOn(); el('btIn').focus();
   });
   el('btIn').addEventListener('input', kwOn);
   el('b3ToW').addEventListener('click', function(){ var b = el('wvEdit'); if(b) b.click(); });
