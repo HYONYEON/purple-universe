@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-26",
+    "title": "",
+    "desc": "줄은 물건이 나오기 전부터 서 있었습니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1798233821137_y8hhk_1226_W_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798233821140_ih8gw_1226_W_02_cases.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798233821145_4qbu6_1226_W_03_why.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798233821149_49mtx_1226_W_04_check.png"
+      }
+    ],
+    "no": 68,
+    "imgtop": 0.106,
+    "ogimg": "images/1798233821246_rox30_og-68.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-25",
     "title": "",
     "desc": "새 메뉴가 아니라 부서지는 소리였습니다 300개 2시간 완판",
