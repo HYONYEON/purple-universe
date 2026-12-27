@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2026-12-28",
+    "title": "",
+    "desc": "한 번 온 손님에게 다시 올 이유를 주셨나요?",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1798407343875_wy690_1228_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798407343879_7dv72_1228_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798407343883_i3hfg_1228_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798407343887_eqef4_1228_B_04_news3.png"
+      }
+    ],
+    "no": 69,
+    "imgtop": 0.104,
+    "ogimg": "images/1798407344020_aqlhv_og-69.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-26",
     "title": "",
     "desc": "줄은 물건이 나오기 전부터 서 있었습니다",
