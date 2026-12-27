@@ -569,6 +569,18 @@
   .wv-pop .wv-two{display:grid; grid-template-columns:1fr 1.5fr; gap:10px;} .wv-pop .wv-two button{white-space:nowrap;}
   .wv-pop .wv-no{font:inherit; font-size:17px; font-weight:600; color:var(--text); background:none; border:1.5px solid var(--border); border-radius:14px; padding:14px 10px; cursor:pointer;}
   .wv-pop p strong{color:#fff;} #wvKPop p strong{color:#FF6B6B;}
+  /* 콘텐츠 브레인 회원: 가입 · 로그인 창과 위쪽 로그인 단추 */
+  .dlog{background:none; border:1.5px solid var(--border-strong); border-radius:999px; padding:10px 18px; font:inherit; font-size:16px; font-weight:600; color:var(--text); cursor:pointer; white-space:nowrap;}
+  .dlog:hover{border-color:var(--purple-bright);}
+  #bmPop > div{max-width:480px;} #bmPop p{margin-bottom:18px;}
+  .bm-f{display:block; margin:0 0 14px;} .bm-f span{display:block; font-size:16px; color:var(--text-dim); margin:0 0 7px;}
+  .bm-f input{width:100%; font:inherit; font-size:18px; color:var(--text); background:var(--bg); border:1.5px solid var(--border-strong); border-radius:14px; padding:13px 16px; outline:none;}
+  .bm-f input::placeholder{color:var(--text-faint);} .bm-f input:focus{border-color:var(--purple-bright); box-shadow:0 0 0 3px rgba(124,77,255,.18);}
+  .bm-ck{display:flex; align-items:center; gap:10px; font-size:16.5px; color:var(--text); margin:0 0 8px; cursor:pointer;} .bm-ck input{width:20px; height:20px; flex:none; accent-color:var(--purple); cursor:pointer;} .bm-ck em{font-style:normal; color:var(--purple-pale);}
+  #bmPop .bm-note{font-size:15px; line-height:1.6; color:var(--text-dim); margin:0 0 14px 30px;}
+  #bmPop .bm-err{font-size:16px; color:#FF8A8A; margin:2px 0 12px;} #bmPop [hidden]{display:none;}
+  #bmAgreeW{margin:4px 0 16px;}
+  .bm-foot{display:flex; justify-content:space-between; margin-top:16px;} .bm-foot button{font:inherit; font-size:16px; color:var(--purple-pale); background:none; border:0; padding:4px 2px; cursor:pointer; text-decoration:underline; text-underline-offset:4px;}
   #wvEPop.used .wv-two{grid-template-columns:1fr;} #wvSPop .wv-two{grid-template-columns:1fr 1fr;} .wv-back button + button{margin-left:18px;} .wv-back button[hidden]{display:none;}
   .wv-edit{font:inherit; font-size:15.5px; font-weight:600; color:var(--purple-pale); background:none; border:1.5px solid var(--border); border-radius:100px; padding:9px 16px; margin-top:14px; cursor:pointer;}
   .wv-edit[hidden], .wv-go[hidden]{display:none;}
@@ -768,6 +780,7 @@ if(EMBED){
     <div class="dtop-r">
       <span class="chip" id="visitChip" style="display:none;"></span>
       <div class="dmeter">무료 브레인 부스트 <i id="dMeterI"></i><b id="dMeterB">3 / 3회 남음</b></div>
+      <button class="dlog" id="bmChip" type="button">로그인</button>
       <button class="dcta" id="dCta" type="button">요금제 보기</button>
     </div>
   </section>
@@ -1125,9 +1138,12 @@ if(EMBED){
     if(!LAYERS.length){ el('btErr').textContent = '잠시 뒤에 다시 해 주세요.'; el('btErr').hidden = false; return; }
     el('btErr').hidden = true;
     if(!ready() || rd(B3KEY)) return state();
-    try{ localStorage.setItem(B3KEY, JSON.stringify({ kw: v, topics: topics(v), at: Date.now() })); }catch(e){}
-    state(); if(typeof window.puDrawStep === 'function') window.puDrawStep();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    var go = function(){
+      try{ localStorage.setItem(B3KEY, JSON.stringify({ kw: v, topics: topics(v), at: Date.now() })); }catch(e){}
+      state(); if(typeof window.puDrawStep === 'function') window.puDrawStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    if(window.puBM) window.puBM.take('b3', go, el('btForm').querySelector('button')); else go();   /* 횟수는 서버가 센다(로그인 연결, 2026-12-27) */
   }
   el('btForm').addEventListener('submit', function(e){ e.preventDefault(); run(); });
   function myKind(){ var k = ''; try{ k = localStorage.getItem('pu_brain_kind_v1') || ''; }catch(e){} return k || (rd('pu_brain_basic_v1') || {}).kind || ''; }
@@ -1139,7 +1155,7 @@ if(EMBED){
      없거나 실패하면 위 예시(HERO)를 보여 준다. 받은 것은 다음 월요일 아침 7시까지 이 브라우저에 넣어 두어 한 주에 한 번만 부른다. */
   var HERO_API = 'https://script.google.com/macros/s/AKfycbwDzbGSI5X9JnZUXxdXcoDb7UVJRm4jUJ73qzACFs2hzzZDsNqGTtyiD9vEzhxB_-EP/exec', HKEY = 'pu_brain_hero_v1', heroBusy = {}, heroFail = {};
   var TIP = { demo:'내 세계관에서 뽑은 키워드와 이번 달 화제 키워드예요. 지금은 예시예요.', wait:'이번 달 화제 키워드를 가져오고 있어요.', live:'‘이번 달’ 키워드는 AI가 이번 주에 찾아 내 세계관에 맞게 골랐어요. 나머지는 아직 예시예요.', none:'이번 주엔 내 세계관에 맞는 화제 키워드가 없어요. 지금 보이는 키워드는 아직 예시예요.' };
-  function heroWho(){ try{ var m = JSON.parse(localStorage.getItem('pu_member') || 'null'); if(m && m.token && m.phone) return { phone:m.phone, token:m.token }; var k = localStorage.getItem('pu_apply_key') || ''; return k ? { key:k } : null; }catch(e){ return null; } }
+  function heroWho(){ try{ var b = JSON.parse(localStorage.getItem('pu_bm_login_v1') || 'null'); if(b && b.token && b.phone) return { phone:b.phone, token:b.token }; var m = JSON.parse(localStorage.getItem('pu_member') || 'null'); if(m && m.token && m.phone) return { phone:m.phone, token:m.token }; var k = localStorage.getItem('pu_apply_key') || ''; return k ? { key:k } : null; }catch(e){ return null; } }
   function heroShop(){
     var b = rd('pu_brain_basic_v1') || {}, l = rd('pu_brain_lines_v1') || {}, st = rd('pu_brain_strength_v1') || {}, cu = rd('pu_brain_customer_v1') || {};
     return ['하는 일: ' + myKind(), '이름: ' + (b.name || ''), '업종, 파는 것: ' + (b.biz || ''), '위치: ' + (b.area || ''), '강점 한 줄: ' + (l.s || ''), '고객 한 줄: ' + (l.c || ''), '1년 내내 할 말: ' + (l.m || ''), '[강점] ' + (st.text || ''), '[고객] ' + (cu.text || '')].join('\n').slice(0, 1500);
@@ -1184,8 +1200,8 @@ if(EMBED){
   el('b3ToW').addEventListener('click', function(){ var b = el('wvEdit'); if(b) b.click(); });
   el('b3Plan').addEventListener('click', function(){ var b = el('dCta'); if(b) b.click(); });
   el('b3Reset').addEventListener('click', function(){
-    try{ ['pu_brain_lines_v1', 'pu_brain_boost2_v1', 'pu_brain_edit_v1', B3KEY].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
-    location.reload();
+    var wipe = function(){ try{ ['pu_brain_lines_v1', 'pu_brain_boost2_v1', 'pu_brain_edit_v1', B3KEY].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+    if(window.puBM) window.puBM.reset(wipe); else { wipe(); location.reload(); }   /* 로그인했으면 서버가 센 것도 비운다(운영자 열쇠가 있는 브라우저에서만) */
   });
   state();
   el('btCards').addEventListener('click', function(e){
@@ -1951,7 +1967,7 @@ async function share(id, title){
     el("wvLNeed").textContent=L.ok?"확정했어요.":(empty?"빈 줄을 채워 주세요.":"직접 고치거나 다시 뽑아도 돼요.");
   }
   /* 답 고치기는 가입 후 최초 1회만(2026-12-24 대표님, 무료 회원). 1단계 부스트를 받으면(L 있음) 답 칸이 잠긴다. 한 번 고치면 1 · 2단계 결과를 지우고 새로 받게 하고, 3단계 맛보기는 그대로 둔다.
-     지금은 이 브라우저에만 표시(EKEY)라 실제로 막지는 못한다 — 회원 로그인이 붙으면 서버에서 지킬 것 */
+     2026-12-27부터 서버가 센다(bmUse 'edit'). EKEY는 화면 표시용이고, 화면을 열 때 서버 것에 맞춘다 */
   var EKEY="pu_brain_edit_v1", eUsed=false, eStep=1; try{ eUsed=!!localStorage.getItem(EKEY); }catch(e){}
   function eOff(){ el("wvEPop").hidden=true; }
   function eAsk(n){
@@ -2017,7 +2033,9 @@ async function share(id, title){
   });
   el("wvDoneGo").addEventListener("click",function(){ step=7; drawStep(); top(); });
   window.puDrawStep=drawStep;
-  el("wvB2Go").addEventListener("click",function(){ B2=true; try{ localStorage.setItem(B2KEY,"1"); }catch(e){} drawStep(); top(); });
+  /* 부스트 받기 · 답 고치기는 서버가 세고 허락한다(로그인 연결, 2026-12-27). 로그인 안 했으면 가입 창이 먼저 뜬다. 맨 아래 '콘텐츠 브레인 회원' 스크립트의 puBM.take */
+  function bmTake(w,go,b){ if(window.puBM) window.puBM.take(w,go,b); else go(); }
+  el("wvB2Go").addEventListener("click",function(){ bmTake("b2",function(){ B2=true; try{ localStorage.setItem(B2KEY,"1"); }catch(e){} drawStep(); top(); },this); });
   el("wvP3Go").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("topic"); history.replaceState(null,"","#topic"); window.scrollTo({top:0,behavior:"smooth"}); } });
   el("wvEdit").addEventListener("click",function(){ if(typeof window.go==="function"){ window.go("world"); if(P.m.ok) step=6; drawStep(); top(); } });
   window.addEventListener("resize",lFit); if(window.ResizeObserver) new ResizeObserver(lFit).observe(el("wvS5"));
@@ -2039,7 +2057,7 @@ async function share(id, title){
   el("wvQGo").addEventListener("click",function(){ if(!this.disabled) ask("s",4); });
   el("wvCGo").addEventListener("click",function(){ if(!this.disabled) ask("c",5); });
   el("wvMGo").addEventListener("click",function(){ if(!this.disabled) ask("m",6); });
-  el("wvB1Go").addEventListener("click",function(){ lMake(); drawStep(); top(); });
+  el("wvB1Go").addEventListener("click",function(){ bmTake("b1",function(){ lMake(); drawStep(); top(); },this); });
   el("wvToL").addEventListener("click",function(){ step=6; drawStep(); top(); });
   el("wvS5").addEventListener("input",function(e){ var k=(e.target.id||"").replace("wvL_",""); if(L&&!L.ok&&L[k]!=null){ L[k]=e.target.value.replace(/\n/g," "); lSave(); drawStep(); } });
   el("wvS5").addEventListener("click",function(e){ var b=e.target.closest(".wv-re"); if(!b||!L||L.ok||b.disabled) return; var k=b.getAttribute("data-k"), x=exs()[k]; L.n[k]=(L.n[k]||0)+1; L[k]=x[L.n[k]%x.length]; lSave(); drawStep(); });
@@ -2051,9 +2069,11 @@ async function share(id, title){
   el("wvEPop").addEventListener("click",function(e){ if(e.target===this) eOff(); });
   el("wvEPopOk").addEventListener("click",function(){
     if(eUsed||!L) return eOff();
-    eUsed=true; L=null; B2=false;
-    try{ localStorage.setItem(EKEY,String(Date.now())); localStorage.removeItem(LKEY); localStorage.removeItem(B2KEY); }catch(e){}
-    step=eStep; eOff(); drawStep(); top(); if(typeof window.puB3==="function") window.puB3();
+    bmTake("edit",function(){
+      eUsed=true; L=null; B2=false;
+      try{ localStorage.setItem(EKEY,String(Date.now())); localStorage.removeItem(LKEY); localStorage.removeItem(B2KEY); }catch(e){}
+      step=eStep; eOff(); drawStep(); top(); if(typeof window.puB3==="function") window.puB3();
+    },this);
   });
   el("wvToS").addEventListener("click",function(){ step=2; drawStep(); });
   el("wvPopOk").addEventListener("click",popOff);
@@ -2108,6 +2128,206 @@ async function share(id, title){
   document.getElementById("plX").addEventListener("click",off);
   pop.addEventListener("click",function(e){ if(e.target===pop) off(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !pop.hidden) off(); });
+})();
+</script>
+<!-- 콘텐츠 브레인 회원(2026-12-27 대표님 "로그인 연결 시작" · 문자 인증으로 바로 가입 · 소식 문자 동의 칸 넣기)
+     가입 · 로그인 창. 1단계 부스트 받기를 누르면 뜨고, 위쪽 '로그인' 단추로도 연다. 서버는 Apps Script BrainUser.gs(action bmCode · bmVerify · bmGet · bmSave · bmUse · bmReset) -->
+<div class="wv-pop" id="bmPop" role="dialog" aria-modal="true" aria-labelledby="bmT" hidden>
+  <div>
+    <h3 id="bmT">무료로 가입하고 받아요</h3>
+    <p id="bmP">휴대폰 인증만 하면 바로 시작돼요.</p>
+    <form id="bmF1" novalidate>
+      <label class="bm-f" id="bmNameW"><span>이름</span><input type="text" id="bmName" maxlength="20" autocomplete="name"></label>
+      <label class="bm-f"><span>휴대폰 번호</span><input type="tel" id="bmPhone" maxlength="13" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <div id="bmAgreeW">
+        <label class="bm-ck"><input type="checkbox" id="bmAgree"><span><em>(필수)</em> 개인정보 수집 · 이용에 동의해요</span></label>
+        <p class="bm-note">이름 · 휴대폰 번호 · 적은 답을 회원 확인과 결과 제공에 쓰고,<br>탈퇴할 때까지 보관해요.</p>
+        <label class="bm-ck"><input type="checkbox" id="bmSms"><span><em>(선택)</em> 소식 · 혜택 문자를 받을게요</span></label>
+      </div>
+      <p class="bm-err" id="bmErr1" hidden></p>
+      <button class="wv-go" id="bmSend" type="submit">인증번호 받기</button>
+    </form>
+    <form id="bmF2" novalidate hidden>
+      <label class="bm-f"><span>인증번호 6자리</span><input type="text" id="bmCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></label>
+      <p class="bm-err" id="bmErr2" hidden></p>
+      <button class="wv-go" id="bmOk" type="submit">확인</button>
+    </form>
+    <div class="bm-foot"><button type="button" id="bmSw">이미 가입했어요</button><button type="button" id="bmX">닫기</button></div>
+  </div>
+</div>
+<div class="wv-pop" id="bmOutPop" role="alertdialog" aria-modal="true" aria-labelledby="bmOutT" hidden>
+  <div>
+    <h3 id="bmOutT">로그아웃할까요?</h3>
+    <p>적은 답은 그대로 저장돼 있어요.</p>
+    <div class="wv-two"><button class="wv-no" id="bmOutNo" type="button">그대로 둘게요</button><button class="wv-go" id="bmOutOk" type="button">로그아웃</button></div>
+  </div>
+</div>
+<script>
+/* 콘텐츠 브레인 회원: 로그인 · 답 저장 · 횟수 확인
+   - 로그인 표시는 pu_bm_login_v1 {name, phone, token} (pu_brain_ 로 시작하지 않게: 예시 화면 띠가 pu_brain_ 을 통째로 치우기 때문)
+   - 적은 답과 받은 결과(SYNC)는 로그인하면 서버에도 둔다. 화면을 열 때 서버 것을 가져오고, 바뀌면 2.5초마다 보낸다.
+     서버에 아직 못 보낸 게 있으면(pu_bm_dirty_v1) 이 브라우저 것을 보낸다. 가져온 뒤 화면이 달라져야 하면 한 번 새로 고친다.
+   - 무료 3회 · 답 고치기 1회는 서버가 센다(bmUse). 화면의 표시(lines · boost2 · boost3 · edit)는 서버가 센 것에 맞춘다(fix).
+   - 예시 화면(pu_demo_on_v1)일 때는 아무것도 보내지 않고 막지도 않는다. */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbwDzbGSI5X9JnZUXxdXcoDb7UVJRm4jUJ73qzACFs2hzzZDsNqGTtyiD9vEzhxB_-EP/exec';
+  var MKEY='pu_bm_login_v1', DIRTY='pu_bm_dirty_v1', PULL='pu_bm_pulled';
+  var SYNC=['pu_brain_basic_v1','pu_brain_kind_v1','pu_brain_strength_v1','pu_brain_world_v2','pu_brain_customer_v1','pu_brain_message_v1','pu_brain_guide_seen_v1','pu_brain_lines_v1','pu_brain_boost2_v1','pu_brain_boost3_v1','pu_brain_edit_v1'];
+  var used=null, saved=null, synced=false, saving=false, busy=false, pend=null, mode='join', phone='';
+  function $(id){ return document.getElementById(id); }
+  function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function demo(){ return !!ls('pu_demo_on_v1'); }
+  function me(){ try{ var m=JSON.parse(ls(MKEY)||'null'); return m&&m.phone&&m.token?m:null; }catch(e){ return null; } }
+  function say(m){ if(typeof window.toast==='function') window.toast(m); }
+  function post(o,keep){ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:!!keep}).then(function(r){ return r.json(); }); }
+  function auth(o){ var m=me()||{}; o.phone=m.phone; o.token=m.token; return o; }
+  function snap(){ var o={}; SYNC.forEach(function(k){ var v=ls(k); if(v!==null) o[k]=v; }); return o; }
+  function sig(o){ return JSON.stringify(SYNC.map(function(k){ return typeof o[k]==='string'?o[k]:null; })); }
+  function hy(p){ return p.replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'); }
+
+  /* 서버로 보내기 */
+  function save(keep){
+    if(!me()||demo()||!synced) return;
+    var o=snap(), s=sig(o);
+    if(s===saved){ if(!saving&&ls(DIRTY)){ try{ localStorage.removeItem(DIRTY); }catch(e){} } return; }
+    if(!Object.keys(o).length) return;   /* 빈 것으로 서버 답을 덮지 않는다(브라우저 저장이 지워진 경우) */
+    if(!keep){ try{ localStorage.setItem(DIRTY,'1'); }catch(e){} if(saving) return; }
+    saving=true;
+    post(auth({action:'bmSave',data:o}),keep).then(function(r){
+      saving=false;
+      if(r&&r.ok){ saved=s; if(sig(snap())===s){ try{ localStorage.removeItem(DIRTY); }catch(e){} } }
+      else if(r&&r.error==='login') drop();
+    },function(){ saving=false; });
+  }
+  /* 서버가 센 것에 화면 표시를 맞춘다 */
+  function fix(u){
+    var rm=function(k){ if(ls(k)!==null) localStorage.removeItem(k); };
+    try{
+      if(u.b1<1){ rm('pu_brain_lines_v1'); rm('pu_brain_boost2_v1'); }
+      if(u.b2<1) rm('pu_brain_boost2_v1');
+      if(u.b3<1) rm('pu_brain_boost3_v1');
+      if(u.edit>=1){ if(ls('pu_brain_edit_v1')===null) localStorage.setItem('pu_brain_edit_v1',String(Date.now())); } else rm('pu_brain_edit_v1');
+    }catch(e){}
+  }
+  /* 서버 것 가져오기. 화면을 새로 그려야 하면 true */
+  function pull(){
+    return post(auth({action:'bmGet'})).then(function(r){
+      if(!r||!r.ok){ if(r&&r.error==='login') drop(); throw new Error('bm'); }
+      used=r.used||{};
+      var before=sig(snap()), sv=r.data||{}, has=SYNC.some(function(k){ return typeof sv[k]==='string'; });
+      if(has&&!ls(DIRTY)){ try{ SYNC.forEach(function(k){ if(typeof sv[k]==='string') localStorage.setItem(k,sv[k]); else localStorage.removeItem(k); }); }catch(e){} }
+      fix(used);
+      saved=has?sig(sv):null; synced=true; save();
+      return sig(snap())!==before;
+    });
+  }
+  function reload(){
+    var last=0; try{ last=+sessionStorage.getItem(PULL)||0; }catch(e){}
+    if(Date.now()-last<15000) return false;   /* 새로 고침이 되풀이되지 않게 */
+    try{ sessionStorage.setItem(PULL,String(Date.now())); }catch(e){}
+    location.reload(); return true;
+  }
+  function drop(){ try{ localStorage.removeItem(MKEY); localStorage.removeItem(DIRTY); }catch(e){} used=null; saved=null; synced=false; draw(); }
+  function draw(){ var m=me(); $('bmChip').textContent=m?m.name+'님 · 로그아웃':'로그인'; }
+
+  /* 부스트 받기(b1 · b2 · b3) · 답 고치기(edit): 서버가 허락하면 go */
+  function wait(b,on){ if(!b) return; if(on){ b.setAttribute('data-bm',b.textContent); b.textContent='확인하고 있어요…'; b.disabled=true; } else if(b.hasAttribute('data-bm')){ b.textContent=b.getAttribute('data-bm'); b.removeAttribute('data-bm'); b.disabled=false; } }
+  function take(w,go,b){
+    if(demo()) return go();
+    if(!me()){ pend={w:w,go:go,b:b}; open('join'); return; }
+    if(busy) return;
+    busy=true; wait(b,true);
+    var fail=function(){ busy=false; wait(b,false); say('연결이 안 됐어요. 다시 눌러 주세요.'); };
+    if(!synced){ pull().then(function(ch){ busy=false; wait(b,false); if(ch&&reload()) return; take(w,go,b); },function(){ busy=false; wait(b,false); if(me()) say('연결이 안 됐어요. 다시 눌러 주세요.'); else { pend={w:w,go:go,b:b}; open('login'); } }); return; }
+    post(auth({action:'bmUse',what:w})).then(function(r){
+      busy=false; wait(b,false);
+      if(r&&r.used) used=r.used;
+      if(r&&r.ok){ go(); save(false); return; }   /* 받은 결과는 바로 서버에도 둔다 */
+      if(r&&r.error==='login'){ drop(); pend={w:w,go:go,b:b}; open('login'); return; }
+      if(r&&r.error==='used'){
+        if(w==='edit'){ try{ localStorage.setItem('pu_brain_edit_v1',String(Date.now())); }catch(e){} say('답은 이미 한 번 고쳤어요.'); setTimeout(function(){ location.reload(); },1200); return; }
+        if(used&&used[w]>=1){ go(); save(false); return; }   /* 이미 받은 것은 다시 보여 주기만 한다(세지 않음) */
+        say(w==='b3'?'2단계 부스트를 먼저 받아 주세요.':'1단계 부스트를 먼저 받아 주세요.'); return;
+      }
+      say('잠시 뒤에 다시 해 주세요.');
+    },fail);
+  }
+  /* 수정용 화면의 '처음부터 다시 해 보기': 운영자 열쇠가 있으면 서버가 센 것도 비운다 */
+  function reset(wipe){
+    var fin=function(){ wipe(); if(me()&&!demo()){ try{ localStorage.setItem(DIRTY,'1'); }catch(e){} } location.reload(); };
+    var k=ls('pu_apply_key');
+    if(!me()||demo()||!k) return fin();
+    post({action:'bmReset',key:k,phone:me().phone}).then(fin,fin);
+  }
+  window.puBM={ take:take, reset:reset };
+
+  /* 가입 · 로그인 창 */
+  var MSG={ phone:'휴대폰 번호를 다시 확인해 주세요.', name:'이름을 적어 주세요.', agree:'개인정보 수집 · 이용에 동의해 주세요.', wait:'1분 뒤에 다시 눌러 주세요.', limit:'여러 번 받으셨어요. 6시간 뒤에 다시 해 주세요.', busy:'오늘은 가입이 몰렸어요. 내일 다시 해 주세요.', sms:'문자를 보내지 못했어요. 잠시 뒤 다시 해 주세요.', wrong:'인증번호가 달라요. 다시 적어 주세요.', expired:'시간이 지났어요. 인증번호를 다시 받아 주세요.', net:'연결이 안 됐어요. 다시 눌러 주세요.' };
+  function err(n,m){ var e=$('bmErr'+n); e.textContent=m||''; e.hidden=!m; }
+  function view(step){
+    var join=mode==='join';
+    $('bmF1').hidden=step===2; $('bmF2').hidden=step!==2;
+    $('bmNameW').hidden=!join; $('bmAgreeW').hidden=!join;
+    $('bmT').textContent=step===2?'인증번호를 적어 주세요':(join?'무료로 가입하고 받아요':'로그인');
+    $('bmP').textContent=step===2?hy(phone)+'로 문자를 보냈어요.':(join?'휴대폰 인증만 하면 바로 시작돼요.':'가입한 휴대폰 번호를 적어 주세요.');
+    $('bmSw').textContent=step===2?'번호 다시 적기':(join?'이미 가입했어요':'처음이에요');
+    $('bmSw').setAttribute('data-s',String(step));
+    err(1,''); err(2,'');
+  }
+  function open(m){ mode=m; view(1); $('bmPop').hidden=false; setTimeout(function(){ (mode==='join'?$('bmName'):$('bmPhone')).focus(); },50); }
+  function close(){ $('bmPop').hidden=true; pend=null; }
+  $('bmPhone').addEventListener('input',function(){ var d=this.value.replace(/\D/g,'').slice(0,11); this.value=d.length>7?d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4):(d.length>3?d.slice(0,3)+'-'+d.slice(3):d); });
+  $('bmCode').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').slice(0,6); });
+  $('bmSw').addEventListener('click',function(){ if(this.getAttribute('data-s')==='2') view(1); else { mode=mode==='join'?'login':'join'; view(1); } });
+  $('bmX').addEventListener('click',close);
+  $('bmPop').addEventListener('click',function(e){ if(e.target===this) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(!$('bmPop').hidden) close(); $('bmOutPop').hidden=true; } });
+  $('bmF1').addEventListener('submit',function(e){
+    e.preventDefault();
+    var join=mode==='join', nm=$('bmName').value.replace(/\s+/g,' ').trim(), ph=$('bmPhone').value.replace(/\D/g,''), b=$('bmSend');
+    if(join&&!nm) return err(1,MSG.name);
+    if(!/^01\d{8,9}$/.test(ph)) return err(1,MSG.phone);
+    if(join&&!$('bmAgree').checked) return err(1,MSG.agree);
+    err(1,''); b.disabled=true; b.textContent='보내고 있어요…';
+    var fin=function(){ b.disabled=false; b.textContent='인증번호 받기'; };
+    post({action:'bmCode',phone:ph,name:join?nm:'',agree:join&&$('bmAgree').checked}).then(function(r){
+      fin();
+      if(r&&r.ok){ phone=ph; $('bmCode').value=''; view(2); setTimeout(function(){ $('bmCode').focus(); },50); return; }
+      var c=r&&r.error;
+      if(!join&&(c==='name'||c==='agree')){ mode='join'; view(1); return err(1,'처음 오셨네요. 이름과 동의가 필요해요.'); }
+      err(1,MSG[c]||'잠시 뒤에 다시 해 주세요.');
+    },function(){ fin(); err(1,MSG.net); });
+  });
+  $('bmF2').addEventListener('submit',function(e){
+    e.preventDefault();
+    var code=$('bmCode').value, b=$('bmOk'), join=mode==='join';
+    if(code.length!==6) return err(2,'인증번호 6자리를 적어 주세요.');
+    err(2,''); b.disabled=true; b.textContent='확인하고 있어요…';
+    var fin=function(){ b.disabled=false; b.textContent='확인'; };
+    post({action:'bmVerify',phone:phone,code:code,name:join?$('bmName').value.replace(/\s+/g,' ').trim():'',agree:join&&$('bmAgree').checked,sms:join&&$('bmSms').checked}).then(function(r){
+      if(!r||!r.ok){ fin(); return err(2,MSG[r&&r.error]||'잠시 뒤에 다시 해 주세요.'); }
+      try{ localStorage.setItem(MKEY,JSON.stringify({name:r.name,phone:r.phone,token:r.token})); }catch(e2){}
+      draw(); b.textContent='준비하고 있어요…';
+      var p=pend, done=function(){ fin(); $('bmPop').hidden=true; pend=null; say(r.isNew?'가입됐어요. 반가워요!':r.name+'님, 로그인됐어요.'); };
+      pull().then(function(ch){ done(); if(ch&&reload()) return; if(p) take(p.w,p.go,p.b); },function(){ done(); });
+    },function(){ fin(); err(2,MSG.net); });
+  });
+
+  /* 위쪽 단추: 로그인 / 로그아웃 */
+  $('bmChip').addEventListener('click',function(){ if(me()) $('bmOutPop').hidden=false; else open('login'); });
+  $('bmOutNo').addEventListener('click',function(){ $('bmOutPop').hidden=true; });
+  $('bmOutPop').addEventListener('click',function(e){ if(e.target===this) this.hidden=true; });
+  $('bmOutOk').addEventListener('click',function(){
+    var b=this, fin=function(){ try{ localStorage.removeItem(MKEY); localStorage.removeItem(DIRTY); if(!demo()){ SYNC.forEach(function(k){ localStorage.removeItem(k); }); localStorage.removeItem('pu_brain_hero_v1'); } }catch(e){} location.reload(); };
+    b.disabled=true;
+    if(demo()||!synced||sig(snap())===saved||!Object.keys(snap()).length) return fin();
+    post(auth({action:'bmSave',data:snap()})).then(fin,fin);   /* 나가기 전에 한 번 더 저장 */
+  });
+
+  draw();
+  if(me()&&!demo()) pull().then(function(ch){ if(ch) reload(); },function(){});
+  setInterval(function(){ save(false); },2500);
+  window.addEventListener('pagehide',function(){ save(true); });
 })();
 </script>
 </body>
