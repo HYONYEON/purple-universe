@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방문 통계 — 퍼플 유니버스</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08050F; --surface:#15101F; --surface-2:#1C1529;
+    --text:#F4F1FC; --dim:#CFC8E0; --faint:#9A92B0;
+    --purple:#7C4DFF; --bright:#A98BFF;
+    --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'IBM Plex Sans KR',sans-serif; word-break:keep-all; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  button{font:inherit; color:inherit; cursor:pointer;}
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 72px;}
+
+  .head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px;}
+  .head h1{font-size:28px; font-weight:700; letter-spacing:-.01em;}
+  .head p{color:var(--faint); font-size:15px; margin-top:4px;}
+  .seg{display:inline-flex; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:4px;}
+  .seg button{background:none; border:0; border-radius:999px; padding:8px 18px; font-size:15px; font-weight:600; color:var(--faint);}
+  .seg button.on{background:var(--purple); color:#fff;}
+  .reload{background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:9px 16px; font-size:15px; color:var(--dim); margin-left:8px;}
+
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px;}
+  .tile{background:linear-gradient(160deg,#1E1533,#130E1E); border:1px solid var(--border); border-radius:20px; padding:22px 24px;}
+  .tile .lab{color:var(--dim); font-size:16px; font-weight:500;}
+  .tile .num{font-size:56px; font-weight:700; line-height:1.1; margin-top:6px; letter-spacing:-.02em;}
+  .tile .num small{font-size:20px; font-weight:600; color:var(--dim); margin-left:4px;}
+  .tile .sub{color:var(--faint); font-size:15px; margin-top:4px;}
+  .tile.today{border-color:rgba(124,77,255,.55); box-shadow:0 0 40px rgba(124,77,255,.16);}
+  .tile.today .num{color:var(--bright);}
+
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:22px 24px; margin-bottom:14px;}
+  .card h2{font-size:19px; font-weight:700; display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .card h2 span{font-size:15px; font-weight:500; color:var(--faint);}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .two .card{margin-bottom:0;}
+
+  .chart{display:flex; align-items:flex-end; gap:3px; height:190px; margin-top:20px; border-bottom:1px solid var(--border-strong);}
+  .chart .b{flex:1; min-width:0; height:100%; display:flex; align-items:flex-end; cursor:default; border-radius:5px 5px 0 0;}
+  .chart .b i{display:block; width:100%; min-height:2px; background:var(--purple); border-radius:5px 5px 0 0; opacity:.85;}
+  .chart .b.zero i{background:rgba(255,255,255,.12);}
+  .chart .b:hover i, .chart .b.pick i{background:var(--bright); opacity:1;}
+  .axis{display:flex; justify-content:space-between; color:var(--faint); font-size:14px; margin-top:8px;}
+  .pickline{color:var(--dim); font-size:16px; margin-top:12px; min-height:24px;}
+  .pickline b{color:var(--bright); font-size:18px;}
+
+  .rows{margin-top:16px; display:flex; flex-direction:column; gap:14px;}
+  .row .t{display:flex; justify-content:space-between; gap:12px; font-size:17px;}
+  .row .t b{font-weight:700;}
+  .row .t em{font-style:normal; color:var(--faint); font-size:15px; font-weight:400; margin-left:6px;}
+  .row .bar{height:10px; background:rgba(255,255,255,.07); border-radius:999px; margin-top:7px; overflow:hidden;}
+  .row .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--purple),var(--bright)); border-radius:999px;}
+  .empty{color:var(--faint); font-size:16px; margin-top:16px;}
+
+  .split{display:flex; height:44px; border-radius:14px; overflow:hidden; margin-top:18px; background:rgba(255,255,255,.07);}
+  .split i{display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:700; font-size:17px; min-width:0; white-space:nowrap;}
+  .split .m{background:var(--purple); color:#fff;}
+  .split .p{background:#3A2E5C; color:var(--text);}
+  .legend{display:flex; gap:20px; margin-top:12px; font-size:16px; color:var(--dim); flex-wrap:wrap;}
+  .legend b{color:var(--text);}
+  .legend i{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:7px;}
+
+  .note{color:var(--faint); font-size:15px; margin-top:22px; line-height:1.7;}
+  .keybox{max-width:420px; margin:80px auto; text-align:center;}
+  .keybox p{color:var(--dim); font-size:17px; margin-bottom:16px;}
+  .keybox input{width:100%; background:var(--surface); border:1px solid var(--border-strong); border-radius:14px; padding:14px 16px; color:var(--text); font:inherit; font-size:17px;}
+  .keybox button{margin-top:12px; width:100%; background:var(--purple); border:0; border-radius:999px; padding:14px; font-size:17px; font-weight:700; color:#fff;}
+  .msg{color:var(--dim); font-size:18px; text-align:center; padding:90px 0;}
+
+  @media (max-width:760px){
+    .wrap{padding:20px 16px 56px;}
+    .head h1{font-size:24px;}
+    .tiles{grid-template-columns:1fr; gap:10px;}
+    .tile{padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .tile .num{font-size:44px; margin-top:0;}
+    .tile .sub{margin-top:0;}
+    .two{grid-template-columns:1fr;}
+    .card{padding:20px 18px;}
+    .chart{height:150px; gap:2px;}
+    .seg button{padding:8px 15px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="msg">불러오는 중…</p></div>
+
+<script>
+/* 방문 통계 대시보드 — 대표님만 보는 화면.
+   숫자는 구글 시트 '방문통계' · '방문유입' 탭에서 온다(앱스 스크립트 action=pvStats, 조회 키 필요).
+   조회 키는 글 관리 페이지와 같은 것을 쓰고, 이 브라우저에만 저장된다(pu_apply_key). 페이지 안에는 키가 없다. */
+const API = 'https://script.google.com/macros/s/AKfycbwDzbGSI5X9JnZUXxdXcoDb7UVJRm4jUJ73qzACFs2hzzZDsNqGTtyiD9vEzhxB_-EP/exec';
+const ALL = '전체';
+const SHOW = { '30X 퍼플 노트':'퍼플 노트', '30X 퍼플 툴킷':'콘텐츠 브레인' };   /* 시트에 적힌 옛 이름 → 화면 이름 */
+const app = document.getElementById('app');
+let DATA = null, DAYS = 30, PICK = '';
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function num(n){ return Number(n || 0).toLocaleString('ko-KR'); }
+function ymd(d){ return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+function md(s){ return (+s.slice(5,7)) + '.' + (+s.slice(8,10)); }
+function dayList(today, n){
+  const p = today.split('-').map(Number), out = [];
+  for(let i = n - 1; i >= 0; i--) out.push(ymd(new Date(p[0], p[1]-1, p[2]-i)));
+  return out;
+}
+
+/* 날짜별 합계: 방문자(u) · 조회(n) · 페이지별 */
+function build(data){
+  const by = {};
+  (data.pv || []).forEach(function(r){
+    const d = String(r[0]), name = String(r[1]), u = Number(r[2] || 0), n = Number(r[3] || 0);
+    const o = by[d] || (by[d] = { all:null, sum:0, max:0, n:0, pages:{} });
+    if(name === ALL){ o.all = (o.all || 0) + u; return; }
+    o.sum += u; o.n += n; if(u > o.max) o.max = u;
+    const p = o.pages[name] || (o.pages[name] = { u:0, n:0 });
+    p.u += u; p.n += n;
+  });
+  Object.keys(by).forEach(function(d){ const o = by[d]; o.u = o.all == null ? o.sum : Math.max(o.all, o.max); });
+  const src = {};
+  (data.src || []).forEach(function(r){
+    const d = String(r[0]), kind = String(r[1]), val = String(r[2]), n = Number(r[3] || 0);
+    const o = src[d] || (src[d] = { '유입':{}, '기기':{} });
+    if(o[kind]) o[kind][val] = (o[kind][val] || 0) + n;
+  });
+  return { by:by, src:src };
+}
+function total(B, days){
+  let u = 0, n = 0;
+  days.forEach(function(d){ if(B.by[d]){ u += B.by[d].u; n += B.by[d].n; } });
+  return { u:u, n:n };
+}
+
+function draw(){
+  const today = DATA.today, B = build(DATA);
+  const t1 = total(B, [today]), t7 = total(B, dayList(today, 7)), t30 = total(B, dayList(today, 30));
+  const days = dayList(today, DAYS);
+
+  let max = 1; days.forEach(function(d){ if(B.by[d] && B.by[d].u > max) max = B.by[d].u; });
+  const bars = days.map(function(d){
+    const u = B.by[d] ? B.by[d].u : 0;
+    return '<div class="b' + (u ? '' : ' zero') + (d === PICK ? ' pick' : '') + '" data-d="' + d + '" title="' + md(d) + ' · ' + u + '명"><i style="height:' + (u ? Math.max(3, Math.round(u / max * 100)) : 0) + '%"></i></div>';
+  }).join('');
+  const pk = PICK && days.indexOf(PICK) >= 0 ? PICK : today, po = B.by[pk] || { u:0, n:0 };
+
+  const pages = {};
+  days.forEach(function(d){ const o = B.by[d]; if(!o) return; Object.keys(o.pages).forEach(function(k){ const p = pages[k] || (pages[k] = { u:0, n:0 }); p.u += o.pages[k].u; p.n += o.pages[k].n; }); });
+  const plist = Object.keys(pages).map(function(k){ return { k:k, u:pages[k].u, n:pages[k].n }; }).sort(function(a,b){ return b.u - a.u || b.n - a.n; });
+  const pmax = plist.length ? Math.max(1, plist[0].u) : 1;
+
+  const from = {}, dev = {};
+  days.forEach(function(d){ const o = B.src[d]; if(!o) return;
+    Object.keys(o['유입']).forEach(function(k){ from[k] = (from[k] || 0) + o['유입'][k]; });
+    Object.keys(o['기기']).forEach(function(k){ dev[k] = (dev[k] || 0) + o['기기'][k]; }); });
+  const flist = Object.keys(from).map(function(k){ return { k:k, u:from[k] }; }).sort(function(a,b){ return b.u - a.u; });
+  const fsum = flist.reduce(function(a,b){ return a + b.u; }, 0), fmax = flist.length ? Math.max(1, flist[0].u) : 1;
+  const m = dev['휴대폰'] || 0, p = dev['PC'] || 0, ds = m + p;
+  const mp = ds ? Math.round(m / ds * 100) : 0;
+
+  const rows = function(list, mx, fn){ return '<div class="rows">' + list.map(function(x){
+    return '<div class="row"><div class="t"><span>' + esc(SHOW[x.k] || x.k) + '</span><b>' + num(x.u) + '명' + fn(x) + '</b></div><div class="bar"><i style="width:' + Math.max(2, Math.round(x.u / mx * 100)) + '%"></i></div></div>';
+  }).join('') + '</div>'; };
+  const wait = '<p class="empty">12월 28일부터 모으고 있어요. 방문이 생기면 여기에 나와요.</p>';
+
+  app.innerHTML =
+    '<div class="head"><div><h1>방문 통계</h1><p>' + md(today) + ' 기준 · 대표님 브라우저는 빼고 세요</p></div>' +
+      '<div><span class="seg" id="seg">' + [7,30,90].map(function(n){ return '<button type="button" data-n="' + n + '"' + (n === DAYS ? ' class="on"' : '') + '>' + n + '일</button>'; }).join('') + '</span>' +
+      '<button type="button" class="reload" id="reload">새로고침</button></div></div>' +
+
+    '<div class="tiles">' +
+      '<div class="tile today"><div><div class="lab">오늘 방문자</div><div class="sub">조회 ' + num(t1.n) + '번</div></div><div class="num">' + num(t1.u) + '<small>명</small></div></div>' +
+      '<div class="tile"><div><div class="lab">최근 7일</div><div class="sub">조회 ' + num(t7.n) + '번</div></div><div class="num">' + num(t7.u) + '<small>명</small></div></div>' +
+      '<div class="tile"><div><div class="lab">최근 30일</div><div class="sub">조회 ' + num(t30.n) + '번</div></div><div class="num">' + num(t30.u) + '<small>명</small></div></div>' +
+    '</div>' +
+
+    '<div class="card"><h2>날짜별 방문자 <span>최근 ' + DAYS + '일 · 합계 ' + num(total(B, days).u) + '명</span></h2>' +
+      '<div class="chart" id="chart">' + bars + '</div>' +
+      '<div class="axis"><span>' + md(days[0]) + '</span><span>' + md(days[Math.floor(days.length / 2)]) + '</span><span>오늘</span></div>' +
+      '<p class="pickline">' + md(pk) + (pk === today ? ' (오늘)' : '') + ' · <b>' + num(po.u) + '명</b> · 조회 ' + num(po.n) + '번</p></div>' +
+
+    '<div class="card"><h2>페이지별 <span>최근 ' + DAYS + '일</span></h2>' +
+      (plist.length ? rows(plist, pmax, function(x){ return '<em>조회 ' + num(x.n) + '</em>'; }) : '<p class="empty">이 기간에는 방문 기록이 없어요.</p>') + '</div>' +
+
+    '<div class="two">' +
+      '<div class="card"><h2>어디서 왔는지 <span>최근 ' + DAYS + '일</span></h2>' +
+        (flist.length ? rows(flist, fmax, function(x){ return '<em>' + Math.round(x.u / fsum * 100) + '%</em>'; }) : wait) + '</div>' +
+      '<div class="card"><h2>휴대폰 · PC <span>최근 ' + DAYS + '일</span></h2>' +
+        (ds ? '<div class="split">' + (m ? '<i class="m" style="width:' + mp + '%">' + mp + '%</i>' : '') + (p ? '<i class="p" style="width:' + (100 - mp) + '%">' + (100 - mp) + '%</i>' : '') + '</div>' +
+              '<div class="legend"><span><i style="background:var(--purple)"></i>휴대폰 <b>' + num(m) + '명</b></span><span><i style="background:#3A2E5C"></i>PC <b>' + num(p) + '명</b></span></div>' : wait) + '</div>' +
+    '</div>' +
+
+    '<p class="note">방문자는 같은 브라우저를 하루에 한 번만 세요. 12월 27일까지는 퍼플 노트 · 콘텐츠 브레인 두 곳만 셌고, 12월 28일부터 첫 화면 · 서비스 안내 · 웨비나 등 나머지 페이지와 "어디서 왔는지 · 휴대폰/PC"를 함께 모아요. 카톡 · 인스타 앱 안에서 열면 그 앱으로 잡히고, 주소를 직접 치거나 알 수 없는 경우는 "직접 · 알 수 없음"으로 묶여요.</p>';
+
+  document.getElementById('seg').onclick = function(e){ const b = e.target.closest('button'); if(!b) return; DAYS = +b.dataset.n; draw(); };
+  document.getElementById('reload').onclick = load;
+  const ch = document.getElementById('chart');
+  const pick = function(e){ const b = e.target.closest('.b'); if(b && b.dataset.d !== PICK){ PICK = b.dataset.d; draw(); } };
+  ch.onclick = pick;
+  if(window.matchMedia('(hover:hover)').matches) ch.onmouseover = pick;
+}
+
+function askKey(msg){
+  app.innerHTML = '<div class="keybox"><p>' + esc(msg || '조회 키를 한 번만 넣어 주세요.') + '</p>' +
+    '<input type="password" id="k" placeholder="조회 키" autocomplete="off"><button type="button" id="ks">열기</button></div>';
+  const go = function(){ const v = document.getElementById('k').value.trim(); if(!v) return; localStorage.setItem('pu_apply_key', v); load(); };
+  document.getElementById('ks').onclick = go;
+  document.getElementById('k').addEventListener('keydown', function(e){ if(e.key === 'Enter') go(); });
+}
+
+function sample(){
+  const today = ymd(new Date()), days = dayList(today, 90), pv = [], src = [];
+  const names = ['첫 화면','30X 퍼플 노트','커뮤니티','30X 퍼플 툴킷','서비스 안내','웨비나 · 클래스','프로그램'];
+  days.forEach(function(d, i){
+    let all = 0;
+    names.forEach(function(nm, k){ const u = Math.max(0, Math.round((Math.sin(i / 5 + k) + 1.2) * (9 - k) * (i > 60 ? 1.6 : 1))); if(u){ pv.push([d, nm, u, u + Math.round(u * .6)]); all += u; } });
+    const a = Math.round(all * .7); pv.push([d, ALL, a, 0]);
+    [['인스타그램',.34],['카카오톡',.22],['네이버',.16],['직접 · 알 수 없음',.14],['유튜브',.08],['구글',.06]].forEach(function(s){ src.push([d, '유입', s[0], Math.round(a * s[1])]); });
+    src.push([d, '기기', '휴대폰', Math.round(a * .78)]); src.push([d, '기기', 'PC', a - Math.round(a * .78)]);
+  });
+  return { ok:true, today:today, pv:pv, src:src };
+}
+
+async function load(){
+  if(/[?&]sample=1/.test(location.search)){ DATA = sample(); draw(); return; }   /* 모양만 볼 때(가짜 숫자) */
+  const key = localStorage.getItem('pu_apply_key') || '';
+  if(!key){ askKey(); return; }
+  app.innerHTML = '<p class="msg">불러오는 중…</p>';
+  let data;
+  try{
+    const r = await fetch(API + '?action=pvStats&key=' + encodeURIComponent(key), { redirect:'follow' });
+    data = await r.json();
+  }catch(e){
+    app.innerHTML = '<p class="msg">불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>';
+    return;
+  }
+  if(!data || data.error === 'unauthorized'){ askKey('조회 키가 맞지 않아요. 다시 넣어 주세요.'); return; }
+  if(!data.ok || !data.pv){ app.innerHTML = '<p class="msg">아직 준비 중이에요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
+  DATA = data; draw();
+}
+load();
+</script>
+</body>
+</html>
