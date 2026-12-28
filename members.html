@@ -1448,7 +1448,7 @@
   const pad = n => String(n).padStart(2,'0');
   let D = { types:Object.keys(COLORS), members:[], candidates:[], votes:[] }, loaded = false;
   let me = window.PU_MEMBER ? window.PU_MEMBER.name : null;          // 로그인한 멤버 이름으로 자동 투표
-  window.addEventListener('pu-member', () => { me = window.PU_MEMBER && window.PU_MEMBER.name; render(); });
+  window.addEventListener('pu-member', () => { me = window.PU_MEMBER && window.PU_MEMBER.name; render(); load(); });   // 로그인하면 이름 · 투표를 다시 받아옴
   let tab = null;
   const moreOpen = {};                                                // 탭별 '다른 후보 날짜' 토글 열림 상태
   const now = new Date();
@@ -1474,7 +1474,11 @@
 
   async function load(){
     try{
-      const r = await (await fetch(API + '?action=vote&t=' + Date.now(), { cache:'no-store' })).json();
+      /* 이름 · 투표는 로그인한 멤버(또는 운영자 열쇠)에게만 서버가 내줌. 로그인 전에는 일정 날짜만 옴 (2026-12-28) */
+      const M = window.PU_MEMBER, who = M && M.token ? { phone:M.phone, token:M.token } : (M && M.owner && ownerKey() ? { key: ownerKey() } : null);
+      let r = null;
+      if(who){ try{ r = await (await fetch(API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action:'voteGet' }, who)) })).json(); }catch(e){ r = null; } }
+      if(!r || !r.ok || !r.members) r = await (await fetch(API + '?action=vote&t=' + Date.now(), { cache:'no-store' })).json();
       if(!r.ok || !r.members) throw new Error(r.error || 'old');
       D = r; loaded = true;
       window.dispatchEvent(new CustomEvent('pu-vote-data', { detail: r }));   // 협업 맵 탭(협업그룹)에도 전달
