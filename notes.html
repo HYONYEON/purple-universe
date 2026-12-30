@@ -297,6 +297,9 @@
   .modal-scroll .m-video iframe{width:100%; height:100%; border:0; display:block;}
   .modal-scroll .m-reel{width:min(100%, 360px); aspect-ratio:9/16; max-height:72vh; margin:0 auto 24px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#000;}
   .modal-scroll .m-reel video{width:100%; height:100%; object-fit:contain; display:block;}
+  .modal-scroll .m-reel a{position:relative; display:block; width:100%; height:100%;}   /* 남의 인스타 영상: 표지만 보여 주고 누르면 원본으로 */
+  .modal-scroll .m-reel a img{width:100%; height:100%; object-fit:cover; display:block; border-radius:0; margin:0;}
+  .modal-scroll .m-reel a span{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); padding:9px 18px; border-radius:100px; background:rgba(8,5,15,.78); color:#fff; font-size:15px; font-weight:700; white-space:nowrap;}
   /* 릴스 팝업 — 왼쪽 영상, 오른쪽 글 */
   .reel-split{display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:36px; align-items:start;}
   .reel-split .m-reel{margin:0; width:100%; position:sticky; top:0;}
@@ -549,7 +552,10 @@ function thumbHTML(n, isPick){
   const id = ytId(n.yt);
   const cover = coverOf(n);
   let inner;
-  if(n.vid){
+  if(n.vid && n.ig && cover){
+    // 인스타 원본이 있는 영상은 우리 쪽에서 틀지 않고 표지만 (팝업에서 표지를 누르면 원본으로)
+    inner = '<img src="' + esc(absPath(cover)) + '" alt="" loading="lazy"><span class="reel-mark">▶ 릴스</span>';
+  } else if(n.vid){
     // 릴스 영상 파일 — 소리 없이 자동 반복 재생 (누르면 팝업에서 소리와 함께)
     inner = '<video src="' + esc(absPath(n.vid)) + '"' + (cover ? ' poster="' + esc(absPath(cover)) + '"' : '') +
             ' muted loop playsinline autoplay preload="metadata"></video><span class="reel-mark">▶ 릴스</span>';
@@ -911,9 +917,10 @@ function openModal(n){
     const txt = (Array.isArray(n.body) && n.body.length) ? bodyHTML(n.body)
               : (n.desc ? '<p>' + esc(n.desc) + '</p>' : '');
     html += '<div class="reel-split">' +
-              '<div class="m-reel"><video src="' + esc(absPath(n.vid)) + '"' +
-              (coverOf(n) ? ' poster="' + esc(absPath(coverOf(n))) + '"' : '') +
-              ' controls playsinline autoplay preload="metadata"></video></div>' +
+              '<div class="m-reel">' + (n.ig && coverOf(n)
+                ? '<a href="' + esc(n.ig) + '" target="_blank" rel="noopener" aria-label="원본 인스타그램에서 보기"><img src="' + esc(absPath(coverOf(n))) + '" alt=""><span>▶ 인스타그램에서 보기</span></a>'
+                : '<video src="' + esc(absPath(n.vid)) + '"' + (coverOf(n) ? ' poster="' + esc(absPath(coverOf(n))) + '"' : '') +
+                  ' controls playsinline autoplay preload="metadata"></video>') + '</div>' +
               '<div class="reel-text">' + (n.desc && Array.isArray(n.body) && n.body.length ? '<p class="reel-lead">' + esc(n.desc) + '</p>' : '') + txt + '</div>' +
             '</div>';
   }

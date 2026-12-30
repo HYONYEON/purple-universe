@@ -146,6 +146,9 @@
   .yt iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
   .reel{display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; align-items:start;}
   .reel video{display:block; width:100%; border-radius:14px; background:#000;}
+  .reel-go{position:relative; display:block; border-radius:14px; overflow:hidden; background:#000;}   /* 남의 인스타 영상: 표지만 보여 주고 누르면 원본으로 */
+  .reel-go img{display:block; width:100%;}
+  .reel-go span{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); padding:9px 18px; border-radius:100px; background:rgba(8,5,15,.78); color:#fff; font-size:15px; font-weight:700; white-space:nowrap;}
   .lead{font-weight:600; color:var(--text) !important;}
   /* 카드뉴스: 옆으로 넘기기 */
   .deck{position:relative; margin:0 0 18px;}
@@ -191,7 +194,7 @@
     .cats.note .cat.sub{display:flex;}
     .lock-list{grid-template-columns:1fr;}
     .reel, .wsplit{grid-template-columns:1fr;}
-    .reel video, .wsplit > img, .wsplit > video{max-width:340px; margin:0 auto;}
+    .reel video, .reel-go, .wsplit > img, .wsplit > video{max-width:340px; margin:0 auto;}
   }
   @media(max-width:560px){
     .top-in{height:56px; gap:8px;} .brand{font-size:16px;} .brand span{display:none;}
@@ -516,7 +519,10 @@ function inLink(u){   // 우리 사이트의 /n/번호 · /w/번호 주소는 �
 }
 function noteHTML(n){
   var id = ytId(n.yt), has = Array.isArray(n.body) && n.body.length, h = '';
-  if(n.vid){
+  if(n.vid && n.ig && n.img){   // 인스타 원본이 있는 영상은 우리 쪽에서 틀지 않고, 표지를 누르면 원본으로
+    h += '<div class="reel"><a class="reel-go" href="' + esc(n.ig) + '" target="_blank" rel="noopener" aria-label="원본 인스타그램에서 보기"><img src="' + esc(abs(n.img)) + '" alt=""><span>▶ 인스타그램에서 보기</span></a>' +
+      '<div class="rbody">' + (has ? bodyHTML(n.body) : paras(n.desc)) + '</div></div>';
+  } else if(n.vid){
     h += '<div class="reel"><video src="' + esc(abs(n.vid)) + '"' + (n.img ? ' poster="' + esc(abs(n.img)) + '"' : '') + ' controls playsinline preload="metadata"></video>' +
       '<div class="rbody">' + (has ? bodyHTML(n.body) : paras(n.desc)) + '</div></div>';
   } else {
