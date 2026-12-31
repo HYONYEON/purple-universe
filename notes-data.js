@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2027-01-01",
+    "title": "",
+    "desc": "이름은 감추고 초성만 띄운 치킨, 일주일 15만 마리",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1798752957231_xouxh_0101_B_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798752957236_tn2md_0101_B_02_news1.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798752957240_hapw4_0101_B_03_news2.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798752957243_c1uu7_0101_B_04_news3.png"
+      }
+    ],
+    "no": 71,
+    "imgtop": 0.076,
+    "ogimg": "images/1798752957359_rxu27_og-71.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2026-12-30",
     "title": "",
     "desc": "우리 이야기를 지우고 손님이 얻는 걸 썼더니 팔리기 시작했습니다",
