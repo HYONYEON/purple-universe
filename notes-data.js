@@ -4,6 +4,38 @@
 window.NOTES = [
   {
     "cat": "marketing",
+    "date": "2027-01-02",
+    "title": "",
+    "desc": "유행은 금방 식고 매출은 다시 오는 손님이 지킵니다",
+    "yt": "",
+    "img": "",
+    "link": "",
+    "embed": "",
+    "body": [
+      {
+        "t": "img",
+        "v": "images/1798838660585_ynl7d_0102_W_01_cover.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798838660589_se082_0102_W_02_cases.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798838660593_nbg4c_0102_W_03_why.png"
+      },
+      {
+        "t": "img",
+        "v": "images/1798838660597_hudd0_0102_W_04_check.png"
+      }
+    ],
+    "no": 72,
+    "imgtop": 0.106,
+    "ogimg": "images/1798838660708_fveik_og-72.jpg",
+    "ogv": 2
+  },
+  {
+    "cat": "marketing",
     "date": "2027-01-01",
     "title": "",
     "desc": "이름은 감추고 초성만 띄운 치킨, 일주일 15만 마리",
